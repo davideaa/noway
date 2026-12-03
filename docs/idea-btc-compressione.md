@@ -40,3 +40,63 @@ di CLAUDE.md).
 - Benchmark: stesso numero di ingressi casuali (vedi
   `mt5/GoldRandomNull.mq5`), per capire se la compressione aggiunge
   qualcosa rispetto al caso.
+
+## Esempio reale: 3 dicembre 2026 (aggiunto lo stesso giorno, prima di testare)
+
+**Grafico BTCUSD giornaliero (screenshot TradingView di Davide).**
+- Dopo il crollo di novembre, da metà novembre a inizio dicembre circa 15
+  candele **compresse tra ~57.000 e ~62.000**, con corpi piccoli e ombre.
+- Supporto evidenziato a **~54.000** (linea azzurra), media EMA 35 in discesa
+  sopra il prezzo: tendenza di fondo ribassista.
+- **3 dicembre: candela esplosiva ribassista −10,45%** (da ~58.900 a
+  52.710, minimo intraday ~51.000), che rompe la compressione e il supporto.
+  Causa: notizia su AI e crittografia post-quantistica.
+- È esattamente il caso descritto sopra: compressione → candela di
+  espansione nella direzione della tendenza.
+
+**Operazioni di un trader quantitativo (storia Instagram, non verificabile).**
+
+| Chiusura (ora server) | Lotti | Ingresso → uscita | Punti | Profitto |
+|---|---|---|---|---|
+| 04:47 | 2,69 sell | 58.743 → 58.698 | 45 | 121,50 |
+| 05:25 | 2,69 sell | 57.822 → 57.775 | 48 | 128,36 |
+| 05:27 | 2,69 sell | 57.688 → 57.675 | 13 | 34,37 |
+| 05:29 | 2,69 sell | 57.675 → 57.371 | 304 | 817,81 |
+| 10:18 | 2,70 sell | **59.023 → 53.604** | **5.419** | **14.630,87** |
+
+Profitto totale 15.732,91 (swap −348, commissioni −229). Profitto ≈ punti ×
+lotti, cioè circa 1 $ a punto per lotto.
+
+Lettura (ipotesi, non certezze):
+- Sono **tutte vendite**, quindi la strategia ha seguito la direzione della
+  rottura.
+- Le prime 4 chiudono dopo pochi minuti con 13–304 punti: probabilmente
+  **stop spostato a pareggio (o trailing stretto)** che è scattato, oppure
+  ingressi multipli in scala. Non è possibile capirlo dallo screenshot.
+- L'ultima è entrata più in alto (**59.023**, forse il giorno prima, vicino
+  al massimo della compressione) e ha chiuso a **53.604**, appena sotto il
+  supporto dei 54.000. Il target potrebbe essere un **multiplo
+  dell'ampiezza della compressione** (range ~5.000 → 5.419 punti, quasi 1:1)
+  o il **supporto a 54.000** rotto. Da verificare nel test.
+- Attenzione: è uno screenshot promozionale. Si vedono solo le operazioni
+  vincenti di un giorno; non si vedono perdite, drawdown né quante volte il
+  segnale ha fallito (bias di sopravvivenza).
+
+## Varianti da confrontare nel test (proposta di Claude)
+
+1. **Giornaliero puro:** dopo N candele compresse, ingresso con ordine stop
+   oltre il massimo/minimo della zona di compressione. Stop dall'altra parte
+   della zona. Target = 1× l'ampiezza della zona (come l'ultima operazione).
+2. **Compressione su D1, ingresso su H1/H4:** la compressione si misura sul
+   giornaliero, ma l'ingresso scatta alla rottura intraday (è probabilmente
+   quello che ha fatto il trader: chiusure alle 5 e alle 10 del mattino).
+3. **Filtro di tendenza:** entrare solo nella direzione della EMA 35
+   (il 3 dicembre la rottura era a favore della tendenza). Da confrontare
+   con la versione senza filtro.
+4. **Uscita:** target fisso a 1× ampiezza vs pareggio dopo +0,5× ampiezza
+   vs trailing. Le prime 4 operazioni fanno pensare a un pareggio.
+
+Rischio principale: entrare **dopo** la candela esplosiva vuol dire spesso
+comprare/vendere alla fine del movimento. Per questo l'ingresso con ordine
+stop sulla rottura (variante 1 e 2) va confrontato con l'ingresso alla
+chiusura della candela.
