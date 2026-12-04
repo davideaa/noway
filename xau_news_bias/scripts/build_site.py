@@ -47,10 +47,12 @@ def stop_formula():
         return None
     J = load(p)
     ok = [n for n, v in J["passa"].items() if v]
-    if not ok:
+    # la formula usata dal vivo è quella registrata (k = 0,10, scelta il 20/10/2026): il sito la mostra anche se,
+    # rifacendo H-X37 con le NFP uscite dopo, il criterio del plateau non regge più (docs/IPOTESI-HX37-STOP-DALLA-CANDELA-PREVISTA.md, nota del 04/12/2026)
+    k = "k0.10" if "k0.10" in J["passa"] else (max(ok, key=lambda n: J["riassunto"][n]["tutto"]["R"]) if ok else None)
+    if k is None:
         return None
-    k = max(ok, key=lambda n: J["riassunto"][n]["tutto"]["R"])
-    out = {"k": float(k[1:]), "base": J["base_pips"], "prezzi": "S1", "per": {t["id"]: [t["res"][k]["stop_pips"], t["res"][k]["r"]] for t in J["trade"]}}
+    out = {"k": float(k[1:]), "base": J["base_pips"], "prezzi": "S1", "passa_oggi": bool(J["passa"].get(k)), "per": {t["id"]: [t["res"][k]["stop_pips"], t["res"][k]["r"]] for t in J["trade"]}}
     p4 = HX16 / "hx38_stop_contro.json"
     if p4.exists():
         S4 = load(p4)

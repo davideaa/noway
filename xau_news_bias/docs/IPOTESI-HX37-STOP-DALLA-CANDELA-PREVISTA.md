@@ -107,3 +107,19 @@ fisso 60 sia il 60/100 nell'IS e nell'OOS. Lo fanno anche i vicini
 - Lo stop viene preso più spesso: 45% delle NFP contro 33% col 60 fisso.
 - Le NFP 2014–26 erano già state usate per gli stop (H-X12). La formula
   vale **da confermare dal vivo**, NFP dopo NFP.
+
+## Nota del 04/12/2026: con la NFP del 04/12 il criterio del plateau non regge più
+
+Rifacendo lo script con la NFP del 04/12/2026 (+51,6 $ nel primo minuto) cambia il 2020–26 di tutte le formule:
+
+| | R a trade 2020–26 prima | dopo |
+|---|---|---|
+| stop fisso 60 | 0,493 | 0,592 |
+| k 0,05 | 0,570 | 0,703 |
+| **k 0,10 (quella usata)** | 0,636 | 0,733 |
+| k 0,15 | 0,498 | 0,575 |
+
+- Lo stop fisso a 60 pips ora fa meglio del vicino k 0,15 (0,592 contro 0,575). La regola scritta prima chiedeva che anche i due vicini battessero lo stop fisso: **non regge più, nessun k passa**.
+- k 0,10 resta la migliore nel 2020–26 e batte lo stop fisso. È una sola NFP grande a spostare il confronto. Ma la regola è quella: **lo diciamo**.
+- La formula dal vivo resta quella registrata il 20/10/2026 (1,2 × (30 + 10% della candela) + 10 pips, scelta di Davide del 03/11). Non si cambia una regola dal vivo per una NFP. Il sito la mostra ancora (`build_site.py`, `passa_oggi: false` nei dati).
+- Prima, `build_site.py` toglieva la formula dal sito quando nessun k passava, e mostrava "stop ~60 pips". L'ho corretto perché il sito non contraddica il registro.
