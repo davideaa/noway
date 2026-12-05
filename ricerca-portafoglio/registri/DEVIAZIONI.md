@@ -38,3 +38,18 @@ Ogni scostamento dal protocollo scritto prima, con il motivo. Le deviazioni si r
    E03 è stato rieseguito: l'esito non cambia (ruolo non svolto, ILB non adottato).
 2. **Deflated Sharpe: esclusi i portafogli quasi tutti liquidità** dal calcolo della dispersione delle prove (volatilità dell'extra-rendimento sotto lo 0,1% al mese).
    Il loro Sharpe è numericamente enorme ma non ha senso, e falsava la soglia. Il numero delle prove N resta quello dei portafogli usati, dichiarato nell'app.
+
+## P05 — deviazioni dal protocollo 05 (scritte dopo il primo giro, prima del secondo)
+
+1. **Griglia dell'oro estesa a 50 e 60%.** Il miglior portafoglio compatibile del
+   primo giro aveva ORO 40%, sul bordo della griglia: per la regola del plateau la
+   griglia si estende.
+2. **Aggiunto lo scenario "BTP ai rendimenti di oggi".** Nella storia 1991–2026 il
+   BTP decennale sintetico rende 6,9% all'anno, perché nel 1991 i tassi partivano dal
+   12–13% e poi sono scesi. Il rendimento di oggi è 4,68% (FRED, ottobre 2026). Nello
+   scenario i rendimenti mensili del BTP si spostano di una costante, così che il
+   composto sia 4,68%: stessa volatilità, senza il regalo del calo dei tassi.
+   La liquidità non si corregge: storico 2,6%, Euribor 3 mesi di oggi 2,6–2,8%.
+   Le azioni e l'oro restano storici, e anche questo è un limite (più ottimista).
+3. Il risultato principale del primo giro resta riportato: nessun portafoglio
+   compatibile arriva all'80%; il massimo è il 68,9%.
