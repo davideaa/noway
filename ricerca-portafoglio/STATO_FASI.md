@@ -3,7 +3,7 @@
 | Fase | Titolo | Stato | Rapporto |
 |---|---|---|---|
 | 0 | Framework di ricerca | **completata 2026-12-05** | [FASE_00_FRAMEWORK.md](FASE_00_FRAMEWORK.md) |
-| 1 | Capitale e vincoli | in attesa di "PROCEDI" e delle risposte del §8 | — |
+| 1 | Capitale e vincoli | risposte ricevute 2026-12-05 (vedi registri/IPOTESI.md); in attesa di "PROCEDI" | — |
 | 2 | Universo investibile | non iniziata | — |
 | 3 | Look-through | non iniziata | — |
 | 4 | Trasformazioni strutturali | non iniziata | — |
