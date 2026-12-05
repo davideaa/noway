@@ -27,7 +27,8 @@ def bond_return(y, maturity=10.0):
     """Constant-maturity par bond: buy at par with coupon y[t-1], reprice after 1 month at y[t]."""
     y = y / 100.0
     c, yt, m = y.shift(1), y, maturity - 1 / 12
-    price = c / yt * (1 - (1 + yt) ** -m) + (1 + yt) ** -m
+    ann = ((1 - (1 + yt) ** -m) / yt).where(yt.abs() > 1e-9, m)   # annuity factor; limit m when yield is exactly 0
+    price = c * ann + (1 + yt) ** -m
     return (price - 1 + c / 12).dropna()
 
 

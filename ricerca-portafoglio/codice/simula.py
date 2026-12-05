@@ -5,10 +5,10 @@ Rules are those written in fasi/PROTOCOLLO_01_allocazione.md (committed before a
 import numpy as np
 import pandas as pd
 
-ALL_ASSETS = ["AZ", "BUND", "BTP", "LIQ", "ORO", "INNOV"]
+ALL_ASSETS = ["AZ", "BUND", "BTP", "LIQ", "ORO", "INNOV", "ILB"]
 ASSETS = ALL_ASSETS[:5]
-TER = dict(AZ=0.0020, BUND=0.0015, BTP=0.0015, LIQ=0.0010, ORO=0.0015, INNOV=0.0035)
-TAX = dict(AZ=0.26, BUND=0.125, BTP=0.125, LIQ=0.125, ORO=0.26, INNOV=0.26)
+TER = dict(AZ=0.0020, BUND=0.0015, BTP=0.0015, LIQ=0.0010, ORO=0.0015, INNOV=0.0035, ILB=0.0012)
+TAX = dict(AZ=0.26, BUND=0.125, BTP=0.125, LIQ=0.125, ORO=0.26, INNOV=0.26, ILB=0.125)
 TRADE = 0.0010
 BOLLO = 0.0020
 

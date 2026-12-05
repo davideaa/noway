@@ -25,3 +25,16 @@ Ogni scostamento dal protocollo scritto prima, con il motivo. Le deviazioni si r
 2. **La finestra di 30 anni non è mai calcolabile:** al 2021-01 mancano 3 mesi di storia (i dati partono dal 1991-04).
    Lo stesso vale per i 20 anni al 2011-01 e per i 10 anni al 2001-01.
    Non si accorcia la regola: queste finestre si dichiarano non calcolabili.
+3. **Errore corretto: inflazione mancante** (2026-12-05).
+   Eurostat ha spostato i dati 2026 nel nuovo dataset `prc_hicp_minr`, quindi da gennaio a settembre 2026 mancavano 9 mesi; mancava anche gennaio 1996.
+   Il codice li trattava come inflazione zero: i rendimenti reali del report 02 erano leggermente gonfiati.
+   Corretto in `dati_02.py`. E02b ed E03 sono stati rieseguiti: i rendimenti nominali non cambiano, cambiano solo quelli reali.
+
+## Protocollo 03
+
+1. **Buchi nei dati USA riempiti** (2026-12-05, scoperti costruendo l'app):
+   - il tasso a 3 mesi USA manca a 2011-11 e a 2020-05 → si usa il valore del mese prima;
+   - il CPI USA di ottobre 2025 non è stato pubblicato (chiusura del governo federale) → interpolato in scala logaritmica.
+   E03 è stato rieseguito: l'esito non cambia (ruolo non svolto, ILB non adottato).
+2. **Deflated Sharpe: esclusi i portafogli quasi tutti liquidità** dal calcolo della dispersione delle prove (volatilità dell'extra-rendimento sotto lo 0,1% al mese).
+   Il loro Sharpe è numericamente enorme ma non ha senso, e falsava la soglia. Il numero delle prove N resta quello dei portafogli usati, dichiarato nell'app.

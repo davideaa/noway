@@ -1,5 +1,5 @@
 """Dataset for Protocol 02: mensile.parquet + INNOV (French HiTec, EUR) + spliced Italian inflation. -> dati/processed/mensile_02.parquet"""
-import sys
+import json, sys
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
@@ -27,7 +27,13 @@ def main():
     fx = usd_per_eur(); fxr = fx.shift(1) / fx
     df["INNOV"] = ((1 + hitec()) * fxr - 1).reindex(df.index)
     cpi = fred("ITACPIALLMINMEI"); cpi.index = month_end(cpi.index)
-    infl = pd.concat([cpi.pct_change().loc[:"1995-12-31"], hicp_it().pct_change().loc["1996-01-31":]])
+    h = hicp_it()
+    j = json.load(open(RAW / "eurostat_hicp_minr_it.json"))   # new ECOICOP v2 dataset, same base 2015=100, carries 2026
+    t = j["dimension"]["time"]["category"]["index"]
+    new = pd.Series({k: j["value"][str(v)] for k, v in t.items() if str(v) in j["value"]}, dtype=float)
+    new.index = month_end(pd.to_datetime(new.index))
+    h = pd.concat([h, new.loc[new.index > h.index[-1]]]).sort_index()
+    infl = pd.concat([cpi.pct_change().loc[:"1996-01-31"], h.pct_change().loc["1996-02-29":]])
     df["INFL"] = infl.reindex(df.index)
     df = df.loc[:"2026-09-30"].dropna(subset=["INNOV"])
     df["INNOV_idx"] = (1 + df.INNOV).cumprod()
