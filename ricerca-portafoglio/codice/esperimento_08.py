@@ -45,7 +45,7 @@ for t in range(120):
     c *= liq_m
     if (t + 1) % 12 == 0: c += CPN - .002
     cash[t] = c
-INF = {"2,5%": 1.025, "3,5%": 1.035}
+INF = {"3%": 1.03, "4%": 1.04}  # 3% centrale su richiesta di Davide (storia IT: 2,1% 20 anni, 2,5% dal 1991, 4,3% ultimi 5)
 PCT = (5, 25, 50, 75, 95)
 def pct(x): return {p: round(float(np.percentile(x, p))) for p in PCT}
 def mdd(v):
@@ -72,14 +72,14 @@ for sc, tg in SC.items():
             comp = A
         fin = netp[:, -1]; dd = mdd(gross)
         fan = [[CAP] * 5] + [[round(float(np.percentile(netp[:, 12 * t - 1], p))) for p in PCT] for t in range(1, 11)]
-        res[nome] = dict(composizione=comp, pavimento=floor, finale=pct(fin), finale_oggi=pct(fin / 1.025 ** 10), p400=float((fin >= 400000).mean()),
-                         p_perdita_potere=float((fin < CAP * 1.025 ** 10).mean()), p_perdita_potere_35=float((fin < CAP * 1.035 ** 10).mean()),
+        res[nome] = dict(composizione=comp, pavimento=floor, finale=pct(fin), finale_oggi=pct(fin / 1.03 ** 10), p400=float((fin >= 400000).mean()),
+                         p_perdita_potere=float((fin < CAP * 1.03 ** 10).mean()), p_perdita_potere_4=float((fin < CAP * 1.04 ** 10).mean()),
                          p_sotto_btp_solo=float((fin < CAP * (1 + cash[-1])).mean()), calo=dict(mediana=float(np.median(dd)), caso_brutto=float(np.percentile(dd, 95)), p_oltre_15=float((dd > .15).mean())),
                          ventaglio=fan, disponibilita=liq)
     spr = shift(SP, {"base": g(SP), "prudente": .06, "pessimista": .04}[sc]).values
     sg_, sn = sp_net_paths(spr); netp = CAP * sn; fin = netp[:, -1]; dd = mdd(sg_)
-    res["S&P 500"] = dict(composizione={"SP500": 1.0}, pavimento=None, finale=pct(fin), finale_oggi=pct(fin / 1.025 ** 10), p400=float((fin >= 400000).mean()),
-                          p_perdita_potere=float((fin < CAP * 1.025 ** 10).mean()), p_perdita_potere_35=float((fin < CAP * 1.035 ** 10).mean()),
+    res["S&P 500"] = dict(composizione={"SP500": 1.0}, pavimento=None, finale=pct(fin), finale_oggi=pct(fin / 1.03 ** 10), p400=float((fin >= 400000).mean()),
+                          p_perdita_potere=float((fin < CAP * 1.03 ** 10).mean()), p_perdita_potere_4=float((fin < CAP * 1.04 ** 10).mean()),
                           p_sotto_btp_solo=float((fin < CAP * (1 + cash[-1])).mean()), calo=dict(mediana=float(np.median(dd)), caso_brutto=float(np.percentile(dd, 95)), p_oltre_15=float((dd > .15).mean())),
                           ventaglio=[[CAP] * 5] + [[round(float(np.percentile(netp[:, 12 * t - 1], p))) for p in PCT] for t in range(1, 11)],
                           disponibilita={f"{y}": dict(totale_se_vendi_tutto=pct(netp[:, 12 * y - 1]), p_sotto_250k=float((netp[:, 12 * y - 1] < CAP).mean())) for y in (1, 3, 5, 7)})
@@ -102,7 +102,7 @@ for sc, res in out["scenari"].items():
     print("\n==", sc)
     for k, v in res.items():
         f, fo = v["finale"], v["finale_oggi"]
-        print(f"{k:12s} conto {f[5]//1000}/{f[25]//1000}/{f[50]//1000}/{f[75]//1000}/{f[95]//1000}k  oggi {fo[5]//1000}/{fo[50]//1000}k  P400 {v['p400']:.0%}  perdePotere {v['p_perdita_potere']:.0%} (3,5%: {v['p_perdita_potere_35']:.0%})  <BTP {v['p_sotto_btp_solo']:.0%}  calo med {v['calo']['mediana']:.1%} brutto {v['calo']['caso_brutto']:.1%} P>15 {v['calo']['p_oltre_15']:.0%}")
+        print(f"{k:12s} conto {f[5]//1000}/{f[25]//1000}/{f[50]//1000}/{f[75]//1000}/{f[95]//1000}k  oggi {fo[5]//1000}/{fo[50]//1000}k  P400 {v['p400']:.0%}  perdePotere {v['p_perdita_potere']:.0%} (4%: {v["p_perdita_potere_4"]:.0%})  <BTP {v['p_sotto_btp_solo']:.0%}  calo med {v['calo']['mediana']:.1%} brutto {v['calo']['caso_brutto']:.1%} P>15 {v['calo']['p_oltre_15']:.0%}")
     for k in ():
         print("  ", k, res[k]["composizione"]["btp_euro"], res[k]["composizione"]["rischio_euro"], {y: (x["libero_senza_toccare_pavimento"][50], x["libero_senza_toccare_pavimento"][5], x["btp_prezzo_su_100"], x["cedole_in_cassa"]) for y, x in res[k]["disponibilita"].items()})
     pass  # print("   Crescita", {y: (x["totale_se_vendi_tutto"][5], round(x["p_sotto_250k"], 3)) for y, x in res["Crescita"]["disponibilita"].items()})

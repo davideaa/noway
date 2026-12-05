@@ -82,3 +82,6 @@ Si riportano entrambe le misure.
    pesi, ribilanciate ogni anno, e dell'S&P 500. In queste curve il BTP è quello
    sintetico a scadenza costante, perché nel 2006 non si poteva comprare "il BTP 2036":
    la curva mostra come si sarebbe mosso il portafoglio, non il pavimento.
+
+## P08b — inflazione centrale 3% invece di 2,5% (5/12/2026)
+Richiesta di Davide. Misurata sui dati Istat/Eurostat del progetto: 2,1% l'anno negli ultimi 20 anni, 2,5% dal 1991, 2,6% negli ultimi 10, 4,3% negli ultimi 5. Il 3% è quindi più alto della media storica: un'ipotesi prudente, non la media. La stress passa da 3,5% a 4%. Cambiano solo i valori "di oggi" e le probabilità di perdere potere d'acquisto; le cifre sul conto non dipendono dall'inflazione nel modello. Pareggio: 335.979 € (3%), 370.061 € (4%).
