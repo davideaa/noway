@@ -68,3 +68,17 @@ calcolo esagera. Si aggiunge una misura:
 - cedole tenute in cassa, perdita massima calcolata sul valore lordo.
 
 Si riportano entrambe le misure.
+
+## P08 — aggiunte al protocollo 08 (dopo il primo giro, su richiesta di Davide)
+
+1. **Confronto con l'S&P 500.** Si usa come sostituto il mercato azionario USA intero
+   (Kenneth French, pesato per capitalizzazione), convertito in euro: correlazione con
+   l'S&P 500 molto alta, ma non è lo stesso indice. Il confronto è con un ETF al
+   100% (TER 0,07%, bollo 0,2%, tassa 26% alla vendita).
+   - **Futuri:** base = storico 20 anni; prudente = 6%; pessimista = 4%, come le
+     azioni mondo.
+   - Solo confronto: non entra in nessuna scelta.
+2. **Curve storiche ottobre 2006 – settembre 2026** delle tre opzioni con i loro
+   pesi, ribilanciate ogni anno, e dell'S&P 500. In queste curve il BTP è quello
+   sintetico a scadenza costante, perché nel 2006 non si poteva comprare "il BTP 2036":
+   la curva mostra come si sarebbe mosso il portafoglio, non il pavimento.
