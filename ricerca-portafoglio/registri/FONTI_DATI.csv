@@ -1,0 +1,30 @@
+id,fonte,tipo,cosa_fornisce,fasi,raggiungibile_2026-12-05,esito_test,note
+F01,FRED (St. Louis Fed),primaria,tassi USA; inflazione USA; spread credito; S&P 500 solo ultimi 10 anni (licenza),"6,7,13",sì,HTTP 200 su DGS10; SP500 parte dal 2016-12,storico lungo S&P 500 non disponibile qui
+F02,BCE Data Portal (API SDMX),primaria,curva rendimenti area euro; tassi BCE; HICP; aggregati monetari,"1,6,7,9",sì,"HTTP 200; rendimento 10 anni area euro AAA al 2026-12-03 = 3,31% (osservato)",fonte principale per i tassi in euro
+F03,Eurostat API,primaria,inflazione armonizzata Italia e UE; PIL; occupazione,"1,6",sì,HTTP 200,
+F04,Banca Mondiale API,primaria,macro di lungo periodo per paese,6,sì,HTTP 200,frequenza annuale
+F05,FMI DataMapper API,primaria,storico e previsioni macro (WEO),6,sì,HTTP 200,le previsioni FMI vanno etichettate come previsioni
+F06,Kenneth French Data Library,primaria (accademica),fattori e settori USA dal 1926; mercati sviluppati dal 1990,"7,8,9,10",sì,HTTP 200,in USD; indici teorici senza costi
+F07,SEC EDGAR (API XBRL),primaria,"bilanci ufficiali società USA (10-K, 10-Q)",5,"sì, con agente dichiarato",403 senza identificazione; 200 con user-agent dichiarato di ricerca,la SEC chiede anche un contatto: decisione aperta
+F08,iShares (BlackRock) partecipazioni,primaria (emittente),partecipazioni complete degli ETF,3,da verificare,il link CSV provato restituisce HTML (UK) o 404 (IT),alternativa: download manuale dal sito
+F09,Amundi ETF,primaria (emittente),schede e partecipazioni ETF,"2,3",sito sì,HTTP 200; file partecipazioni da verificare in Fase 3,
+F10,Xtrackers (DWS),primaria (emittente),schede e partecipazioni ETF,"2,3",redirect,HTTP 302,da verificare in Fase 2
+F11,justETF,secondaria,elenco ETF UCITS quotati in Italia; ISIN; TER; replica,2,pagina sì; API no,pagina 200; API 400,solo mappatura; riscontro sull'emittente
+F12,Borsa Italiana,primaria (borsa),ETF quotati; spread; liquidità,"2,11",sì,HTTP 200/301,
+F13,MSCI,primaria (indici),factsheet e metodologia indici,"2,3,7",sito sì,HTTP 200; serie scaricabili da verificare,
+F14,S&P Dow Jones Indices,primaria (indici),factsheet e metodologia,"2,7",no,HTTP 403,
+F15,Agenzia delle Entrate,primaria (fisco),norme e circolari fiscali vigenti,11,sì,HTTP 200,
+F16,MEF – Dipartimento del Tesoro,primaria,titoli di Stato italiani,"2,11",sì,HTTP 200,
+F17,Banca d'Italia,primaria,statistiche; tassi; credito,6,sì,HTTP 200,
+F18,CONSOB,primaria (vigilanza),intermediari autorizzati; avvertenze,"2,11",sì,HTTP 200,
+F19,ESMA registri,primaria (vigilanza),"registri UE (OICVM, MiCA)",2,sì,HTTP 200,
+F20,Federal Reserve H.15,primaria,tassi USA ufficiali,6,sì,HTTP 200,
+F21,BIS,primaria,tassi ufficiali; credito; stabilità finanziaria,6,da verificare,HTTP 404 sull'endpoint provato,endpoint da correggere
+F22,IEA,primaria (energia),energia; domanda elettrica,4,no,HTTP 403,alternativa: EIA e rapporti pubblici
+F23,EIA (USA),primaria (energia),dati energetici,4,sì,HTTP 200,
+F24,Yahoo Finance,secondaria,prezzi storici ETF e azioni,7,no,HTTP 429,non si aggira
+F25,Stooq,secondaria,prezzi storici,7,no,protezione anti-bot,non si aggira
+F26,Investing.com / Macrotrends,secondaria,prezzi e dati vari,—,no,HTTP 403,non si aggira
+F27,Tiingo (gratis con chiave),secondaria,prezzi storici soprattutto USA,7,con chiave dell'utente,serve chiave gratuita,copertura ETF UCITS italiani da verificare
+F28,EODHD (~20 €/mese),secondaria,prezzi storici anche Borsa Italiana,7,non provato,a pagamento,solo con approvazione esplicita della spesa
+F29,companiesmarketcap,secondaria,capitalizzazioni,"4,5",sì,HTTP 200,solo riscontro
