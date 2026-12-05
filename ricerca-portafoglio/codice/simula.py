@@ -5,9 +5,10 @@ Rules are those written in fasi/PROTOCOLLO_01_allocazione.md (committed before a
 import numpy as np
 import pandas as pd
 
-ASSETS = ["AZ", "BUND", "BTP", "LIQ", "ORO"]
-TER = dict(AZ=0.0020, BUND=0.0015, BTP=0.0015, LIQ=0.0010, ORO=0.0015)
-TAX = dict(AZ=0.26, BUND=0.125, BTP=0.125, LIQ=0.125, ORO=0.26)
+ALL_ASSETS = ["AZ", "BUND", "BTP", "LIQ", "ORO", "INNOV"]
+ASSETS = ALL_ASSETS[:5]
+TER = dict(AZ=0.0020, BUND=0.0015, BTP=0.0015, LIQ=0.0010, ORO=0.0015, INNOV=0.0035)
+TAX = dict(AZ=0.26, BUND=0.125, BTP=0.125, LIQ=0.125, ORO=0.26, INNOV=0.26)
 TRADE = 0.0010
 BOLLO = 0.0020
 
@@ -16,6 +17,8 @@ def run(df, w, rule=None, rebalance=True, costs=True, taxes=True):
     """Simulate one portfolio. w: dict target weights. rule: None|'R1'|'R2'|'R3'.
     Signals use data up to month t-1 end; returns of month t then apply.
     Returns DataFrame with value V (mark-to-market), net liquidation value, monthly return, turnover."""
+    ASSETS = [a for a in ALL_ASSETS if a in df.columns]
+    assert all(a in ASSETS for a in w), w
     r = df[ASSETS].values
     n, k = r.shape
     tgt0 = np.array([w.get(a, 0.0) for a in ASSETS])
