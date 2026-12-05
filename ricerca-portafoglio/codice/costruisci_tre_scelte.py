@@ -8,5 +8,5 @@ for sc in d["scenari"].values():
         for q in ("finale", "finale_oggi"): o[q] = {str(k): v for k, v in o[q].items()}
 blob = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 t = (APP / "tre_scelte.template.html").read_text(encoding="utf-8")
-t = t.replace("/*__MOTORE__*/", (APP / "motore.js").read_text(encoding="utf-8")).replace("/*__ROBOT__*/", (APP / "robot.js").read_text(encoding="utf-8")).replace("/*__DATA__*/null", blob)
+t = t.replace("/*__MOTORE__*/", (APP / "motore.js").read_text(encoding="utf-8")).replace("/*__ROBOT__*/", (APP / "robot.js").read_text(encoding="utf-8")).replace("/*__DATA__*/null", blob).replace("/*__E09__*/null", (R / "esperimenti/E09_statistiche.json").read_text(encoding="utf-8").replace("</", "<\\/"))
 (APP / "tre_scelte.html").write_text(t, encoding="utf-8"); print("ok", len(t) // 1024, "KB")

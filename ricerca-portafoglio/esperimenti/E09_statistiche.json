@@ -1,0 +1,837 @@
+{
+ "A": {
+  "base": {
+   "Tranquilla": {
+    "rend_annuo_netto": 0.046239080768856966,
+    "rend_annuo_lordo": 0.05079192458844661,
+    "volatilita": 0.03954471163016583,
+    "sharpe": 0.6234119454704459,
+    "sortino": 0.9405813870668405,
+    "calmar": 0.7546955855279391,
+    "profit_factor": 2.6562649516961674,
+    "mesi_positivi": 0.7109708333333333,
+    "peggior_mese_tipico": -0.0357055385337221,
+    "peggior_mese_1su20": -0.05562308717912556,
+    "peggiori_12m_tipico": -0.04483175486342428,
+    "calo": {
+     "medio": 0.07676013576871432,
+     "mediano": 0.06784313508738704,
+     "piu_frequente": 0.045,
+     "caso_brutto": 0.15179718296776812
+    },
+    "episodi_10anni": {
+     "oltre_5": 0.9135,
+     "oltre_10": 0.2451,
+     "p_almeno_uno_5": 0.7146,
+     "p_almeno_uno_10": 0.2397
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.5210533333333334,
+     "durata_media": 4.423006221719457
+    }
+   },
+   "Equilibrata": {
+    "rend_annuo_netto": 0.05565659290359792,
+    "rend_annuo_lordo": 0.06414655676304215,
+    "volatilita": 0.04908496310510518,
+    "sharpe": 0.7733903641626585,
+    "sortino": 1.2100673144421663,
+    "calmar": 0.8406549181661749,
+    "profit_factor": 2.6084278697271275,
+    "mesi_positivi": 0.6939075,
+    "peggior_mese_tipico": -0.03982663631346395,
+    "peggior_mese_1su20": -0.054470104540745745,
+    "peggiori_12m_tipico": -0.05542449739408922,
+    "calo": {
+     "medio": 0.08199996658298618,
+     "mediano": 0.0742921960150254,
+     "piu_frequente": 0.055,
+     "caso_brutto": 0.14510932470441135
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.5133,
+     "oltre_10": 0.25,
+     "p_almeno_uno_5": 0.8826,
+     "p_almeno_uno_10": 0.2428
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.5320841666666667,
+     "durata_media": 4.099382477807796
+    }
+   },
+   "Crescita": {
+    "rend_annuo_netto": 0.06313268153567408,
+    "rend_annuo_lordo": 0.07420286880965943,
+    "volatilita": 0.05454610181003892,
+    "sharpe": 0.8734324105428259,
+    "sortino": 1.5364878642814974,
+    "calmar": 1.1904495517337668,
+    "profit_factor": 2.7579498873731954,
+    "mesi_positivi": 0.6453975,
+    "peggior_mese_tipico": -0.03633949714392115,
+    "peggior_mese_1su20": -0.03647669864323122,
+    "peggiori_12m_tipico": -0.042536730475423834,
+    "calo": {
+     "medio": 0.06547774101196248,
+     "mediano": 0.06086241156269784,
+     "piu_frequente": 0.055,
+     "caso_brutto": 0.106769582028805
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.0413,
+     "oltre_10": 0.076,
+     "p_almeno_uno_5": 0.7023,
+     "p_almeno_uno_10": 0.075
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.5581141666666667,
+     "durata_media": 3.9379391100702574
+    }
+   },
+   "S&P 500": {
+    "rend_annuo_netto": 0.09810576153196104,
+    "rend_annuo_lordo": 0.11956525037470778,
+    "volatilita": 0.14452920212044607,
+    "sharpe": 0.6800265676558517,
+    "sortino": 1.0672414790869742,
+    "calmar": 0.4429900212945253,
+    "profit_factor": 1.9013396239049998,
+    "mesi_positivi": 0.62476,
+    "peggior_mese_tipico": -0.10403353015964478,
+    "peggior_mese_1su20": -0.13358764877181561,
+    "peggiori_12m_tipico": -0.22170777849696588,
+    "calo": {
+     "medio": 0.2764518559698247,
+     "mediano": 0.26996486724267355,
+     "piu_frequente": 0.195,
+     "caso_brutto": 0.4604530621454428
+    },
+    "episodi_10anni": {
+     "oltre_5": 5.4226,
+     "oltre_10": 3.3684,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 0.9966
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6604825,
+     "durata_media": 4.990019071837254
+    }
+   }
+  },
+  "prudente": {
+   "Tranquilla": {
+    "rend_annuo_netto": 0.03756024129157287,
+    "rend_annuo_lordo": 0.03938356035264656,
+    "volatilita": 0.03776328404028967,
+    "sharpe": 0.3598463170959227,
+    "sortino": 0.518733087034442,
+    "calmar": 0.5387867872079624,
+    "profit_factor": 2.2876782620728786,
+    "mesi_positivi": 0.6925833333333333,
+    "peggior_mese_tipico": -0.035917515342233086,
+    "peggior_mese_1su20": -0.05659491842747433,
+    "peggiori_12m_tipico": -0.051382977708226696,
+    "calo": {
+     "medio": 0.08269599803902782,
+     "mediano": 0.07352407752372914,
+     "piu_frequente": 0.045,
+     "caso_brutto": 0.16052341411091126
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.0115,
+     "oltre_10": 0.2915,
+     "p_almeno_uno_5": 0.769,
+     "p_almeno_uno_10": 0.2844
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.5792883333333333,
+     "durata_media": 5.321136033070505
+    }
+   },
+   "Equilibrata": {
+    "rend_annuo_netto": 0.03861495198098608,
+    "rend_annuo_lordo": 0.042298657115105054,
+    "volatilita": 0.04454410428684091,
+    "sharpe": 0.3764785711169002,
+    "sortino": 0.5442655287956321,
+    "calmar": 0.5071026261932063,
+    "profit_factor": 2.064092986797852,
+    "mesi_positivi": 0.6620158333333334,
+    "peggior_mese_tipico": -0.03917407610665097,
+    "peggior_mese_1su20": -0.05563194878130184,
+    "peggiori_12m_tipico": -0.0645128294759496,
+    "calo": {
+     "medio": 0.08924883789410246,
+     "mediano": 0.0808085655595619,
+     "piu_frequente": 0.055,
+     "caso_brutto": 0.16060491194704937
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.548,
+     "oltre_10": 0.3138,
+     "p_almeno_uno_5": 0.9214,
+     "p_almeno_uno_10": 0.3077
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6242116666666667,
+     "durata_media": 5.385114201311334
+    }
+   },
+   "Crescita": {
+    "rend_annuo_netto": 0.034841746554919895,
+    "rend_annuo_lordo": 0.04178256113236023,
+    "volatilita": 0.05394462734508947,
+    "sharpe": 0.3123952961174166,
+    "sortino": 0.47978378833717134,
+    "calmar": 0.4622427927407581,
+    "profit_factor": 1.8084164253703472,
+    "mesi_positivi": 0.5912066666666667,
+    "peggior_mese_tipico": -0.0389849407494286,
+    "peggior_mese_1su20": -0.03919889964297296,
+    "peggiori_12m_tipico": -0.07050253511620386,
+    "calo": {
+     "medio": 0.09625988635557556,
+     "mediano": 0.08943885708698601,
+     "piu_frequente": 0.075,
+     "caso_brutto": 0.164657735320385
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.9528,
+     "oltre_10": 0.4531,
+     "p_almeno_uno_5": 0.9584,
+     "p_almeno_uno_10": 0.4141
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.7237825,
+     "durata_media": 7.141861418614186
+    }
+   },
+   "S&P 500": {
+    "rend_annuo_netto": 0.047096744754348,
+    "rend_annuo_lordo": 0.05993476113298524,
+    "volatilita": 0.144529202120446,
+    "sharpe": 0.29827470372990483,
+    "sortino": 0.4321547439614643,
+    "calmar": 0.1922659197351986,
+    "profit_factor": 1.4312136840662417,
+    "mesi_positivi": 0.57055,
+    "peggior_mese_tipico": -0.10862370636068974,
+    "peggior_mese_1su20": -0.1381778249728608,
+    "peggiori_12m_tipico": -0.26441859552844527,
+    "calo": {
+     "medio": 0.3258815655722424,
+     "mediano": 0.32150749837799975,
+     "piu_frequente": 0.205,
+     "caso_brutto": 0.5525552264270925
+    },
+    "episodi_10anni": {
+     "oltre_5": 4.6963,
+     "oltre_10": 2.7959,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 0.9976
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.7652883333333333,
+     "durata_media": 7.182743118542472
+    }
+   }
+  },
+  "pessimista": {
+   "Tranquilla": {
+    "rend_annuo_netto": 0.0354480851788872,
+    "rend_annuo_lordo": 0.036565506592041275,
+    "volatilita": 0.03738382475517286,
+    "sharpe": 0.29105314188538745,
+    "sortino": 0.4142663074321894,
+    "calmar": 0.48706252618054746,
+    "profit_factor": 2.196823454238329,
+    "mesi_positivi": 0.6871641666666667,
+    "peggior_mese_tipico": -0.0360369750372489,
+    "peggior_mese_1su20": -0.05690108294373364,
+    "peggiori_12m_tipico": -0.05328146467206335,
+    "calo": {
+     "medio": 0.08472751634200903,
+     "mediano": 0.07565823615538148,
+     "piu_frequente": 0.045,
+     "caso_brutto": 0.16249229864912063
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.0406,
+     "oltre_10": 0.3085,
+     "p_almeno_uno_5": 0.785,
+     "p_almeno_uno_10": 0.3007
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.5966383333333334,
+     "durata_media": 5.638074984247007
+    }
+   },
+   "Equilibrata": {
+    "rend_annuo_netto": 0.034271484030111155,
+    "rend_annuo_lordo": 0.03657984323497554,
+    "volatilita": 0.043282662635358904,
+    "sharpe": 0.2574533817549205,
+    "sortino": 0.36643737248289276,
+    "calmar": 0.4257200488661762,
+    "profit_factor": 1.9246753655574382,
+    "mesi_positivi": 0.6518175,
+    "peggior_mese_tipico": -0.03900922715284272,
+    "peggior_mese_1su20": -0.0560310620793083,
+    "peggiori_12m_tipico": -0.06650319730559856,
+    "calo": {
+     "medio": 0.0922408572739176,
+     "mediano": 0.08344085721793426,
+     "piu_frequente": 0.065,
+     "caso_brutto": 0.16701491630920876
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.542,
+     "oltre_10": 0.3421,
+     "p_almeno_uno_5": 0.9306,
+     "p_almeno_uno_10": 0.3354
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6545358333333333,
+     "durata_media": 5.990594172975453
+    }
+   },
+   "Crescita": {
+    "rend_annuo_netto": 0.0268412411446729,
+    "rend_annuo_lordo": 0.03240001096579703,
+    "volatilita": 0.05378862918298258,
+    "sharpe": 0.14403346676645754,
+    "sortino": 0.21328865170538636,
+    "calmar": 0.3165340897136462,
+    "profit_factor": 1.5988415446315674,
+    "mesi_positivi": 0.5578016666666666,
+    "peggior_mese_tipico": -0.039765916413729174,
+    "peggior_mese_1su20": -0.03998327132590551,
+    "peggiori_12m_tipico": -0.07880685443470792,
+    "calo": {
+     "medio": 0.10962339602564272,
+     "mediano": 0.1027938280382481,
+     "piu_frequente": 0.075,
+     "caso_brutto": 0.19075422844014212
+    },
+    "episodi_10anni": {
+     "oltre_5": 2.0757,
+     "oltre_10": 0.5806,
+     "p_almeno_uno_5": 0.979,
+     "p_almeno_uno_10": 0.5207
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.7746225,
+     "durata_media": 8.767942808766813
+    }
+   },
+   "S&P 500": {
+    "rend_annuo_netto": 0.03082832183054718,
+    "rend_annuo_lordo": 0.03994135952451261,
+    "volatilita": 0.14452920212044607,
+    "sharpe": 0.16615731781311072,
+    "sortino": 0.23557373211029847,
+    "calmar": 0.12039578169094034,
+    "profit_factor": 1.2955639552985176,
+    "mesi_positivi": 0.5371616666666666,
+    "peggior_mese_tipico": -0.11021573093481263,
+    "peggior_mese_1su20": -0.13976984954698346,
+    "peggiori_12m_tipico": -0.2787229272695615,
+    "calo": {
+     "medio": 0.34882075165985305,
+     "mediano": 0.3471493325233288,
+     "piu_frequente": 0.205,
+     "caso_brutto": 0.5891272473485816
+    },
+    "episodi_10anni": {
+     "oltre_5": 4.2225,
+     "oltre_10": 2.6431,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 0.999
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.8150233333333333,
+     "durata_media": 8.527965580823603
+    }
+   }
+  },
+  "storia": {
+   "Tranquilla": {
+    "rend_annuo_netto": 0.035146119069142445,
+    "rend_annuo_lordo": 0.03889703117470367,
+    "volatilita": 0.06682830478387351,
+    "sharpe": 0.4312362998757212,
+    "sortino": 0.6160780469288458,
+    "calmar": 0.3225126291207356,
+    "profit_factor": 1.5990364733930378,
+    "mesi_positivi": 0.6333333333333333,
+    "peggior_mese_tipico": -0.06383128244455927,
+    "peggior_mese_1su20": -0.06383128244455927,
+    "peggiori_12m_tipico": -0.22992298237406494,
+    "calo": {
+     "medio": 0.24590367701205174,
+     "mediano": 0.24590367701205174,
+     "piu_frequente": 0.245,
+     "caso_brutto": 0.24590367701205174
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.0,
+     "oltre_10": 0.5,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 1.0
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.7541666666666667,
+     "durata_media": 10.647058823529411
+    }
+   },
+   "Equilibrata": {
+    "rend_annuo_netto": 0.04614999779380757,
+    "rend_annuo_lordo": 0.051187965656887435,
+    "volatilita": 0.06482677536324748,
+    "sharpe": 0.6245964019374779,
+    "sortino": 0.9254140171849305,
+    "calmar": 0.4913152754288999,
+    "profit_factor": 1.8435927968199117,
+    "mesi_positivi": 0.6416666666666667,
+    "peggior_mese_tipico": -0.06385382214152957,
+    "peggior_mese_1su20": -0.06385382214152957,
+    "peggiori_12m_tipico": -0.2062084674120973,
+    "calo": {
+     "medio": 0.2137042025615995,
+     "mediano": 0.2137042025615995,
+     "piu_frequente": 0.215,
+     "caso_brutto": 0.2137042025615995
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.5,
+     "oltre_10": 0.5,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 1.0
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6875,
+     "durata_media": 6.346153846153846
+    }
+   },
+   "Crescita": {
+    "rend_annuo_netto": 0.05992647668647799,
+    "rend_annuo_lordo": 0.06658505337036558,
+    "volatilita": 0.0549840065810585,
+    "sharpe": 0.9911658646327627,
+    "sortino": 1.7881094809820415,
+    "calmar": 1.4826304810300368,
+    "profit_factor": 2.4704472576282455,
+    "mesi_positivi": 0.6333333333333333,
+    "peggior_mese_tipico": -0.03709045430490121,
+    "peggior_mese_1su20": -0.03709045430490121,
+    "peggiori_12m_tipico": -0.09162135129098448,
+    "calo": {
+     "medio": 0.09281049987416112,
+     "mediano": 0.09281049987416112,
+     "piu_frequente": 0.095,
+     "caso_brutto": 0.09281049987416112
+    },
+    "episodi_10anni": {
+     "oltre_5": 0.5,
+     "oltre_10": 0.0,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 0.0
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6,
+     "durata_media": 4.9655172413793105
+    }
+   },
+   "S&P 500": {
+    "rend_annuo_netto": 0.1020393315577588,
+    "rend_annuo_lordo": 0.11663533975677254,
+    "volatilita": 0.14584947132230874,
+    "sharpe": 0.7528169220410157,
+    "sortino": 1.1948931335763044,
+    "calmar": 0.5346976769076224,
+    "profit_factor": 1.8619263836892905,
+    "mesi_positivi": 0.625,
+    "peggior_mese_tipico": -0.13358764877181561,
+    "peggior_mese_1su20": -0.13358764877181561,
+    "peggiori_12m_tipico": -0.33500309453172616,
+    "calo": {
+     "medio": 0.46170853672209666,
+     "mediano": 0.46170853672209666,
+     "piu_frequente": 0.465,
+     "caso_brutto": 0.46170853672209666
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.5,
+     "oltre_10": 1.5,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 1.0
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6625,
+     "durata_media": 5.3
+    }
+   }
+  }
+ },
+ "B": {
+  "base": {
+   "Tranquilla": {
+    "perdita_da_btp_media": -0.06887499484879941,
+    "perdita_da_rischio_media": -0.00788514091991492,
+    "btp_causa_principale": 0.89,
+    "mesi_dall_inizio_mediana": 30.0,
+    "calo_nei_primi_3_anni": 0.591
+   },
+   "Equilibrata": {
+    "perdita_da_btp_media": -0.03257490507838227,
+    "perdita_da_rischio_media": -0.049425061504603914,
+    "btp_causa_principale": 0.4067,
+    "mesi_dall_inizio_mediana": 53.0,
+    "calo_nei_primi_3_anni": 0.37
+   }
+  },
+  "prudente": {
+   "Tranquilla": {
+    "perdita_da_btp_media": -0.07315380307334969,
+    "perdita_da_rischio_media": -0.009542194965678123,
+    "btp_causa_principale": 0.9318,
+    "mesi_dall_inizio_mediana": 30.0,
+    "calo_nei_primi_3_anni": 0.5859
+   },
+   "Equilibrata": {
+    "perdita_da_btp_media": -0.039345926878328136,
+    "perdita_da_rischio_media": -0.04990291101577433,
+    "btp_causa_principale": 0.4588,
+    "mesi_dall_inizio_mediana": 46.0,
+    "calo_nei_primi_3_anni": 0.4164
+   }
+  },
+  "pessimista": {
+   "Tranquilla": {
+    "perdita_da_btp_media": -0.07413829493388284,
+    "perdita_da_rischio_media": -0.010589221408126192,
+    "btp_causa_principale": 0.9388,
+    "mesi_dall_inizio_mediana": 31.0,
+    "calo_nei_primi_3_anni": 0.5817
+   },
+   "Equilibrata": {
+    "perdita_da_btp_media": -0.041493726878323756,
+    "perdita_da_rischio_media": -0.05074713039559385,
+    "btp_causa_principale": 0.47,
+    "mesi_dall_inizio_mediana": 44.0,
+    "calo_nei_primi_3_anni": 0.4235
+   }
+  },
+  "storia": {
+   "Tranquilla": [
+    {
+     "inizio": "2010-11",
+     "fondo": "2011-11",
+     "recupero": "2012-09",
+     "calo": 0.1427,
+     "contributi": {
+      "BTP": -0.1518,
+      "AZ": 0.0011,
+      "INNOV": 0.0031,
+      "ORO": 0.0115
+     }
+    },
+    {
+     "inizio": "2015-04",
+     "fondo": "2015-06",
+     "recupero": "2016-07",
+     "calo": 0.0701,
+     "contributi": {
+      "BTP": -0.0653,
+      "AZ": -0.0018,
+      "INNOV": -0.0014,
+      "ORO": -0.0012
+     }
+    },
+    {
+     "inizio": "2016-09",
+     "fondo": "2018-10",
+     "recupero": "2019-07",
+     "calo": 0.114,
+     "contributi": {
+      "BTP": -0.1264,
+      "AZ": 0.0146,
+      "INNOV": 0.0178,
+      "ORO": -0.0037
+     }
+    },
+    {
+     "inizio": "2019-10",
+     "fondo": "2020-04",
+     "recupero": "2020-08",
+     "calo": 0.0638,
+     "contributi": {
+      "BTP": -0.0639,
+      "AZ": -0.004,
+      "INNOV": 0.0042,
+      "ORO": 0.0038
+     }
+    },
+    {
+     "inizio": "2021-09",
+     "fondo": "2022-10",
+     "recupero": "non ancora",
+     "calo": 0.2459,
+     "contributi": {
+      "BTP": -0.2347,
+      "AZ": -0.002,
+      "INNOV": -0.0044,
+      "ORO": 0.0038
+     }
+    }
+   ],
+   "Equilibrata": [
+    {
+     "inizio": "2007-11",
+     "fondo": "2008-06",
+     "recupero": "2009-07",
+     "calo": 0.0549,
+     "contributi": {
+      "BTP": -0.0072,
+      "AZ": -0.0303,
+      "INNOV": -0.0174,
+      "ORO": 0.0057
+     }
+    },
+    {
+     "inizio": "2010-11",
+     "fondo": "2011-11",
+     "recupero": "2012-02",
+     "calo": 0.1033,
+     "contributi": {
+      "BTP": -0.1265,
+      "AZ": 0.0024,
+      "INNOV": 0.0063,
+      "ORO": 0.0237
+     }
+    },
+    {
+     "inizio": "2015-04",
+     "fondo": "2015-09",
+     "recupero": "2016-07",
+     "calo": 0.0647,
+     "contributi": {
+      "BTP": -0.0343,
+      "AZ": -0.0159,
+      "INNOV": -0.0062,
+      "ORO": -0.0057
+     }
+    },
+    {
+     "inizio": "2018-05",
+     "fondo": "2018-10",
+     "recupero": "2019-04",
+     "calo": 0.0813,
+     "contributi": {
+      "BTP": -0.0909,
+      "AZ": 0.0034,
+      "INNOV": 0.0095,
+      "ORO": -0.0021
+     }
+    },
+    {
+     "inizio": "2020-03",
+     "fondo": "2020-03",
+     "recupero": "2020-07",
+     "calo": 0.0639,
+     "contributi": {
+      "BTP": -0.0386,
+      "AZ": -0.0193,
+      "INNOV": -0.0069,
+      "ORO": -0.0003
+     }
+    },
+    {
+     "inizio": "2021-09",
+     "fondo": "2022-10",
+     "recupero": "2024-12",
+     "calo": 0.2137,
+     "contributi": {
+      "BTP": -0.1956,
+      "AZ": -0.0041,
+      "INNOV": -0.009,
+      "ORO": 0.0079
+     }
+    }
+   ],
+   "Crescita": [
+    {
+     "inizio": "2015-04",
+     "fondo": "2015-09",
+     "recupero": "2016-06",
+     "calo": 0.0603,
+     "contributi": {
+      "AZ": -0.0113,
+      "INNOV": -0.0089,
+      "ORO": -0.0245,
+      "BTP": -0.0119,
+      "LIQ": -0.0
+     }
+    },
+    {
+     "inizio": "2021-12",
+     "fondo": "2022-12",
+     "recupero": "2023-12",
+     "calo": 0.0928,
+     "contributi": {
+      "AZ": -0.0099,
+      "INNOV": -0.0274,
+      "ORO": 0.0123,
+      "BTP": -0.0561,
+      "LIQ": 0.0002
+     }
+    }
+   ],
+   "S&P 500": [
+    {
+     "inizio": "2007-06",
+     "fondo": "2009-02",
+     "recupero": "2012-01",
+     "calo": 0.4617,
+     "contributi": {
+      "SP500": -0.4592
+     }
+    },
+    {
+     "inizio": "2015-04",
+     "fondo": "2015-09",
+     "recupero": "2015-11",
+     "calo": 0.1064,
+     "contributi": {
+      "SP500": -0.1052
+     }
+    },
+    {
+     "inizio": "2015-12",
+     "fondo": "2016-02",
+     "recupero": "2016-11",
+     "calo": 0.1054,
+     "contributi": {
+      "SP500": -0.1048
+     }
+    },
+    {
+     "inizio": "2017-03",
+     "fondo": "2017-08",
+     "recupero": "2017-10",
+     "calo": 0.058,
+     "contributi": {
+      "SP500": -0.0568
+     }
+    },
+    {
+     "inizio": "2018-09",
+     "fondo": "2018-12",
+     "recupero": "2019-03",
+     "calo": 0.1335,
+     "contributi": {
+      "SP500": -0.1327
+     }
+    },
+    {
+     "inizio": "2019-05",
+     "fondo": "2019-05",
+     "recupero": "2019-07",
+     "calo": 0.0637,
+     "contributi": {
+      "SP500": -0.0635
+     }
+    },
+    {
+     "inizio": "2020-02",
+     "fondo": "2020-03",
+     "recupero": "2020-08",
+     "calo": 0.198,
+     "contributi": {
+      "SP500": -0.1976
+     }
+    },
+    {
+     "inizio": "2022-01",
+     "fondo": "2022-06",
+     "recupero": "2023-11",
+     "calo": 0.1499,
+     "contributi": {
+      "SP500": -0.1488
+     }
+    },
+    {
+     "inizio": "2025-02",
+     "fondo": "2025-04",
+     "recupero": "2025-10",
+     "calo": 0.1619,
+     "contributi": {
+      "SP500": -0.1613
+     }
+    }
+   ]
+  }
+ },
+ "C": {
+  "H1": {
+   "beta": 3.842493737734686,
+   "t_nw": 5.856122962920904,
+   "r2_in": 0.3522454417666674,
+   "n": 414,
+   "r2_oos": 0.23550174034646054,
+   "sharpe_regola": 0.2696635719696392,
+   "sharpe_tenere": 0.2698202485999757,
+   "quota_mesi_dentro": 0.7862903225806451,
+   "cambi": 6,
+   "passa": false,
+   "segnale_oggi": 0.017269545,
+   "data_segnale": "2026-09-30",
+   "previsione_oggi": 0.01891660510567922
+  },
+  "H2": {
+   "beta": 3.167011443865012,
+   "t_nw": 4.464658560855269,
+   "r2_in": 0.3293854352779986,
+   "n": 414,
+   "r2_oos": 0.3078642171337499,
+   "sharpe_regola": 0.2610267803193451,
+   "sharpe_tenere": 0.2698202485999757,
+   "quota_mesi_dentro": 0.8790322580645161,
+   "cambi": 4,
+   "passa": false,
+   "segnale_oggi": 0.008879090909,
+   "data_segnale": "2026-09-30",
+   "previsione_oggi": -0.00028596188167502243
+  },
+  "H3": {
+   "beta": 0.5844845390460243,
+   "t_nw": 0.42502425790222587,
+   "r2_in": 0.005315265380036793,
+   "n": 402,
+   "r2_oos": -0.10280695449956889,
+   "sharpe_regola": 0.2698202485999757,
+   "sharpe_tenere": 0.2698202485999757,
+   "quota_mesi_dentro": 1.0,
+   "cambi": 0,
+   "passa": false,
+   "segnale_oggi": 0.008029999999999995,
+   "data_segnale": "2026-09-30",
+   "previsione_oggi": 0.05746522114908472
+  },
+  "H4": {
+   "beta": 3.4346763397488114,
+   "t_nw": 1.6484381475221344,
+   "r2_in": 0.04496317672621453,
+   "n": 414,
+   "r2_oos": -0.021203456232143036,
+   "sharpe_regola": 0.7904245873341312,
+   "sharpe_tenere": 0.6294331479817107,
+   "quota_mesi_dentro": 0.8548387096774194,
+   "cambi": 10,
+   "passa": false,
+   "segnale_oggi": 0.008390454091000001,
+   "data_segnale": "2026-09-30",
+   "previsione_oggi": 0.08154510796223811
+  }
+ }
+}

@@ -123,6 +123,18 @@ ul{padding-left:1.2em;margin:.3em 0}li{margin:.25em 0}
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
+<h2>Tutti i numeri, come li guarda un professionista</h2>
+<p>Le stesse misure per le tre scelte e per l'S&amp;P 500. Seguono il futuro scelto in alto; l'ultima scelta mostra gli anni veri 2006–2026. Sono calcolate sul valore del conto mese per mese, con il BTP al prezzo del giorno.</p>
+<div class="seg" id="stSeg" role="group" aria-label="Periodo"><button data-s="cur" class="on">Futuro scelto in alto</button><button data-s="storia">Anni veri 2006–2026</button></div>
+<div class="panel" style="margin-top:12px"><div class="scroll"><table><thead id="stHead"></thead><tbody id="stTab"></tbody></table></div>
+<p class="note" id="stNote"></p></div>
+<div style="display:grid;gap:16px;margin-top:16px">
+ <div class="panel"><h3>Da cosa vengono i cali</h3><div id="causa"></div></div>
+ <div class="panel"><h3>Si può prevedere qualcosa dai tassi?</h3><div id="prev"></div></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
 <h2>Gli ultimi 20 anni veri, ottobre 2006 – settembre 2026</h2>
 <p id="histLead"></p>
 <div class="panel"><div class="fig" id="fHist" style="min-height:340px"></div></div>
@@ -171,6 +183,7 @@ ul{padding-left:1.2em;margin:.3em 0}li{margin:.25em 0}
 <script>
 {
 const DATA = /*__DATA__*/null;
+const E9 = /*__E09__*/null;
 const S = DATA.scenari, CAP = 250000, OPT = ["Tranquilla","Equilibrata","Crescita"], REC = "Equilibrata";
 const eur = x => Math.round(x).toLocaleString("it-IT") + " €", k = x => Math.round(x/1000) + "k";
 const pc = x => x < .005 ? "meno dell'1%" : Math.round(x*100) + "%";
@@ -304,6 +317,26 @@ $("know").innerHTML = [
  `<b>Le cedole</b> (circa 7.000 € netti l'anno nell'Equilibrata) arrivano sul conto e sono sempre disponibili. Spenderle però abbassa il minimo finale della stessa cifra.`,
  `<b>Nessuna delle tre scelte</b> arriva a 400.000 € con alta probabilità nei futuri prudente e pessimista. 400.000 € sono possibili, non sicuri.`
 ].map(x => `<li>${x}</li>`).join("");
+let stMode = "cur";
+document.querySelectorAll("#stSeg button").forEach(b => b.onclick = () => {stMode = b.dataset.s; document.querySelectorAll("#stSeg button").forEach(x => x.className = x === b ? "on" : ""); stRender()});
+function stRender(){
+ const key = stMode === "storia" ? "storia" : cur, T = E9.A[key], N = ["Tranquilla","Equilibrata","Crescita","S&P 500"], P = x => (x*100).toFixed(1).replace(".",",") + "%", F2 = x => x.toFixed(2).replace(".",","), F1 = x => x.toFixed(1).replace(".",",");
+ $("stHead").innerHTML = `<tr><th>${key==="storia"?"Anni veri 2006–2026":FUT[cur][0]}</th>${N.map(n => `<th class="n">${n.replace("&","&amp;")}</th>`).join("")}</tr>`;
+ const R = [["Rendimento l'anno, netto di tasse", o => P(o.rend_annuo_netto)], ["Oscillazione l'anno (volatilità)", o => P(o.volatilita)],
+  ["Sharpe: guadagno per unità di rischio", o => F2(o.sharpe)], ["Sortino: guadagno per unità di discesa", o => F2(o.sortino)], ["Calmar: guadagno / calo massimo", o => F2(o.calmar)],
+  ["Profit factor: mesi buoni / mesi cattivi", o => F2(o.profit_factor)], ["Mesi in guadagno", o => Math.round(o.mesi_positivi*100) + "%"],
+  ["Peggior mese (tipico)", o => P(o.peggior_mese_tipico)], ["Peggiori 12 mesi (tipico)", o => P(o.peggiori_12m_tipico)],
+  ["Calo massimo in 10 anni: medio", o => "−" + P(o.calo.medio)], ["… il valore più frequente", o => "−" + P(o.calo.piu_frequente)], ["… 1 caso su 20", o => `<span class="${o.calo.caso_brutto>.15?"warn":""}">−${P(o.calo.caso_brutto)}</span>`],
+  ["Cali oltre il 5%, ogni 10 anni", o => F1(o.episodi_10anni.oltre_5)], ["Cali oltre il 10%, ogni 10 anni", o => F1(o.episodi_10anni.oltre_10)],
+  ["Tempo sotto il massimo precedente", o => Math.round(o.mesi_sotto_massimo.quota*100) + "%"], ["Durata media di una discesa", o => F1(o.mesi_sotto_massimo.durata_media) + " mesi"]];
+ $("stTab").innerHTML = R.map(([l,f]) => `<tr><td>${l}</td>${N.map(n => `<td class="n">${f(T[n])}</td>`).join("")}</tr>`).join("");
+ $("stNote").innerHTML = key === "storia" ? "Negli anni veri c'è un solo percorso, quindi \"medio\", \"più frequente\" e \"1 caso su 20\" coincidono. Qui il BTP è rinnovato ogni anno a 10 anni: il calo del 2022 (tassi da 0,7% a 4,5%) pesa più che su un BTP comprato oggi al 4,68% e tenuto fino a scadenza." : "Valori tipici su 10.000 futuri. Sharpe sopra 0,5 è buono, sopra 1 molto buono; profit factor sopra 1,5 è solido. Il \"tempo sotto il massimo\" è alto per tutti: è normale, il conto passa più tempo a recuperare che a fare nuovi record, anche quando sale.";
+ const C = E9.B[cur], eqh = E9.B.storia.Equilibrata, nm = {BTP:"BTP",AZ:"azioni",INNOV:"tecnologia",ORO:"oro"}, why = {"2007-11":"crisi finanziaria","2010-11":"crisi dello spread italiano","2015-04":"vendite sui Bund e sui BTP, Grecia","2018-05":"crisi di governo, spread a 300","2020-03":"Covid","2021-09":"inflazione e rialzo dei tassi BCE"};
+ $("causa").innerHTML = `<p>Nei 10.000 futuri (${FUT[cur][0].toLowerCase()}), nel calo più grande di ogni percorso:</p><ul><li><b>Equilibrata:</b> in media −${P(-C.Equilibrata.perdita_da_btp_media)} dal BTP e −${P(-C.Equilibrata.perdita_da_rischio_media)} da azioni e oro. Il BTP è la causa principale ${Math.round(C.Equilibrata.btp_causa_principale*100)} volte su 100.</li><li><b>Tranquilla:</b> il BTP è la causa principale ${Math.round(C.Tranquilla.btp_causa_principale*100)} volte su 100.</li></ul><p>Negli anni veri, l'Equilibrata è scesa più del 5% queste volte:</p><ul>${eqh.map(e => `<li><b>${e.inizio} → ${e.fondo}</b>, −${P(e.calo)}: ${why[e.inizio]||""}. ${Object.entries(e.contributi).filter(([a,v])=>Math.abs(v)>=.005).map(([a,v])=>`${nm[a]} ${v>0?"+":"−"}${P(Math.abs(v))}`).join(", ")}; recuperato ${e.recupero}.</li>`).join("")}</ul><p class="note">Un calo del BTP è "sulla carta": tenuto fino al 2036 torna a 100. Un calo di azioni e oro è vero solo se si vende in quel momento.</p>`;
+ const H = E9.C, lab = {H1:"Pendenza dei tassi (BTP 10 anni − tasso a 3 mesi) → BTP nei 12 mesi dopo",H2:"Spread BTP−Bund → BTP contro Bund nei 12 mesi dopo",H3:"Salita dei tassi nell'ultimo anno → BTP nei 12 mesi dopo",H4:"Pendenza dei tassi tedeschi → azioni nei 12 mesi dopo"};
+ $("prev").innerHTML = `<p>Quattro idee, con i criteri scritti prima del test: prevedere davvero (forza statistica sopra 2,5), funzionare anche su anni non usati per costruirla, e far guadagnare davvero con una regola semplice.</p><div class="scroll"><table><thead><tr><th>Idea</th><th class="n">Forza (t)</th><th class="n">Prevede fuori campione</th><th class="n">Sharpe regola / tenere</th><th>Esito</th></tr></thead><tbody>${Object.keys(H).map(h => `<tr><td>${lab[h]}</td><td class="n">${F1(H[h].t_nw)}</td><td class="n">${H[h].r2_oos>0?"sì, "+Math.round(H[h].r2_oos*100)+"%":"no"}</td><td class="n">${F2(H[h].sharpe_regola)} / ${F2(H[h].sharpe_tenere)}</td><td>${H[h].passa?"<span class=okc>passa</span>":"<span class=warn>non passa</span>"}</td></tr>`).join("")}</tbody></table></div>
+ <p><b>La lezione:</b> i tassi prevedono bene <i>quanto</i> renderà un BTP (più rende oggi, più renderà), ma non <i>quando</i> conviene entrare o uscire: la regola di entrata e uscita non guadagna più del tenere. Il vantaggio prevedibile del BTP è il suo rendimento, e comprandolo oggi al 4,68% e tenendolo fino al 2036 lo si incassa già tutto. L'idea sulle azioni (4) ha evitato il 2008, ma in un solo episodio: non è affidabile.</p>`;
+}
 const RB = Robot.make(DATA.robot, Motore, 10000);
 const PRE = {Tranquilla:{floor:300000,AZ:50,INNOV:25,ORO:25,LIQ:0},Equilibrata:{floor:250000,AZ:50,INNOV:25,ORO:25,LIQ:0},Crescita:{floor:87000,AZ:10,INNOV:10,ORO:30,LIQ:25}};
 const NM = {AZ:"mondo",INNOV:"tecnologia",ORO:"oro",LIQ:"BOT"}, it = (x,d=2) => x.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -355,7 +388,7 @@ function rbDraw(o){
 document.querySelectorAll("#rbPre button").forEach(b => b.onclick = () => rbSet(b.dataset.p));
 document.querySelectorAll(".ctl input").forEach(i => i.oninput = () => {document.querySelectorAll("#rbPre button").forEach(b => b.className = ""); rbGo()});
 $("rY").value = (DATA.robot.btp_oggi*100).toFixed(2); $("rI").value = 3; $("rG").value = 400000;
-const _render = render; render = function(){_render(); rbShow()};
+const _render = render; render = function(){_render(); rbShow(); stRender()};
 rbSet("Equilibrata");
 render();
 }
