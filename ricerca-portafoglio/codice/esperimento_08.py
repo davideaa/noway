@@ -96,6 +96,10 @@ def mdd1(x):
 out["storia"] = dict(date=[d.strftime("%Y-%m") for d in W.index], serie={k: [round(float(x) * CAP) for x in v] for k, v in hist.items()},
                      sintesi={k: dict(finale=round(float(v[-1]) * CAP), annuo=float(v[-1] ** (12 / n) - 1), calo_max=mdd1(v)) for k, v in hist.items()})
 print("STORIA", json.dumps(out["storia"]["sintesi"]))
+# data for the in-page simulator (app/robot.js), same 7-decimal rounding as the app
+out["robot"] = dict(date=[d.strftime("%Y-%m") for d in W.index], dy=[round(float(x), 7) for x in dy],
+                    **{a: [round(float(x), 7) for x in W[a].values] for a in ("AZ", "INNOV", "ORO", "LIQ")},
+                    scenari={k: {a: t for a, t in v.items() if a != "BTP"} for k, v in SC.items()}, btp_oggi=YLD, liq=.026)
 (ROOT / "esperimenti/E08_tre_opzioni.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
 print("fattore pavimento", round(FLOOR_F, 4), "BTP solo garantito", out["btp_solo_garantito"], "con cedole in liquidità", out["btp_solo_con_cedole_in_liquidita"])
 for sc, res in out["scenari"].items():

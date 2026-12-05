@@ -59,6 +59,16 @@ th{font-weight:500;color:var(--mute)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 ul{padding-left:1.2em;margin:.3em 0}li{margin:.25em 0}
 .note{font-size:13px;color:var(--mute)}
+.robot{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;margin-top:14px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;margin:4px 0 10px}
+.sl span{font-size:14px}.sl output{font-weight:500;font-variant-numeric:tabular-nums;font-size:15px}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--acc);min-height:32px;margin:0}
+.sl small{grid-column:1/-1;font-size:12.5px;color:var(--mute);line-height:1.35}
+.ctl h3{font-size:16px;margin:14px 0 4px;color:var(--mute)}.ctl h3:first-child{margin-top:0}
+.rbsum{font-size:15px;margin:0 0 10px}.rbsum b{font-weight:500}
+.warn{color:var(--bad)}.okc{color:var(--good)}
+.hlc{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+@media(max-width:900px){.robot{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.cols,.liq,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.seg button{padding:9px 11px;font-size:14px}}
 </style>
@@ -72,6 +82,35 @@ ul{padding-left:1.2em;margin:.3em 0}li{margin:.25em 0}
 </div>
 <div class="cols" id="cols"></div>
 <div class="legend"><span><i style="background:var(--acc)"></i>caso tipico</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent);height:10px"></i>metà dei casi</span><span><i style="background:color-mix(in srgb,var(--acc) 13%,transparent);height:10px"></i>9 casi su 10</span><span><i style="background:var(--inf)"></i>pareggio con l'inflazione (3% l'anno)</span><span><i style="background:var(--btp);height:8px;width:8px;border-radius:50%"></i>minimo garantito a scadenza</span><span>valori sul conto, già al netto di tasse e costi</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Prova tu: muovi i valori</h2>
+<p>Parti da una delle tre scelte e cambia quello che vuoi: i conti si rifanno da soli, con gli stessi 10.000 futuri, le stesse tasse e gli stessi costi delle schede sopra.</p>
+<div class="seg" id="rbPre" role="group" aria-label="Parti da"><button data-p="Tranquilla">Tranquilla</button><button data-p="Equilibrata" class="on">Equilibrata</button><button data-p="Crescita">Crescita</button></div>
+<div class="robot">
+ <div class="panel ctl">
+  <h3>Il paracadute</h3>
+  <label class="sl"><span>Minimo garantito nel 2036</span><output id="oFloor"></output><input type="range" id="rFloor" min="0" max="340000" step="1000"><small id="sFloor"></small></label>
+  <label class="sl"><span>Rendimento del BTP il giorno dell'acquisto</span><output id="oY"></output><input type="range" id="rY" min="3" max="5.5" step="0.01"><small>Oggi circa 4,68%. Più è basso, più BTP serve per lo stesso minimo.</small></label>
+  <h3>Come dividere il resto</h3>
+  <label class="sl"><span>Azioni mondo</span><output id="oAZ"></output><input type="range" id="rAZ" min="0" max="100" step="1"></label>
+  <label class="sl"><span>Tecnologia</span><output id="oINNOV"></output><input type="range" id="rINNOV" min="0" max="100" step="1"></label>
+  <label class="sl"><span>Oro</span><output id="oORO"></output><input type="range" id="rORO" min="0" max="100" step="1"></label>
+  <label class="sl"><span>BOT e liquidità</span><output id="oLIQ"></output><input type="range" id="rLIQ" min="0" max="100" step="1"><small>Le quattro quote si rifanno a 100 da sole. Ogni gennaio si ribilancia solo questa parte.</small></label>
+  <h3>Il metro</h3>
+  <label class="sl"><span>Inflazione media</span><output id="oI"></output><input type="range" id="rI" min="1.5" max="5" step="0.25"></label>
+  <label class="sl"><span>Obiettivo sul conto nel 2036</span><output id="oG"></output><input type="range" id="rG" min="250000" max="600000" step="10000"></label>
+ </div>
+ <div class="panel">
+  <p class="rbsum" id="rbSum"></p>
+  <div class="scroll"><table><thead id="rbHead"></thead><tbody id="rbTab"></tbody></table></div>
+  <div class="fig" id="fRb" style="min-height:280px"></div>
+  <div class="legend"><span><i style="background:var(--acc)"></i>caso tipico</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent);height:10px"></i>metà dei casi</span><span><i style="background:color-mix(in srgb,var(--acc) 13%,transparent);height:10px"></i>9 casi su 10</span><span><i style="background:var(--inf)"></i>pareggio inflazione</span><span><i style="background:var(--ink);height:1px"></i>obiettivo</span><span id="rbFut"></span></div>
+  <p class="note" id="rbVerd"></p>
+ </div>
+</div>
+<p class="note">Il grafico segue il futuro scelto in alto nella pagina. Qui la Crescita ha il BTP tenuto fino a scadenza invece che rinnovato ogni anno, quindi i suoi numeri differiscono un poco dalla scheda. Calcoli fatti nel browser; il motore è verificato contro quelli del progetto (44 controlli su 44).</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -126,6 +165,10 @@ ul{padding-left:1.2em;margin:.3em 0}li{margin:.25em 0}
 <section class="band" style="padding-top:0"><div class="wrap note">Fonti: rendimenti mensili 1991–2026 di azioni mondo e tecnologia USA (Kenneth French, in euro), oro (Banca Mondiale), rendimento del BTP decennale (FRED/OCSE, ottobre 2026), inflazione italiana (Istat/Eurostat). Calcoli nel progetto, protocollo 08. Tasse: 26% su azioni e oro, 12,5% sui BTP; bollo 0,2% l'anno. È ricerca, non consulenza: prima di investire va vista da un consulente indipendente fee-only iscritto all'albo OCF.</div></section>
 
 <script>
+/*__MOTORE__*/
+/*__ROBOT__*/
+</script>
+<script>
 {
 const DATA = /*__DATA__*/null;
 const S = DATA.scenari, CAP = 250000, OPT = ["Tranquilla","Equilibrata","Crescita"], REC = "Equilibrata";
@@ -140,7 +183,7 @@ const FUT = {base:["Come gli ultimi 20 anni","Gli anni veri dal 2006 al 2026, co
  prudente:["Prudente","Peggio degli ultimi 20 anni: azioni e tecnologia +6% l'anno, oro +4%. Vicino a quello che stimano oggi i grandi gestori."],
  pessimista:["Pessimista","Un decennio perso: azioni e tecnologia +4% l'anno, oro +2%."]};
 let cur = "base";
-document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {cur = b.dataset.s; document.querySelectorAll(".seg button").forEach(x => x.className = x === b ? "on" : ""); render()});
+document.querySelectorAll(".top .seg button").forEach(b => b.onclick = () => {cur = b.dataset.s; document.querySelectorAll(".top .seg button").forEach(x => x.className = x === b ? "on" : ""); render()});
 
 function fan(el, o, hi, lo){
  const draw = () => {const W = el.clientWidth, H = el.clientHeight, L = 42, R = 22, T = 10, B = H - 24, F = o.ventaglio;
@@ -261,6 +304,59 @@ $("know").innerHTML = [
  `<b>Le cedole</b> (circa 7.000 € netti l'anno nell'Equilibrata) arrivano sul conto e sono sempre disponibili. Spenderle però abbassa il minimo finale della stessa cifra.`,
  `<b>Nessuna delle tre scelte</b> arriva a 400.000 € con alta probabilità nei futuri prudente e pessimista. 400.000 € sono possibili, non sicuri.`
 ].map(x => `<li>${x}</li>`).join("");
+const RB = Robot.make(DATA.robot, Motore, 10000);
+const PRE = {Tranquilla:{floor:300000,AZ:50,INNOV:25,ORO:25,LIQ:0},Equilibrata:{floor:250000,AZ:50,INNOV:25,ORO:25,LIQ:0},Crescita:{floor:87000,AZ:10,INNOV:10,ORO:30,LIQ:25}};
+const NM = {AZ:"mondo",INNOV:"tecnologia",ORO:"oro",LIQ:"BOT"}, it = (x,d=2) => x.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
+let rbOut = null, rbRef = null, rbT = null;
+function rbSet(p){const v = PRE[p]; $("rFloor").value = v.floor; for (const a in NM) $("r"+a).value = v[a]; document.querySelectorAll("#rbPre button").forEach(b => b.className = b.dataset.p === p ? "on" : ""); rbGo()}
+function rbRead(){return {floor:+$("rFloor").value, mix:{AZ:+$("rAZ").value,INNOV:+$("rINNOV").value,ORO:+$("rORO").value,LIQ:+$("rLIQ").value}, Y:+$("rY").value/100, infl:1+$("rI").value/100, goal:+$("rG").value}}
+function rbGo(){clearTimeout(rbT); rbT = setTimeout(rbCalc, 40)}
+function rbCalc(){
+ const o = rbRead(), tot = Object.values(o.mix).reduce((s,x)=>s+x,0) || 1;
+ rbOut = RB.calc(o); const R = rbOut, rest = CAP*R.rischio;
+ $("oFloor").textContent = o.floor ? eur(o.floor) : "nessuno"; $("oY").textContent = it(o.Y*100) + "%"; $("oI").textContent = it((o.infl-1)*100) + "%"; $("oG").textContent = eur(o.goal);
+ for (const a in NM) $("o"+a).textContent = Math.round(o.mix[a]/tot*100) + "%";
+ $("sFloor").innerHTML = o.floor ? `Servono <b>${eur(R.btp_euro)}</b> di BTP 2036 (${Math.round(R.btp*100)}%). Il massimo possibile, tutto in BTP, è circa ${eur(CAP*(1+10*o.Y*.875-.02))}.` : "Nessun BTP: tutto lavora, nessun minimo garantito.";
+ $("rbSum").innerHTML = `<b>${eur(R.btp_euro)}</b> in BTP 2036, <b>${eur(rest)}</b> nel resto: ` + Object.keys(NM).filter(a => o.mix[a]).map(a => `${NM[a]} ${eur(rest*o.mix[a]/tot)}`).join(", ") + ".";
+ rbShow(o);
+}
+function rbShow(o){
+ o = o || rbRead(); const R = rbOut; if (!R) return;
+ const nar = innerWidth < 600, E = x => nar ? Math.round(x/1000) + "k" : eur(x);
+ const lab = {base:nar?"Come 20 anni":"Come ultimi 20 anni",prudente:"Prudente",pessimista:nar?"Pessim.":"Pessimista"}, K = Object.keys(R.scen);
+ $("rbHead").innerHTML = `<tr><th>Nel 2036, sul conto</th>${K.map(sc => `<th class="n${sc===cur?" hlc":""}">${lab[sc]}</th>`).join("")}</tr>`;
+ const rows = [["1 caso su 20 (brutto)", r => E(r.finale[5])], ["<b>Caso tipico</b>", r => `<b>${E(r.finale[50])}</b>`], ["1 caso su 20 (buono)", r => E(r.finale[95])],
+  ["Tipico, in soldi di oggi", r => E(r.finale[50]/o.infl**10)], [`Arriva a ${Math.round(o.goal/1000)}.000 €`, r => pc(r.p_obiettivo)], ["Perde potere d'acquisto", r => pc(r.p_perdita_potere)],
+  ["Calo sulla carta, 1 su 20", r => `<span class="${r.calo_brutto>.15?"warn":""}">−${Math.round(r.calo_brutto*100)}%</span>`]];
+ $("rbTab").innerHTML = rows.map(([l,f]) => `<tr><td>${l}</td>${K.map(sc => `<td class="n${sc===cur?" hlc":""}">${f(R.scen[sc])}</td>`).join("")}</tr>`).join("");
+ rbDraw(o);
+}
+function rbDraw(o){
+ const r = rbOut.scen[cur], el = $("fRb"), F = r.ventaglio;
+ $("rbFut").textContent = "futuro: " + FUT[cur][0].toLowerCase();
+ const bad = r.calo_brutto > .15;
+ $("rbVerd").innerHTML = `In questo futuro: tipico <b>${eur(r.finale[50])}</b>, una volta su 20 ${eur(r.finale[5])}. ${o.floor ? `Il minimo di ${eur(o.floor)} è garantito se il BTP si tiene fino al 2036.` : "Nessun minimo garantito."} Lungo la strada il conto scende sulla carta di circa il ${Math.round(r.calo_mediana*100)}% di solito; <span class="${bad?"warn":"okc"}">oltre il 15% in ${pc(r.p_oltre_15)} dei casi</span>.`;
+ const draw = () => {const W = el.clientWidth, H = el.clientHeight, L = 48, R = 96, T = 10, B = H - 24;
+  const hi = Math.max(F[10][4], o.goal, CAP*o.infl**10)*1.04, lo = Math.min(F[10][0]*.95, CAP*.9, ...F.map(q=>q[0]*.98)), X = i => L + (W-L-R)*i/10, Y = v => B - (B-T)*(v-lo)/(hi-lo);
+  const st = [25000,50000,100000,200000].find(x => (hi-lo)/x <= 7) || 250000;
+  let g = []; for (let v = Math.ceil(lo/st)*st; v <= hi; v += st) g.push(`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${k(v)}</text>`);
+  const band = (a,b,op) => `<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[a])).join("")}${F.map((_,i)=>"L"+X(10-i)+","+Y(F[10-i][b])).join("")}Z" fill="color-mix(in srgb,var(--acc) ${op}%,transparent)"/>`;
+  g.push(band(0,4,13), band(1,3,35));
+  g.push(`<line x1="${L}" x2="${W-R}" y1="${Y(o.goal)}" y2="${Y(o.goal)}" stroke="var(--ink)" stroke-width="1"/><text x="${W-R+4}" y="${Y(o.goal)+4}" style="fill:var(--ink)">obiettivo</text>`);
+  g.push(`<path d="${F.map((_,i)=>(i?"L":"M")+X(i)+","+Y(CAP*o.infl**i)).join("")}" fill="none" stroke="var(--inf)" stroke-width="1.6" stroke-dasharray="5 4"/>`);
+  g.push(`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`);
+  if (o.floor) g.push(`<circle cx="${X(10)}" cy="${Y(o.floor)}" r="4.5" fill="var(--btp)"/>`);
+  const labs = [[F[10][2],"var(--acc)","tipico "+k(F[10][2])],[F[10][0],"var(--mute)","1 su 20 "+k(F[10][0])]];
+  let last = -99; labs.sort((a,b)=>b[0]-a[0]).forEach(([v,c,t]) => {let y = Y(v); if (Math.abs(y-Y(o.goal)) < 14) y = Y(o.goal)+16; if (y-last < 16) y = last+16; last = y; g.push(`<text x="${W-R+4}" y="${y+4}" style="fill:${c};font-weight:500">${t}</text>`)});
+  g.push((W < 480 ? [0,5,10] : [0,2,4,6,8,10]).map(i => `<text x="${X(i)}" y="${B+18}" text-anchor="middle">${2026+i}</text>`).join(""));
+  el.innerHTML = `<svg role="img" aria-label="Ventaglio della combinazione scelta">${g.join("")}</svg>`};
+ if (!el._ro) {el._ro = new ResizeObserver(() => el._d && el._d()); el._ro.observe(el)} el._d = draw; draw();
+}
+document.querySelectorAll("#rbPre button").forEach(b => b.onclick = () => rbSet(b.dataset.p));
+document.querySelectorAll(".ctl input").forEach(i => i.oninput = () => {document.querySelectorAll("#rbPre button").forEach(b => b.className = ""); rbGo()});
+$("rY").value = (DATA.robot.btp_oggi*100).toFixed(2); $("rI").value = 3; $("rG").value = 400000;
+const _render = render; render = function(){_render(); rbShow()};
+rbSet("Equilibrata");
 render();
 }
 </script>
