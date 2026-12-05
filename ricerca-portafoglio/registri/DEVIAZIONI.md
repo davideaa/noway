@@ -53,3 +53,18 @@ Ogni scostamento dal protocollo scritto prima, con il motivo. Le deviazioni si r
    Le azioni e l'oro restano storici, e anche questo è un limite (più ottimista).
 3. Il risultato principale del primo giro resta riportato: nessun portafoglio
    compatibile arriva all'80%; il massimo è il 68,9%.
+
+## P07 — deviazione dal protocollo 07 (dopo il primo giro)
+
+La perdita massima dei portafogli D era calcolata con il BTP sintetico a scadenza
+costante di 10 anni, ribilanciato ogni anno. Ma in D il BTP viene **tenuto fino a
+scadenza**: la sua durata scende da 10 a 0 anni e oscilla sempre meno, quindi il
+calcolo esagera. Si aggiunge una misura:
+- il BTP comprato oggi (cedola 4,68%, 10 anni) si rivaluta ogni mese con il
+  rendimento di quel momento;
+- il rendimento si muove con le variazioni mensili storiche del decennale italiano
+  1991–2026, ricampionate insieme agli altri mesi (stessi blocchi) e **private della
+  loro media**, così il calo dei tassi dal 12% non diventa un regalo;
+- cedole tenute in cassa, perdita massima calcolata sul valore lordo.
+
+Si riportano entrambe le misure.
