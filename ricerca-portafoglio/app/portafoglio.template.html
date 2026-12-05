@@ -52,7 +52,11 @@ th{font-weight:500;color:var(--mute)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pos{color:var(--good)}.neg{color:var(--bad)}
 .tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.mc{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+.mc{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.seg button{border:0;border-radius:0;min-height:34px}
+.read.pro{grid-template-columns:repeat(auto-fill,minmax(10em,1fr));background:var(--panel);gap:0}.read.pro div{box-shadow:0 0 0 .5px var(--line)}
+.seg button{white-space:nowrap}
+select.num{width:auto;max-width:100%}
 .big{font-size:clamp(34px,5vw,56px);font-weight:500;letter-spacing:-.02em;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--mute)}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:12px 24px}
@@ -76,7 +80,7 @@ dt{font-weight:500}dd{margin:0 0 4px;color:var(--mute);font-size:15px}
   <div class="opts">
    <label><input type="checkbox" id="reb" checked> Ribilancia ogni gennaio</label>
    <label>Capitale <input class="num" id="cap" type="number" value="250000" step="10000" min="1000"> €</label>
-   <label>Dal <select class="num" id="from"><option value="1991">1991</option><option value="2003">2003</option><option value="2008">2008</option><option value="2013">2013</option><option value="2018">2018</option></select></label>
+   <label>Dal <select class="num" id="from"><option value="1991">1991</option><option value="2000">2000</option><option value="2003">2003</option><option value="2008">2008</option><option value="2013">2013</option><option value="2018">2018</option></select></label>
   </div>
  </div>
  <div class="chartcol">
@@ -96,13 +100,36 @@ dt{font-weight:500}dd{margin:0 0 4px;color:var(--mute);font-size:15px}
 </div></section>
 
 <section class="band"><div class="wrap">
+<h2>Le misure dei professionisti</h2>
+<p class="note">Calcolate sul periodo scelto in alto, sui rendimenti mensili del portafoglio. Il confronto per beta e alfa sono le azioni mondo.</p>
+<div class="read pro" id="pro"></div>
+<div class="two" style="margin-top:20px">
+ <div class="panel"><h2>Quanto oscilla, mese per mese (GARCH)</h2><p class="note">La volatilità non è fissa: dopo un mese agitato tende a restare alta per un po'. Il modello GARCH(1,1) la stima mese per mese. La linea tratteggiata è la media di lungo periodo.</p><div class="fig s" id="fGarch"></div><div class="legend"><span><i style="background:var(--acc)"></i>volatilità stimata, annua</span><span><i style="background:var(--inf)"></i>media di lungo periodo</span></div></div>
+ <div class="panel"><h2>Più si resta, meno si perde?</h2><p class="note">Su tutte le partenze possibili del periodo scelto: in quante, dopo N anni, il valore era sotto la partenza.</p><div class="fig s" id="fHor"></div><div class="legend"><span><i style="background:var(--acc)"></i>meno soldi di prima (nominale)</span><span><i style="background:var(--inf)"></i>meno potere d'acquisto (dopo l'inflazione)</span></div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
 <h2>I prossimi anni: 2.000 futuri possibili</h2>
-<p>Si rimescolano a blocchi di 12 mesi i mesi veri del periodo scelto, inflazione compresa, e si guarda dove finisce il capitale. Non si rimescolano operazioni: si rimescolano mesi interi di mercato, così le serie di mesi brutti restano unite.</p>
+<p>Si rimescolano a blocchi di 12 mesi i mesi veri del periodo scelto e si guarda dove finisce il capitale. Si rimescolano mesi interi di mercato, così le serie di mesi brutti restano unite. Con "Futuro" sposti i rendimenti medi di ogni attività (crolli e oscillazioni restano quelli veri): il passato dei BTP, con i tassi che scendevano dal 12%, non può ripetersi.</p>
 <div class="mc">
- <div class="panel"><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(14em,1fr));margin:0 0 6px"><label>Anni <input type="range" id="yrs" min="1" max="20" value="8" style="grid-column:auto"><output id="yrsO">8</output></label><label>Obiettivo <input class="num" id="goal" type="number" value="500000" step="10000"> €</label></div>
+ <div class="panel"><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(15em,1fr));margin:0 0 6px"><label>Anni <input type="range" id="yrs" min="1" max="20" value="10" style="grid-column:auto"><output id="yrsO">10</output></label><label>Obiettivo <input class="num" id="goal" type="number" value="400000" step="10000"> €</label>
+ <label>Futuro <select class="num" id="scen"><option value="S0">come il passato (BTP compresi)</option><option value="S1" selected>BTP ai tassi di oggi (4,68%)</option><option value="S2">prudente: azioni 6%, oro 4%</option><option value="S3">pessimista: azioni 4%, oro 2%</option></select></label>
+ <label>Inflazione <select class="num" id="infl"><option value="h">storica rimescolata</option><option value="0.02">2% (obiettivo BCE)</option><option value="0.025" selected>2,5% (media Italia 1991–2025)</option><option value="0.03">3%</option><option value="0.04">4%</option></select></label>
+ <label>Mostra <span class="seg"><button id="vR" class="on">euro di oggi</button><button id="vN">euro nominali</button></span></label></div>
  <div class="fig" id="fFan"></div>
- <div class="legend"><span><i style="background:var(--acc)"></i>caso mediano</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent);height:10px"></i>metà dei casi</span><span><i style="background:color-mix(in srgb,var(--acc) 14%,transparent);height:10px"></i>9 casi su 10</span><span>valori in euro di oggi, dopo le tasse di vendita</span></div></div>
+ <div class="legend"><span><i style="background:var(--acc)"></i>caso mediano</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent);height:10px"></i>metà dei casi</span><span><i style="background:color-mix(in srgb,var(--acc) 14%,transparent);height:10px"></i>9 casi su 10</span><span><i style="background:var(--ink)"></i>BTP certo</span><span><i style="background:var(--inf)"></i>pareggio con l'inflazione</span><span>tutto dopo tasse e costi</span></div></div>
  <div class="panel" id="mcBox"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Il BTP "certo" contro i portafogli</h2>
+<p class="note">250.000 € per 10 anni, valore finale netto in migliaia di euro nominali (protocollo 07, 10.000 futuri). Il BTP decennale tenuto a scadenza dà <b id="cVal"></b> quasi certi, salvo rischio Italia. I portafogli "pavimento" mettono in BTP quanto basta per garantire 250k o 300k, e il resto in Mondo 50%, Tecnologia 25%, Oro 25%.</p>
+<div class="scroll"><table id="tE07"></table></div>
+<div class="two" style="margin-top:20px">
+ <div class="panel"><h2>L'oro su 2, 3, 5 e 10 anni</h2><p class="note">Tutte le finestre dal 1971, oro in euro (marco prima del 1999), contro le azioni USA in euro.</p><div class="scroll"><table id="tOro"></table></div><p class="note" id="oroNote"></p></div>
+ <div class="panel"><h2>Guardare solo gli anni recenti?</h2><div id="e06Txt"></div></div>
 </div>
 </div></section>
 
@@ -144,7 +171,7 @@ const eur = x => Math.round(x).toLocaleString("it-IT") + " €";
 const pc = (x,d=1) => x==null||!isFinite(x) ? "—" : (x*100).toFixed(d).replace(".",",") + "%";
 const sg = (x,d=1) => (x>0?"+":"") + pc(x,d);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let W = Object.assign({AZ:0,INNOV:0,ORO:0,BUND:0,BTP:0,ILB:0}, scale(DATA.preset["15% equilibrato"]));
+let W = Object.assign({AZ:0,INNOV:0,ORO:0,BUND:0,BTP:0,ILB:0}, scale(DATA.preset["A (consigliato)"]));
 function scale(p){const o={};for(const k in p)if(k!=="LIQ")o[k]=Math.round(p[k]*100);return o}
 const $ = id => document.getElementById(id);
 
@@ -156,6 +183,8 @@ function syncF(){FAD.forEach(a=>{$("f"+a).value=W[a];$("o"+a).textContent=W[a]+"
 ["reb","cap","from"].forEach(id=>$(id).addEventListener("input",upd));
 $("yrs").addEventListener("input",()=>{$("yrsO").textContent=$("yrs").value;mc()});
 $("goal").addEventListener("input",mc);
+["scen","infl"].forEach(id=>$(id).addEventListener("input",mc));
+let VIEW="R";$("vR").onclick=()=>{VIEW="R";$("vR").className="on";$("vN").className="";mc()};$("vN").onclick=()=>{VIEW="N";$("vN").className="on";$("vR").className="";mc()};
 
 const dsrK = {sr0:DATA.dsr.sr0};
 const CR = Object.entries(DATA.crisi);
@@ -177,7 +206,7 @@ function upd(){
  const cap = Math.max(1000,+$("cap").value||250000);
  const tax = Object.entries(w).reduce((t,[a,v])=>t+v*M.TAX[a],0);
  cur = {w,s,ref,m,mr,i0,cap,inf,tax,liq};
- readout(); grow(); dd(); years(); crisi(); strum(); mc();
+ readout(); grow(); dd(); years(); prof(); crisi(); strum(); mc();
 }
 
 function readout(){
@@ -266,37 +295,102 @@ function strum(){
  $("tStr").innerHTML=`<thead><tr><th>Ruolo</th><th>Strumento</th><th class="n">Quota</th><th class="n">Euro</th></tr></thead><tbody>`+rows.map(([a,v])=>`<tr><td>${NAMES[a]}</td><td>${esc(MAP[a][0])}<br><span class="note">${esc(MAP[a][1])} · TER ${esc(MAP[a][2])} · ${esc(MAP[a][3])}</span></td><td class="n">${pc(v,0)}</td><td class="n">${eur(v*cap)}</td></tr>`).join("")+`</tbody>`;
 }
 
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function lcg(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647}
+function quant(arr,x){const a=Array.from(arr).sort((p,q)=>p-q);return a[Math.min(a.length-1,Math.floor(x*a.length))]}
+function frac(arr,f){let c=0;for(const x of arr)if(f(x))c++;return c/arr.length}
+const BTPN=1+DATA.btp_oggi*.875-.002;
+function shiftArr(a,target){const n=a.length,g=c=>{let l=0;for(const x of a)l+=Math.log1p(x+c);return Math.expm1(l*12/n)};let lo=-.05,hi=.05;for(let k=0;k<50;k++){const c=(lo+hi)/2;if(g(c)<target)lo=c;else hi=c}const c=(lo+hi)/2;return a.map(x=>x+c)}
+function scenData(i0){const sc=$("scen").value;if(sc==="S0")return D;const T=DATA.scenari[sc],D2=Object.assign({},D);for(const a in T)D2[a]=D[a].slice(0,i0).concat(shiftArr(D[a].slice(i0).map(x=>x||0),T[a]));return D2}
+
+function garch(r){const n=r.length,mu=mean(r),e=r.map(x=>x-mu),v=e.reduce((s,x)=>s+x*x,0)/n;let best=null;
+ for(let a=.02;a<=.301;a+=.02)for(let b=.5;b<=.981;b+=.02){if(a+b>=.995)continue;const om=v*(1-a-b);let h=v,ll=0;for(let t=0;t<n;t++){ll-=.5*(Math.log(h)+e[t]*e[t]/h);h=om+a*e[t]*e[t]+b*h}if(!best||ll>best.ll)best={a,b,ll,om}}
+ const h=[];let ht=v;for(let t=0;t<n;t++){h.push(ht);ht=best.om+best.a*e[t]*e[t]+best.b*ht}return Object.assign(best,{h,next:ht,v})}
+
+function prof(){
+ const {s,i0,m}=cur,r=s.RET,n=r.length,rf=D.LIQ.slice(i0),az=D.AZ.slice(i0);
+ const ex=r.map((x,i)=>x-rf[i]),em=az.map((x,i)=>x-rf[i]),mx=mean(ex),mm=mean(em);
+ let cv=0,vm=0,vx=0;for(let i=0;i<n;i++){cv+=(ex[i]-mx)*(em[i]-mm);vm+=(em[i]-mm)**2;vx+=(ex[i]-mx)**2}
+ const beta=cv/vm,alpha=(mx-beta*mm)*12,corr=cv/Math.sqrt(vm*vx);
+ const sr=Array.from(r).sort((a,b)=>a-b),k5=Math.max(1,Math.floor(.05*n)),var5=sr[k5-1],cvar5=mean(sr.slice(0,k5));
+ const mu=mean(r),sd=Math.sqrt(mean(r.map(x=>(x-mu)**2)));const skew=mean(r.map(x=>((x-mu)/sd)**3)),kurt=mean(r.map(x=>((x-mu)/sd)**4))-3;
+ let pk=1,uw=0,eps=0,inE=false,ul=0,start=-1,maxd=0;const rec=[];
+ s.V.forEach((v,i)=>{if(v>=pk){if(start>=0&&maxd>.05)rec.push(i-start);pk=v;inE=false;start=-1;maxd=0}else{uw++;if(start<0)start=i;const d=1-v/pk;maxd=Math.max(maxd,d);ul+=d*d;if(d>.10&&!inE){eps++;inE=true}}});
+ const G=garch(r),volNow=Math.sqrt(G.next*12),volLR=Math.sqrt(G.v*12);
+ const inf=D.INFL.slice(i0).map(x=>x||0);let c=1;const CI=[1].concat(inf.map(x=>c*=1+x)),V=[1].concat(s.V);
+ const HZ=[1,2,3,5,7,10].filter(h=>h*12<n-12).map(h=>{let ln=0,lr=0,t=0;for(let i=0;i+h*12<V.length;i++){t++;const g=V[i+h*12]/V[i];if(g<1)ln++;if(g/(CI[i+h*12]/CI[i])<1)lr++}return [h,ln/t,lr/t]});
+ const f2=x=>x.toFixed(2).replace(".",",");
+ const T=[["β "+f2(beta),"beta: quanto si muove quando le azioni mondo fanno ±1%"],[sg(alpha,1),"alfa annuo: rendimento in più rispetto a quello spiegato dal beta"],[f2(corr),"correlazione con le azioni mondo"],
+  [pc(volLR,1),"volatilità media annua"],[pc(volNow,1),"volatilità attesa per il prossimo mese (GARCH), annua"],[pc(var5,1),"VaR 5%: un mese su 20 va peggio di così"],[pc(cvar5,1),"CVaR 5%: media di quei mesi brutti"],
+  [f2(skew),"asimmetria: sotto zero, i crolli sono più forti dei rialzi"],[f2(kurt),"code grasse: sopra zero, mesi estremi più frequenti del normale"],[pc(Math.sqrt(ul/n),1),"Ulcer index: profondità e durata delle discese insieme"],
+  [pc(uw/n,0),"dei mesi passati sotto il massimo precedente"],[eps+"","volte sotto il −10% dal massimo"],[rec.length?Math.round(mean(rec))+" mesi":"—","tempo medio per recuperare una discesa oltre il 5%"],[m.recupero+" mesi","recupero più lungo"],
+  [f2(m.sharpe),"Sharpe"],[f2(m.sortino),"Sortino"],[pc(m.dsr,0),"Deflated Sharpe (vero, non fortuna)"]];
+ $("pro").innerHTML=T.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join("");
+ ro("fGarch",(el,Wd,H)=>{const L=44,R=12,T0=10,B=H-28,vs=G.h.map(h=>Math.sqrt(h*12)),hi=Math.max(...vs)*1.1,X=i=>L+(Wd-L-R)*i/(n-1),Y=v=>B-(B-T0)*v/hi;
+  let g=crisisBands(X,i0,T0,B-T0)+ticksY(0,hi,4).map(v=>`<line x1="${L}" x2="${Wd-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`).join("");
+  g+=`<line x1="${L}" x2="${Wd-R}" y1="${Y(volLR)}" y2="${Y(volLR)}" stroke="var(--inf)" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  g+=`<path d="${vs.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join("")}" fill="none" stroke="var(--acc)" stroke-width="2"/>`+xAxis(X,i0,n,Wd,B);
+  el.innerHTML=`<svg role="img" aria-label="Volatilità GARCH nel tempo">${g}</svg>`});
+ ro("fHor",(el,Wd,H)=>{const L=40,R=8,T0=14,B=H-28,hi=Math.max(.1,...HZ.flatMap(x=>[x[1],x[2]]))*1.15,bw=(Wd-L-R)/HZ.length,Y=v=>B-(B-T0)*v/hi;
+  let g=ticksY(0,hi,4).map(v=>`<line x1="${L}" x2="${Wd-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`).join("");
+  g+=HZ.map(([h,a,b],i)=>{const x=L+i*bw,w=bw*.34;return `<rect x="${x+bw*.14}" y="${Y(a)}" width="${w}" height="${B-Y(a)}" fill="var(--acc)"><title>${h} anni: ${pc(a,0)} nominale</title></rect><rect x="${x+bw*.14+w+2}" y="${Y(b)}" width="${w}" height="${B-Y(b)}" fill="var(--inf)"><title>${h} anni: ${pc(b,0)} reale</title></rect><text x="${x+bw*.14+w}" y="${Math.min(Y(a),Y(b))-4}" text-anchor="middle">${pc(a,0)} · ${pc(b,0)}</text><text x="${x+bw/2}" y="${B+18}" text-anchor="middle">${h} ${h>1?"anni":"anno"}</text>`}).join("");
+  el.innerHTML=`<svg role="img" aria-label="Probabilità di perdita per durata">${g}</svg>`});
+}
+
 let mcT=null;
 function mc(){clearTimeout(mcT);mcT=setTimeout(mcRun,60)}
 function mcRun(){
  if(!cur||cur.liq<0)return;
- const {s,inf,cap,tax,i0}=cur, yrs=+$("yrs").value, goal=+$("goal").value||0;
- const r=M.montecarlo(s.RET,inf,tax,yrs,2000,11);
- const goalF=goal/cap;
- // nominal goal: compare against nominal final net
- const pGoal=r.frac(r.finN,x=>x>=goalF), pLoss=r.frac(r.finN,x=>x<1), pRealLoss=r.frac(r.finR,x=>x<1);
- const med=r.q(r.finR,.5), gainReal=(med-1)*cap;
- const p10=r.frac(r.mdd,x=>x>.10),p15=r.frac(r.mdd,x=>x>.15),p20=r.frac(r.mdd,x=>x>.20);
- $("mcBox").innerHTML=`<p class="note">Plusvalenza tipica dopo ${yrs} anni, netta e in euro di oggi (potere d'acquisto)</p><div class="big">${gainReal>=0?"+":""}${eur(gainReal)}</div>
+ const {w,cap,tax,i0}=cur,yrs=+$("yrs").value,goal=+$("goal").value||0,H=yrs*12;
+ const s=M.simula(scenData(i0),w,i0,N,{ribilancia:$("reb").checked}),r=s.RET,n=r.length;
+ const iv=$("infl").value,infH=D.INFL.slice(i0).map(x=>x||0),fm=iv==="h"?null:Math.pow(1+(+iv),1/12);
+ const P=2000,rand=lcg(11),finN=new Float64Array(P),finR=new Float64Array(P),mdd=new Float64Array(P);
+ const fN=Array.from({length:yrs+1},()=>new Float64Array(P)),fR=Array.from({length:yrs+1},()=>new Float64Array(P)),fC=Array.from({length:yrs+1},()=>new Float64Array(P));
+ for(let p=0;p<P;p++){let v=1,ci=1,pk=1,m=0,st=0;fN[0][p]=fR[0][p]=fC[0][p]=1;
+  while(st<H){const s0=Math.floor(rand()*n);for(let b=0;b<12&&st<H;b++,st++){const i=(s0+b)%n;v*=1+r[i];ci*=fm||1+infH[i];if(v>pk)pk=v;m=Math.max(m,1-v/pk);
+   if((st+1)%12===0){const y=(st+1)/12,nv=v-tax*Math.max(0,v-1);fN[y][p]=nv;fR[y][p]=nv/ci;fC[y][p]=ci}}}
+  finN[p]=fN[yrs][p];finR[p]=fR[yrs][p];mdd[p]=m}
+ const ciMed=fC.map(a=>quant(a,.5)),be=cap*ciMed[yrs],btp=cap*Math.pow(BTPN,yrs),gF=goal/cap;
+ const medN=quant(finN,.5)*cap,medR=quant(finR,.5)*cap;
+ const QS=[[.05,"molto brutto (1 su 20)"],[.25,"brutto (1 su 4)"],[.5,"tipico (metà sopra, metà sotto)"],[.75,"buono (1 su 4)"],[.95,"molto buono (1 su 20)"]];
+ $("mcBox").innerHTML=`<p class="note">Per avere tra ${yrs} anni lo stesso potere d'acquisto di ${eur(cap)} oggi, servono</p><div class="big">${eur(be)}</div>
+ <p class="note" style="margin-top:8px">Sotto questa cifra hai perso potere d'acquisto, anche se i soldi sul conto sono aumentati. Inflazione: ${iv==="h"?"storica rimescolata (mediana)":pc(+iv,1)+" l'anno"}.</p>
+ <p style="margin:10px 0 4px">Caso tipico: <b>${eur(medN)}</b> sul conto, che valgono <b>${eur(medR)}</b> di oggi. Guadagno vero: <b class="${medR>=cap?"pos":"neg"}">${medR>=cap?"+":""}${eur(medR-cap)}</b>.</p>
+ <table><thead><tr><th>Caso</th><th class="n">sul conto</th><th class="n">di oggi</th></tr></thead><tbody>${QS.map(([q,t])=>`<tr><td>${t}</td><td class="n">${eur(quant(finN,q)*cap)}</td><td class="n">${eur(quant(finR,q)*cap)}</td></tr>`).join("")}</tbody></table>
  <table style="margin-top:12px"><tbody>
- <tr><td>Arrivare ad almeno ${eur(goal)} (nominali, netti)</td><td class="n"><b>${pc(pGoal,0)}</b></td></tr>
- <tr><td>Finire sotto ${eur(cap)} (nominali)</td><td class="n">${pc(pLoss,0)}</td></tr>
- <tr><td>Finire sotto ${eur(cap)} di oggi (dopo l'inflazione)</td><td class="n">${pc(pRealLoss,0)}</td></tr>
- <tr><td>Vedere almeno una volta −10%</td><td class="n">${pc(p10,0)}</td></tr>
- <tr><td>Vedere almeno una volta −15%</td><td class="n">${pc(p15,0)}</td></tr>
- <tr><td>Vedere almeno una volta −20%</td><td class="n">${pc(p20,0)}</td></tr>
- <tr><td>Caso brutto (1 su 20), euro di oggi</td><td class="n">${eur(r.q(r.finR,.05)*cap)}</td></tr>
- <tr><td>Caso buono (1 su 20), euro di oggi</td><td class="n">${eur(r.q(r.finR,.95)*cap)}</td></tr>
- </tbody></table><p class="note">Basato sui mesi dal ${D.date[i0].slice(0,4)}: il futuro può contenere crisi diverse da queste.</p>`;
- ro("fFan",(el,Wd,H)=>{const L=58,R=70,T=12,B=H-26,F=r.fan.map(a=>a.map(v=>v*cap));
-  const hi=Math.max(...F.map(a=>a[4]))*1.03,lo=Math.min(...F.map(a=>a[0]),cap)*.97,X=i=>L+(Wd-L-R)*i/yrs,Y=v=>B-(B-T)*(v-lo)/(hi-lo);
+ <tr><td>Arrivare ad almeno ${eur(goal)} sul conto</td><td class="n"><b>${pc(frac(finN,x=>x>=gF),0)}</b></td></tr>
+ <tr><td>Arrivare ad almeno ${eur(goal)} di oggi</td><td class="n">${pc(frac(finR,x=>x>=gF),0)}</td></tr>
+ <tr><td>Fare meglio del BTP certo (${eur(btp)})</td><td class="n">${pc(frac(finN,x=>x*cap>btp),0)}</td></tr>
+ <tr><td>Perdere potere d'acquisto</td><td class="n">${pc(frac(finR,x=>x<1),0)}</td></tr>
+ <tr><td>Finire sotto ${eur(cap)} sul conto</td><td class="n">${pc(frac(finN,x=>x<1),0)}</td></tr>
+ <tr><td>Vedere almeno una volta −10% / −15% / −20%</td><td class="n">${pc(frac(mdd,x=>x>.10),0)} / ${pc(frac(mdd,x=>x>.15),0)} / ${pc(frac(mdd,x=>x>.20),0)}</td></tr>
+ </tbody></table><p class="note">Mesi dal ${D.date[i0].slice(0,4)}, ${$("scen").selectedOptions[0].text}. Il futuro può avere crisi diverse da queste.</p>`;
+ ro("fFan",(el,Wd,H)=>{const L=58,R=96,T0=12,B=H-26,src=VIEW==="R"?fR:fN,F=src.map(a=>[.05,.25,.5,.75,.95].map(x=>quant(a,x)*cap));
+  const btpL=F.map((_,t)=>cap*Math.pow(BTPN,t)/(VIEW==="R"?ciMed[t]:1)),infL=F.map((_,t)=>VIEW==="R"?cap:cap*ciMed[t]);
+  const hi=Math.max(...F.map(a=>a[4]),...btpL,...infL)*1.03,lo=Math.min(...F.map(a=>a[0]),cap)*.97,X=i=>L+(Wd-L-R)*i/yrs,Y=v=>B-(B-T0)*(v-lo)/(hi-lo);
   const band=(a,b,op)=>`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[a])).join("")}${F.map((q,i)=>"L"+X(F.length-1-i)+","+Y(F[F.length-1-i][b])).join("")}Z" fill="color-mix(in srgb,var(--acc) ${op}%,transparent)"/>`;
+  const line=(arr,c,dash)=>`<path d="${arr.map((v,i)=>(i?"L":"M")+X(i)+","+Y(v)).join("")}" fill="none" stroke="${c}" stroke-width="1.6" ${dash?'stroke-dasharray="5 4"':""}/>`;
   let g=ticksY(lo,hi,4).map(v=>`<line x1="${L}" x2="${Wd-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v/1000)}k</text>`).join("");
-  g+=band(0,4,14)+band(1,3,35)+`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`;
-  g+=`<line x1="${L}" x2="${Wd-R}" y1="${Y(cap)}" y2="${Y(cap)}" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${Wd-R+6}" y="${Y(cap)+4}">partenza</text>`;
-  g+=`<text x="${Wd-R+6}" y="${Y(F[yrs][2])+4}" style="fill:var(--acc);font-weight:500">${Math.round(F[yrs][2]/1000)}k</text>`;
+  g+=band(0,4,14)+band(1,3,35)+line(infL,"var(--inf)",true)+line(btpL,"var(--ink)",false)+`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`;
+  const labs=[[F[yrs][2],"var(--acc)",Math.round(F[yrs][2]/1000)+"k tipico"],[btpL[yrs],"var(--ink)",Math.round(btpL[yrs]/1000)+"k BTP"],[infL[yrs],"var(--inf)",Math.round(infL[yrs]/1000)+"k pareggio"]].sort((a,b)=>b[0]-a[0]);
+  let last=-99;g+=labs.map(([v,c,t])=>{let y=Y(v);if(y-last<16)y=last+16;last=y;return `<text x="${Wd-R+6}" y="${y+4}" style="fill:${c};font-weight:500">${t}</text>`}).join("");
   g+=F.map((q,i)=>i%(yrs>10?2:1)===0?`<text x="${X(i)}" y="${B+18}" text-anchor="middle">${i===0?"oggi":"+"+i}</text>`:"").join("");
   el.innerHTML=`<svg role="img" aria-label="Ventaglio dei futuri possibili">${g}</svg>`});
+}
+
+// E07, gold, recent windows (static)
+{
+ const E=DATA.e07,K=v=>Math.round(v/1000);$("cVal").textContent=eur(E.C_valore_certo);
+ const SCN={"S1 storico":"Storico (BTP di oggi)","S2 prudente":"Prudente (azioni 6%, oro 4%)","S3 pessimista":"Pessimista (azioni 4%, oro 2%)"};
+ const NM={"A":"A (consigliato)","mix di Davide":"Mix di Davide","equilibrato":"Equilibrato"};
+ let h=`<thead><tr><th>Futuro</th><th>Portafoglio</th><th class="n">1 su 20</th><th class="n">1 su 4</th><th class="n">tipico</th><th class="n">1 su 4 buono</th><th class="n">sotto il BTP certo</th><th class="n">≥ 400k</th><th class="n">calo peggiore (1 su 20)</th></tr></thead><tbody>`;
+ for(const sc in SCN){for(const [k,v] of Object.entries(E[sc])){const p=v.percentili,dk=k.slice(0,4),ddp=k.startsWith("D")?E.D_tenuto_a_scadenza_dd[sc][dk].dd_p95:v.dd_p95;
+  h+=`<tr><td>${k==="A"?SCN[sc]:""}</td><td>${esc(NM[k]||k)}</td><td class="n">${K(p["5"])}</td><td class="n">${K(p["25"])}</td><td class="n"><b>${K(p["50"])}</b></td><td class="n">${K(p["75"])}</td><td class="n">${pc(v.p_sotto_C,0)}</td><td class="n">${pc(v.p_400k,0)}</td><td class="n">${pc(-ddp,0)}</td></tr>`}}
+ $("tE07").innerHTML=h+`</tbody>`;
+ const O=E.oro;$("tOro").innerHTML=`<thead><tr><th>Finestra</th><th class="n">oro: in perdita</th><th class="n">oro: peggiore annuo</th><th class="n">oro: tipico annuo</th><th class="n">azioni USA: in perdita</th></tr></thead><tbody>`+["2a","3a","5a","10a"].map(f=>`<tr><td>${f.replace("a"," anni")}</td><td class="n">${pc(O.eur_nominale[f].quota_in_perdita,0)}</td><td class="n neg">${pc(O.eur_nominale[f].peggiore,1)}</td><td class="n">${pc(O.eur_nominale[f].mediana,1)}</td><td class="n">${pc(O.azioni_usa_eur_confronto[f].quota_in_perdita,0)}</td></tr>`).join("")+`</tbody>`;
+ $("oroNote").innerHTML=`Dal picco del ${O.crollo_1980_eur.picco.slice(0,4)}: ${pc(-O.crollo_1980_eur.calo,0)} in euro e ${String(O.crollo_1980_eur.anni_per_recuperare).replace(".",",")} anni per tornare al picco. In dollari reali ${pc(-O.crollo_1980_usd_reale.calo,0)} e ${Math.round(O.crollo_1980_usd_reale.anni_per_recuperare)} anni. Dal picco del 2012: ${pc(-O.crollo_2011_eur.calo,0)}, ${String(O.crollo_2011_eur.anni_per_recuperare).replace(".",",")} anni.`;
+ const P6=DATA.e06.previsione,V6=DATA.e06.vincitori,r=(c,k)=>P6[c][k].rmse*100;
+ $("e06Txt").innerHTML=`<p>Ogni anno dal 1951 al 2016 si è previsto il rendimento dei 10 anni dopo, guardando solo gli ultimi 5–25 anni oppure tutta la storia. Errore medio, in punti all'anno:</p><div class="scroll"><table><thead><tr><th></th>${["5","10","20","tutta"].map(k=>`<th class="n">${k==="tutta"?"tutta la storia":"ultimi "+k+" anni"}</th>`).join("")}</tr></thead><tbody>${["MERCATO","HiTec"].map(c=>`<tr><td>${c==="MERCATO"?"Mercato USA":"Tecnologia"}</td>${["5","10","20","tutta"].map(k=>`<td class="n">${r(c,k).toFixed(1).replace(".",",")}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p>Per il <b>rendimento</b> la storia lunga sbaglia meno, in 12 serie su 12. Il settore che ha vinto negli ultimi 10 anni ha poi battuto il mercato solo nel ${pc(V6["10"].quota_vincitore_batte_mercato_dopo,0)} dei casi. Per il <b>rischio</b> invece gli ultimi anni funzionano meglio: per questo il GARCH qui sopra guarda soprattutto i mesi recenti.</p>`;
 }
 
 // static sections
@@ -324,7 +418,7 @@ function mcRun(){
  $("ilbTxt").innerHTML=`<p>Sostituto usato: TIPS americani a 10 anni con cambio coperto in euro, dal ${I.periodo[0].slice(0,4)}. Nel <b>2022 hanno perso il ${pc(-I.anno_2022.ILB)}</b> (Bund ${sg(I.anno_2022.BUND)}, BTP ${sg(I.anno_2022.BTP)}, oro ${sg(I.anno_2022.ORO)}).</p><p>Il motivo: un titolo lungo legato all'inflazione protegge solo se tenuto fino a scadenza. Prima, se i tassi reali salgono, il prezzo scende come quello di ogni obbligazione lunga.</p><p>Nel portafoglio la perdita massima peggiora di ${I.adozione["P1+ILB"].dd_peggiora_pt.toFixed(1).replace(".",",")} punti e gli anni di inflazione alta non migliorano: <span class="tag neg">bocciato</span>. Non testati, per mancanza di dati: BTP Italia e titoli indicizzati brevi.</p>`;
  const wf=DATA.walk_forward.filter(x=>x.calcolabile);
  $("tWF").innerHTML=`<thead><tr><th>Anno</th><th class="n">Storia</th><th>Scelta di allora</th><th class="n">5 anni dopo</th><th class="n">discesa max</th><th>limite 15%</th><th class="n">60/40 dopo</th></tr></thead><tbody>`+wf.map(x=>`<tr><td>${x.decisione}</td><td class="n">${x.finestra_anni} anni</td><td>${esc(x.scelta||"nessuna")}</td><td class="n">${pc(x.cagr_dopo)}</td><td class="n">${pc(-x.dd_dopo)}</td><td>${x.rispettato_15?'<span class="tag pos">sì</span>':'<span class="tag neg">no</span>'}</td><td class="n">${pc(x.cagr_dopo_60_40)} <span class="note">(${pc(-x.dd_dopo_60_40,0)})</span></td></tr>`).join("")+`</tbody>`;
- const G=[["Rendimento netto annuo (CAGR)","Quanto è cresciuto in media ogni anno, composto, dopo costi, bollo e le tasse che pagheresti vendendo tutto alla fine."],["Sopra l'inflazione (reale)","Lo stesso, tolto l'aumento dei prezzi in Italia: è quanto potere d'acquisto hai guadagnato davvero."],["Perdita massima (drawdown)","La discesa più grande da un massimo al minimo successivo. È quello che tuo padre vedrebbe sul conto nel momento peggiore."],["Sharpe","Rendimento sopra la liquidità diviso per quanto oscilla. Sopra 0,5 è buono, sopra 1 è raro."],["Sortino","Come lo Sharpe, ma conta solo le oscillazioni verso il basso."],["Calmar","Rendimento annuo diviso perdita massima: quanto guadagni per ogni punto di caduta."],["Deflated Sharpe","Probabilità che lo Sharpe sia vero e non fortuna, tenendo conto che sono stati provati "+DATA.dsr.n.toLocaleString("it-IT")+" portafogli. Sopra il 95% è convincente."],["Bootstrap a blocchi","I futuri possibili si costruiscono rimescolando pezzi di 12 mesi veri, così le crisi restano intere."]];
+ const G=[["Rendimento netto annuo (CAGR)","Quanto è cresciuto in media ogni anno, composto, dopo costi, bollo e le tasse che pagheresti vendendo tutto alla fine."],["Sopra l'inflazione (reale)","Lo stesso, tolto l'aumento dei prezzi in Italia: è quanto potere d'acquisto hai guadagnato davvero."],["Perdita massima (drawdown)","La discesa più grande da un massimo al minimo successivo. È quello che tuo padre vedrebbe sul conto nel momento peggiore."],["Sharpe","Rendimento sopra la liquidità diviso per quanto oscilla. Sopra 0,5 è buono, sopra 1 è raro."],["Sortino","Come lo Sharpe, ma conta solo le oscillazioni verso il basso."],["Calmar","Rendimento annuo diviso perdita massima: quanto guadagni per ogni punto di caduta."],["Deflated Sharpe","Probabilità che lo Sharpe sia vero e non fortuna, tenendo conto che sono stati provati "+DATA.dsr.n.toLocaleString("it-IT")+" portafogli. Sopra il 95% è convincente."],["Bootstrap a blocchi","I futuri possibili si costruiscono rimescolando pezzi di 12 mesi veri, così le crisi restano intere."],["Netto e reale","Netto: dopo costi, bollo e tasse di vendita. Reale: diviso per l'aumento dei prezzi, cioè in euro di oggi. Si divide, non si sottrae: (1 + rendimento) / (1 + inflazione) − 1."],["Pareggio con l'inflazione","La cifra che serve in futuro per comprare le stesse cose di oggi: capitale × (1 + inflazione) per ogni anno. Sotto quella cifra non hai prodotto niente, anche se il numero sul conto è più alto."],["Media geometrica","La media composta, l'unica che riportata anno per anno dà il risultato vero. Si usa per rendimenti e inflazione."],["Beta e alfa","Beta: quanto il portafoglio segue le azioni mondo (1 = come loro, 0,3 = un terzo). Alfa: quello che resta dopo aver tolto la parte spiegata dal beta. Qui non è bravura di un gestore: viene dalla scelta delle attività."],["GARCH","Modello che stima la volatilità di ogni mese partendo da quella dei mesi prima: la calma e l'agitazione durano nel tempo."],["VaR e CVaR","VaR 5%: la perdita mensile superata solo un mese su 20. CVaR: la perdita media in quei mesi peggiori."],["Ulcer index","Misura insieme quanto si scende e quanto si resta giù: più è basso, meno il portafoglio fa soffrire."]];
  $("gloss").innerHTML=G.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
  $("foot").innerHTML=`Dati: azioni e tecnologia Kenneth French (in euro), Bund e BTP da rendimenti FRED, liquidità tasso interbancario a 3 mesi, oro Banca Mondiale, inflazione Istat/Eurostat, TIPS FRED. Sono indici, non gli ETF: manca l'errore di replica. Tasse: 26% su azioni, oro e tecnologia; 12,5% su titoli di Stato e liquidità; bollo 0,20% l'anno; 0,10% di costo per ogni compravendita. Il simulatore della pagina dà gli stessi numeri del codice Python del progetto (15 controlli su 15). Aggiornato al ${esc(DATA.aggiornato)}. È ricerca, non consulenza: prima di investire va vista da un consulente indipendente.`;
 }

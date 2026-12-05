@@ -18,6 +18,8 @@ for c in COLS + ["INFL"]:
 ILB0 = int(np.argmax(df.ILB.notna().values))
 
 PRESET = {
+    "A (consigliato)": dict(AZ=.1, INNOV=.1, ORO=.3, BTP=.25, LIQ=.25),
+    "Mix di Davide": dict(INNOV=.2, ORO=.2, BTP=.25, LIQ=.35),
     "A prudente": dict(AZ=.2, ORO=.15, LIQ=.65),
     "B limite 10%": dict(AZ=.1, ORO=.2, BUND=.175, BTP=.175, LIQ=.35),
     "15% equilibrato": dict(AZ=.3, BTP=.25, LIQ=.25, ORO=.2),
@@ -59,6 +61,8 @@ fix.append(dict(nome="con ILB", pesi=w, i0=ILB0, V_fine=float(o.V.iloc[-1]), NET
 r2 = json.load(open(ROOT / "esperimenti/E02b_ruoli_risultati.json"))
 r3 = json.load(open(ROOT / "esperimenti/E03_risultati.json"))
 r1 = json.load(open(ROOT / "esperimenti/E01b_risultati.json"))
+r7 = json.load(open(ROOT / "esperimenti/E07_casi_peggiori.json"))
+r6 = json.load(open(ROOT / "esperimenti/E06_finestre.json"))
 uni = pd.read_csv(ROOT / "registri/UNIVERSO_ETF.csv").fillna("").to_dict("records")
 data = dict(
     aggiornato="2026-12-05", D=D, ilb0=ILB0, preset=PRESET,
@@ -66,6 +70,8 @@ data = dict(
     crisi=e2.CRISI, ruoli=r2["ruoli"], walk_forward=r2["walk_forward"],
     corr=r2["regime_correlazione"], ilb=r3, frontiera=r1["frontiera"], universo=uni,
     crisi_attivita=r2["crisi_per_attivita"],
+    e07=r7, e06=dict(previsione={k: r6["A_previsione"][k] for k in ("MERCATO", "HiTec")}, vincitori=r6["B_vincitori"]),
+    btp_oggi=0.0468, scenari={"S1": dict(BTP=.0468), "S2": dict(AZ=.06, INNOV=.06, ORO=.04, BTP=.0468, LIQ=.026), "S3": dict(AZ=.04, INNOV=.04, ORO=.02, BTP=.0468, LIQ=.026)},
 )
 blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=float).replace("</", "<\\/")
 (APP / "dati_app.json").write_text(blob)
