@@ -107,6 +107,15 @@ textarea{width:100%;min-height:260px;font:14px/1.45 ui-monospace,Menlo,monospace
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
+<h2>I rischi veri dell'Equilibrata, uno per uno</h2>
+<p>Cosa può andare storto, perché, quanto è probabile e cosa succede ai soldi. Con BTP al 4,28% e inflazione al 3,5%.</p>
+<div class="panel"><div class="scroll"><table><thead><tr><th>Rischio</th><th>Da cosa viene</th><th class="n">Quanto è probabile</th><th>Cosa succede</th><th>Cosa si può fare</th></tr></thead><tbody id="risk"></tbody></table></div></div>
+<h2 style="margin-top:28px">Ribilanciare ogni anno, o lasciar correre?</h2>
+<p id="rbLead"></p>
+<div class="panel"><div class="scroll"><table><thead><tr><th>Regola per la parte a rischio</th><th class="n">Tipico 2036</th><th class="n">1 su 20</th><th class="n">Calo 1 su 20</th><th class="n">Sotto 250k dopo il 3° anno</th><th class="n">Tasse pagate prima</th><th class="n">Oro a fine, 1 su 20</th></tr></thead><tbody id="rbT"></tbody></table></div><p class="note" id="rbNote"></p></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
 <h2>Pro e contro per tuo padre</h2>
 <p>Misurati sui suoi limiti: calo massimo intorno al 15%, soldi ritirabili quando vuole, obiettivo 400.000 € netti, inflazione al 3,5%.</p>
 <div class="four" id="cards"></div>
@@ -235,7 +244,7 @@ function table(){
   if (open.has(key)) h += `<tr class="help"><td colspan="5">${HELP[key]}</td></tr>`});
  $("mt").innerHTML = h;
  $("mt").querySelectorAll(".qb").forEach(b => b.onclick = () => {const kk = b.dataset.k; open.has(kk) ? open.delete(kk) : open.add(kk); table(); const nb = $("mt").querySelector(`.qb[data-k="${kk}"]`); nb && nb.focus()});
- dist();
+ dist(); window._rbDraw && window._rbDraw();
 }
 document.querySelectorAll("#sPer button").forEach(b => b.onclick = () => {per = b.dataset.v; document.querySelectorAll("#sPer button").forEach(x => x.className = x === b ? "on" : ""); table()});
 document.querySelectorAll("#sMet button").forEach(b => b.onclick = () => {met = b.dataset.v; document.querySelectorAll("#sMet button").forEach(x => x.className = x === b ? "on" : ""); table()});
@@ -298,6 +307,26 @@ function dist(){
   <p class="pc">Pro</p><ul>${o.pro.map(x=>`<li>${x}</li>`).join("")}</ul><p class="pc">Contro</p><ul>${o.contro.map(x=>`<li>${x}</li>`).join("")}</ul>
   <p class="pc">Da dove viene il guadagno</p><p style="font-size:15px;margin:0">${o.cresce}</p><p class="pc">Tasse</p><p style="font-size:15px;margin:0">${o.tasse}</p><p class="pc">Cosa si compra</p><p style="font-size:15px;margin:0">${o.compra}</p>
   <p class="pc">Soldi ritirabili</p><p style="font-size:15px;margin:0">Sì, tutto, in qualunque giorno di borsa.${n==="Tranquilla"||n==="Equilibrata"?" Il BTP venduto prima del 2036 si prende al prezzo del giorno.":""}</p></div>`}).join("");
+}
+
+/* risks and rebalancing (E11) */
+{
+ const R = D.e11, A = R.anatomia, rb = R.regole, e = B.base.Equilibrata, pe = B.pessimista.Equilibrata, pr = B.prudente.Equilibrata;
+ const rows = [
+  ["Inflazione più alta del guadagno","Il BTP paga il 4,28% fisso; con inflazione al 3,5% resta poco più dello 0,8% vero, e le tasse se ne prendono una parte.",`${pc(e.p_perde_potere)} se i mercati vanno come il passato, ${pc(pr.p_perde_potere)} prudente, ${pc(pe.p_perde_potere)} pessimista`,"Gli euro ci sono tutti, ma comprano meno di oggi. I 250.000 € garantiti nel 2036 valgono come circa 177.000 € di oggi.","Una parte del BTP in BTP legato all'inflazione (BTP€i): da provare."],
+  ["Calo sulla carta del BTP","Se i tassi italiani salgono molto (crisi dello spread, inflazione), il prezzo del BTP scende. Nel caso brutto simulato il rendimento sale di circa "+Math.round(A.rialzo_rendimento_btp*100)+" punti in poco più di un anno, come nel 2022.",`calo oltre il 15% in ${pc(e.p_calo_oltre_15)}–${pc(pe.p_calo_oltre_15)} dei futuri; 1 su 20: −${Math.round(e.calo.caso_brutto*100)}%/−${Math.round(pe.calo.caso_brutto*100)}%`,`Nel caso brutto il conto scende in media del ${Math.round(A.calo_medio*100)}%: ${Math.round(-A.da_btp*100)} punti dal BTP, ${Math.round(-A.da_rischio*100)} da azioni e oro. È una perdita solo se si vende: nel 2036 il BTP torna a 100.`,"Non vendere il BTP. Tenere le cedole come riserva per le spese impreviste."],
+  ["Vedere il conto sotto 250.000 €","Un piccolo calo nei primi mesi basta, perché si parte esattamente da 250.000 €.",`almeno una volta: ${pc(rb.base.R1.p_sotto_250k_mai)}–${pc(rb.pessimista.R1.p_sotto_250k_mai)}; dopo il 3° anno: ${pc(rb.base.R1.p_sotto_250k_dopo_3_anni)}–${pc(rb.pessimista.R1.p_sotto_250k_dopo_3_anni)}`,"È normale e quasi sempre temporaneo. Il minimo vale alla scadenza, non giorno per giorno.","Saperlo prima, per non spaventarsi."],
+  ["Lo Stato italiano non paga","Un'insolvenza dell'Italia. Nell'area euro è successo una volta: la Grecia nel 2012, chi aveva titoli greci ha perso più di metà del valore nominale.","molto bassa, ma non zero: l'Italia ha un voto BBB, a metà classifica","Il minimo garantito non varrebbe più per intero. Colpirebbe insieme anche case, banche e lavoro in Italia.","Dividere il paracadute tra BTP e titoli di altri Stati dell'euro (Germania, Francia, Unione Europea): rendono meno, quindi servono più soldi per lo stesso minimo."],
+  ["Mercati deboli per 10 anni","Azioni e oro rendono poco (futuro pessimista).",`caso tipico ${k(pe.finale[50])}, arriva a 400k ${pc(pe.p400)}`,"Il conto cresce poco oltre il minimo: niente perdita di euro, ma neanche guadagno vero.","Niente: è il prezzo della protezione."],
+  ["Vendere tutto nel momento sbagliato","Paura durante un calo.","dipende dalle persone","Una perdita sulla carta diventa vera, e si perde la ripresa.","Decidere oggi, per iscritto, che il BTP non si tocca fino al 2036."]];
+ $("risk").innerHTML = rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n" style="white-space:normal;min-width:9em">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+ const lab = {R0:"Mai: compro e non tocco più",R1:"Ogni anno, a dicembre",R2:"Solo se un peso si sposta di più di 5 punti",R3:"Ogni anno per 3 anni, poi mai (idea di Davide)"};
+ const sel = per === "storia" ? "base" : per;
+ const draw = () => {const sc = per === "storia" ? "base" : per, T = rb[sc];
+  $("rbLead").innerHTML = `Ribilanciare vuol dire riportare la parte a rischio a metà mondo, un quarto tecnologia, un quarto oro: si vende un po' di quello salito e si compra quello sceso. Il BTP non si tocca mai. Ho provato quattro regole, simulando ogni strumento separatamente, con le tasse pagate quando si vende. Previsione: ${FL[sc]}.`;
+  $("rbT").innerHTML = ["R0","R1","R2","R3"].map(r => {const o = T[r]; return `<tr><td>${lab[r]}</td><td class="n"><b>${k(o.finale[50])}</b></td><td class="n">${k(o.finale[5])}</td><td class="n">−${P(o.calo_1su20)}</td><td class="n">${pc(o.p_sotto_250k_dopo_3_anni)}</td><td class="n">${eur(o.tasse_pagate_lungo_la_strada)}</td><td class="n">${Math.round(o.peso_finale_oro_1su20*100)}%</td></tr>`}).join("");
+  $("rbNote").innerHTML = "<b>Risultato:</b> le quattro regole finiscono a pochi migliaia di euro l'una dall'altra. La parte a rischio è solo un quarto del totale, quindi come la si ribilancia conta poco. Non ribilanciare fa pagare meno tasse durante gli anni (si pagano alla fine) ma lascia crescere l'oro fino a quasi metà della parte a rischio. Secondo il criterio scritto prima, la regola a bande è la migliore, di pochissimo; anche la tua idea va bene: costa al massimo 1.000 € nei futuri peggiori e ne guadagna 3.000 in quello buono."};
+ draw(); window._rbDraw = draw;
 }
 
 /* data and overfitting */
