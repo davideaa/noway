@@ -81,7 +81,7 @@ ul{padding-left:1.2em;margin:.3em 0}li{margin:.25em 0}
  <p class="futnote" id="futnote"></p>
 </div>
 <div class="cols" id="cols"></div>
-<div class="legend"><span><i style="background:var(--acc)"></i>caso tipico</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent);height:10px"></i>metà dei casi</span><span><i style="background:color-mix(in srgb,var(--acc) 13%,transparent);height:10px"></i>9 casi su 10</span><span><i style="background:var(--inf)"></i>pareggio con l'inflazione (3% l'anno)</span><span><i style="background:var(--btp);height:8px;width:8px;border-radius:50%"></i>minimo garantito a scadenza</span><span>valori sul conto, già al netto di tasse e costi</span></div>
+<div class="legend"><span><i style="background:var(--acc)"></i>caso tipico</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent);height:10px"></i>metà dei casi</span><span><i style="background:color-mix(in srgb,var(--acc) 13%,transparent);height:10px"></i>9 casi su 10</span><span><i style="background:var(--inf)"></i>pareggio con l'inflazione (3,5% l'anno)</span><span><i style="background:var(--btp);height:8px;width:8px;border-radius:50%"></i>minimo garantito a scadenza</span><span>valori sul conto, già al netto di tasse e costi</span></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -205,7 +205,7 @@ function fan(el, o, hi, lo){
   let g = [];
   for (let v = Math.ceil(lo/50000)*50000; v <= hi; v += 50000) g.push(`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${k(v)}</text>`);
   g.push(band(0,4,13), band(1,3,35));
-  g.push(`<path d="${F.map((_,i)=>(i?"L":"M")+X(i)+","+Y(CAP*1.03**i)).join("")}" fill="none" stroke="var(--inf)" stroke-width="1.6" stroke-dasharray="5 4"/>`);
+  g.push(`<path d="${F.map((_,i)=>(i?"L":"M")+X(i)+","+Y(CAP*1.035**i)).join("")}" fill="none" stroke="var(--inf)" stroke-width="1.6" stroke-dasharray="5 4"/>`);
   g.push(`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`);
   if (o.pavimento) g.push(`<circle cx="${X(10)}" cy="${Y(o.pavimento)}" r="5" fill="var(--btp)"/><text x="${X(10)-9}" y="${Y(o.pavimento)+4}" text-anchor="end">minimo ${k(o.pavimento)}</text>`);
   g.push([0,2,4,6,8,10].map(i => `<text x="${X(i)}" y="${B+18}" text-anchor="middle">${2026+i}</text>`).join(""));
@@ -222,7 +222,7 @@ function spRender(sc){
   const st = [50000,100000,200000,250000,500000].find(x => (hi-lo)/x <= 7);
   let g = []; for (let v = Math.ceil(lo/st)*st; v <= hi; v += st) g.push(`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${k(v)}</text>`);
   g.push(`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[0])).join("")}${F.map((_,i)=>"L"+X(10-i)+","+Y(F[10-i][4])).join("")}Z" fill="color-mix(in srgb,var(--ink) 12%,transparent)"/>`);
-  g.push(`<path d="${F.map((_,i)=>(i?"L":"M")+X(i)+","+Y(CAP*1.03**i)).join("")}" fill="none" stroke="var(--inf)" stroke-width="1.6" stroke-dasharray="5 4"/>`);
+  g.push(`<path d="${F.map((_,i)=>(i?"L":"M")+X(i)+","+Y(CAP*1.035**i)).join("")}" fill="none" stroke="var(--inf)" stroke-width="1.6" stroke-dasharray="5 4"/>`);
   g.push(`<path d="${E.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`);
   g.push(`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`);
   const labs = [[F[10][2],"var(--ink)","S&amp;P "+k(F[10][2])],[E[10][2],"var(--acc)","Equil. "+k(E[10][2])],[F[10][0],"var(--mute)","1 su 20: "+k(F[10][0])]].sort((a,b)=>b[0]-a[0]);
@@ -311,7 +311,7 @@ function render(){
 $("futTab").innerHTML = [["Come gli ultimi 20 anni","+9,3%","+17,3%","+11,0%"],["Prudente","+6%","+6%","+4%"],["Pessimista","+4%","+4%","+2%"]].map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(x=>`<td class="n">${x}</td>`).join("")}<td class="n">4,68%</td></tr>`).join("");
 $("know").innerHTML = [
  `<b>Il BTP da solo</b> garantisce ${eur(DATA.btp_solo_garantito)} nel 2036 (${eur(DATA.btp_solo_con_cedole_in_liquidita)} con le cedole tenute in BOT). Prima avevo scritto 366.000 €: quella cifra supponeva di reinvestire le cedole al 4,68%, che non è garantito. I minimi qui sopra sono calcolati senza reinvestire niente.`,
- `<b>Per pareggiare l'inflazione</b> al 3% l'anno servono ${eur(CAP*1.03**10)} nel 2036; al 4% ne servono ${eur(CAP*1.04**10)}. Il minimo garantito protegge i soldi, non il potere d'acquisto.`,
+ `<b>Per pareggiare l'inflazione</b> al 3,5% l'anno servono ${eur(CAP*1.035**10)} nel 2036; al 4,5% ne servono ${eur(CAP*1.045**10)}. Il minimo garantito protegge i soldi, non il potere d'acquisto.`,
  `<b>Il 4,68% va ricontrollato</b> il giorno dell'acquisto: è la media di ottobre 2026. Con un rendimento più basso serve più BTP per lo stesso minimo.`,
  `<b>Quasi tutto dipende dallo Stato italiano</b>: tre quarti in un solo BTP. Dividerlo su 2–3 scadenze vicine è prudente, ma non è stato testato.`,
  `<b>Le cedole</b> (circa 7.000 € netti l'anno nell'Equilibrata) arrivano sul conto e sono sempre disponibili. Spenderle però abbassa il minimo finale della stessa cifra.`,
@@ -387,7 +387,7 @@ function rbDraw(o){
 }
 document.querySelectorAll("#rbPre button").forEach(b => b.onclick = () => rbSet(b.dataset.p));
 document.querySelectorAll(".ctl input").forEach(i => i.oninput = () => {document.querySelectorAll("#rbPre button").forEach(b => b.className = ""); rbGo()});
-$("rY").value = (DATA.robot.btp_oggi*100).toFixed(2); $("rI").value = 3; $("rG").value = 400000;
+$("rY").value = (DATA.robot.btp_oggi*100).toFixed(2); $("rI").value = 3.5; $("rG").value = 400000;
 const _render = render; render = function(){_render(); rbShow(); stRender()};
 rbSet("Equilibrata");
 render();

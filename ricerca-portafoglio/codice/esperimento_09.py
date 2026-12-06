@@ -81,7 +81,7 @@ v = np.cumprod((1 + SP.values) * (1 - (.0007 + .002) / 12)); hist["S&P 500"] = (
 out["A"]["storia"] = {}
 for nome, (V, NET, w) in hist.items():
     s = stats_paths(V[None, :], np.array([NET[-1] ** (120 / n)]), rfh.mean())
-    s["rend_annuo_netto"] = float(NET[-1] ** (12 / n) - 1); s["rend_annuo_lordo"] = float(V[-1] ** (12 / n) - 1)
+    s["rend_annuo_netto"] = float(NET[-1] ** (12 / n) - 1); s["rend_annuo_lordo"] = float(V[-1] ** (12 / n) - 1); s["calmar"] = s["rend_annuo_lordo"] / s["calo"]["medio"]   # fix: 20 years, not 10 (declared in DEVIAZIONI P09)
     for k in ("oltre_5", "oltre_10"): s["episodi_10anni"][k] /= 2           # 20 years -> per 10 years
     out["A"]["storia"][nome] = s
     # episodes > 5% with per-asset contribution (target weights x asset return peak->trough, approximate)

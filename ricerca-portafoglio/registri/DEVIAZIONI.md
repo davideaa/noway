@@ -85,3 +85,9 @@ Si riportano entrambe le misure.
 
 ## P08b — inflazione centrale 3% invece di 2,5% (5/12/2026)
 Richiesta di Davide. Misurata sui dati Istat/Eurostat del progetto: 2,1% l'anno negli ultimi 20 anni, 2,5% dal 1991, 2,6% negli ultimi 10, 4,3% negli ultimi 5. Il 3% è quindi più alto della media storica: un'ipotesi prudente, non la media. La stress passa da 3,5% a 4%. Cambiano solo i valori "di oggi" e le probabilità di perdere potere d'acquisto; le cifre sul conto non dipendono dall'inflazione nel modello. Pareggio: 335.979 € (3%), 370.061 € (4%).
+
+## P09 — errore dichiarato: Calmar sugli anni veri (6/12/2026)
+In E09 il rendimento lordo e il Calmar della storia 2006–2026 erano calcolati come se il periodo fosse di 10 anni invece di 20: Calmar gonfiati (Crescita 1,48 invece di 0,72; Equilibrata 0,49 invece di 0,24; Tranquilla 0,32 invece di 0,16; S&P 500 0,53 invece di 0,25). Il rendimento netto mostrato era giusto. Corretto in `esperimento_09.py` e in `esperimento_10.py`; pagina rigenerata. Le simulazioni a 10 anni non erano toccate.
+
+## P10 — inflazione centrale 3,5% (stress 4,5%) nel confronto definitivo (6/12/2026)
+Richiesta di Davide, dichiarata nel protocollo 10. Applicata anche a E08 e alla pagina "tre scelte" (prima 3%, stress 4%), per avere un solo numero ovunque.
