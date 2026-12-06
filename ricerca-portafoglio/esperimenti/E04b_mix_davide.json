@@ -1,0 +1,462 @@
+{
+ "D_storia_usa": {
+  "periodo": [
+   "1926-07-31",
+   "2026-09-30"
+  ],
+  "MKT": {
+   "cagr": 0.07259618226759912,
+   "vol": 0.1834713220873201,
+   "max_dd": 0.7885679236098133,
+   "mesi_sottacqua_max": 171,
+   "quota_10a_perdita_reale": 0.11634349030470914,
+   "peggior_10a_reale": [
+    "2009-02-28",
+    -0.04794932556258724
+   ]
+  },
+  "HT": {
+   "cagr": 0.0833382402542786,
+   "vol": 0.24798045498264182,
+   "max_dd": 0.8887886655754219,
+   "mesi_sottacqua_max": 263,
+   "quota_10a_perdita_reale": 0.1569713758079409,
+   "peggior_10a_reale": [
+    "2010-08-31",
+    -0.10144153394394884
+   ],
+   "quota_10a_batte_mercato": 0.5457063711911357,
+   "quota_10a_batte_mercato_dal_1991": 0.6818181818181818
+  },
+  "HT_EW": {
+   "cagr": 0.09988952959545183,
+   "vol": 0.3002636923453512,
+   "max_dd": 0.8808655973171162,
+   "mesi_sottacqua_max": 162,
+   "quota_10a_perdita_reale": 0.06832871652816251,
+   "peggior_10a_reale": [
+    "1977-10-31",
+    -0.053285728596167425
+   ],
+   "quota_10a_batte_mercato": 0.7322253000923361,
+   "quota_10a_batte_mercato_dal_1991": 0.7597402597402597
+  },
+  "bolla_2000": {
+   "HT_usd_nominale": {
+    "picco": "2000-03-31",
+    "fondo": "2002-09-30",
+    "calo": 0.7953751493722405,
+    "mesi_per_recuperare": 196
+   },
+   "HT_usd_reale": {
+    "picco": "2000-03-31",
+    "fondo": "2002-09-30",
+    "calo": 0.8064542849310917,
+    "mesi_per_recuperare": 212
+   },
+   "HT_eur_nominale": {
+    "picco": "2000-08-31",
+    "fondo": "2002-09-30",
+    "calo": 0.8083926496544921,
+    "mesi_per_recuperare": 198
+   },
+   "HT_eur_reale_it": {
+    "picco": "2000-08-31",
+    "fondo": "2008-12-31",
+    "calo": 0.8432891102971648,
+    "mesi_per_recuperare": 216
+   },
+   "mondo_eur_nominale": {
+    "picco": "2000-08-31",
+    "fondo": "2003-03-31",
+    "calo": 0.5248758071551767,
+    "mesi_per_recuperare": 150
+   }
+  }
+ },
+ "portafogli": {
+  "M0 mix di Davide": {
+   "storia": {
+    "cagr_lordo": 0.07920369666808091,
+    "cagr_netto": 0.0640084722416181,
+    "cagr_netto_reale": 0.03785570315660913,
+    "vol": 0.06057730954347689,
+    "sharpe": 0.6860227436950656,
+    "sortino": 1.0908356406281834,
+    "max_dd": 0.1772849096757706,
+    "cvar5_mensile": -0.0332991676248697,
+    "ulcer": 0.049711688786156165,
+    "peggiori_12m": -0.13893947277542185,
+    "peggiori_5a_reali": -0.1452266228492336
+   },
+   "partenze": {
+    "5a": {
+     "partenze": 367,
+     "quota_meno_soldi": 0.02452316076294278,
+     "quota_perdita_reale": 0.04904632152588556,
+     "peggiore_annuo": -0.014491063732218534,
+     "mediano_annuo": 0.059332808572056805
+    },
+    "10a": {
+     "partenze": 307,
+     "quota_meno_soldi": 0.0,
+     "quota_perdita_reale": 0.0,
+     "peggiore_annuo": 0.025045797148822935,
+     "mediano_annuo": 0.05850840368706578
+    }
+   },
+   "bootstrap": {
+    "finale_lordo": {
+     "5": 333509,
+     "25": 416838,
+     "50": 483275,
+     "75": 557727,
+     "95": 686567
+    },
+    "finale_netto": {
+     "5": 318561,
+     "25": 386974,
+     "50": 441519,
+     "75": 502644,
+     "95": 608421
+    },
+    "finale_reale": {
+     "5": 239510,
+     "25": 298143,
+     "50": 345694,
+     "75": 398199,
+     "95": 486469
+    },
+    "p_finale_sotto_250k": 0.0013,
+    "p_perdita_reale": 0.0743,
+    "p_anno5_sotto_250k": 0.0191,
+    "p_dd_oltre_15": 0.0884,
+    "dd_mediana": 0.09031096361390711,
+    "dd_p95": 0.16815716474588638,
+    "reale_annuo_mediano": 0.03294033258174078
+   },
+   "compatibile": false
+  },
+  "M1 correzione": {
+   "storia": {
+    "cagr_lordo": 0.07762839629484897,
+    "cagr_netto": 0.06327227829948878,
+    "cagr_netto_reale": 0.03713760447468939,
+    "vol": 0.0586021276968035,
+    "sharpe": 0.6997362140301414,
+    "sortino": 1.1037396492463276,
+    "max_dd": 0.14016639506048656,
+    "cvar5_mensile": -0.0322347299487998,
+    "ulcer": 0.04075368182467159,
+    "peggiori_12m": -0.11703503472227206,
+    "peggiori_5a_reali": -0.10025024043446851
+   },
+   "partenze": {
+    "5a": {
+     "partenze": 367,
+     "quota_meno_soldi": 0.008174386920980926,
+     "quota_perdita_reale": 0.04087193460490463,
+     "peggiore_annuo": -0.0019267278258996434,
+     "mediano_annuo": 0.05816079945163999
+    },
+    "10a": {
+     "partenze": 307,
+     "quota_meno_soldi": 0.0,
+     "quota_perdita_reale": 0.0,
+     "peggiore_annuo": 0.031064198933877796,
+     "mediano_annuo": 0.05877430869808986
+    }
+   },
+   "bootstrap": {
+    "finale_lordo": {
+     "5": 330535,
+     "25": 413299,
+     "50": 480618,
+     "75": 556939,
+     "95": 695026
+    },
+    "finale_netto": {
+     "5": 315576,
+     "25": 382966,
+     "50": 437781,
+     "75": 499925,
+     "95": 612362
+    },
+    "finale_reale": {
+     "5": 235202,
+     "25": 294627,
+     "50": 343672,
+     "75": 395401,
+     "95": 489220
+    },
+    "p_finale_sotto_250k": 0.0017,
+    "p_perdita_reale": 0.084,
+    "p_anno5_sotto_250k": 0.0192,
+    "p_dd_oltre_15": 0.0675,
+    "dd_mediana": 0.09257859753990133,
+    "dd_p95": 0.15792924673864728,
+    "reale_annuo_mediano": 0.032334518056335027
+   },
+   "compatibile": true
+  },
+  "15% equilibrato": {
+   "storia": {
+    "cagr_lordo": 0.07140398420849237,
+    "cagr_netto": 0.05810198300692715,
+    "cagr_netto_reale": 0.032094392323301246,
+    "vol": 0.056594585309115555,
+    "sharpe": 0.6389784800805457,
+    "sortino": 0.9876319615899797,
+    "max_dd": 0.12314006019975088,
+    "cvar5_mensile": -0.03096920225482243,
+    "ulcer": 0.03585847301917877,
+    "peggiori_12m": -0.09804904655191371,
+    "peggiori_5a_reali": -0.07186114199152371
+   },
+   "partenze": {
+    "5a": {
+     "partenze": 367,
+     "quota_meno_soldi": 0.0,
+     "quota_perdita_reale": 0.05994550408719346,
+     "peggiore_annuo": 0.006444723253105078,
+     "mediano_annuo": 0.05448767259796794
+    },
+    "10a": {
+     "partenze": 307,
+     "quota_meno_soldi": 0.0,
+     "quota_perdita_reale": 0.0,
+     "peggiore_annuo": 0.03139455509783384,
+     "mediano_annuo": 0.0551784963677735
+    }
+   },
+   "bootstrap": {
+    "finale_lordo": {
+     "5": 317939,
+     "25": 395372,
+     "50": 458795,
+     "75": 528462,
+     "95": 658276
+    },
+    "finale_netto": {
+     "5": 304861,
+     "25": 367388,
+     "50": 418602,
+     "75": 474858,
+     "95": 579683
+    },
+    "finale_reale": {
+     "5": 227322,
+     "25": 283483,
+     "50": 328931,
+     "75": 377129,
+     "95": 463442
+    },
+    "p_finale_sotto_250k": 0.0026,
+    "p_perdita_reale": 0.1138,
+    "p_anno5_sotto_250k": 0.0228,
+    "p_dd_oltre_15": 0.069,
+    "dd_mediana": 0.08844941783314575,
+    "dd_p95": 0.1579520746430591,
+    "reale_annuo_mediano": 0.0278184973652158
+   },
+   "compatibile": true
+  },
+  "M0-EW (tech equal weight, NON investibile)": {
+   "storia": {
+    "cagr_lordo": 0.08022236989202769,
+    "cagr_netto": 0.06493079663830814,
+    "cagr_netto_reale": 0.03875535730433288,
+    "vol": 0.0722347244936147,
+    "sharpe": 0.5943977252529857,
+    "sortino": 1.0035585573749923,
+    "max_dd": 0.15615072474802494,
+    "cvar5_mensile": -0.03691946286313813,
+    "ulcer": 0.04533293566702256,
+    "peggiori_12m": -0.12468495646802313,
+    "peggiori_5a_reali": -0.03547189498653258
+   },
+   "partenze": {
+    "5a": {
+     "partenze": 367,
+     "quota_meno_soldi": 0.0,
+     "quota_perdita_reale": 0.03814713896457766,
+     "peggiore_annuo": 0.008258998632891146,
+     "mediano_annuo": 0.06053741866688633
+    },
+    "10a": {
+     "partenze": 307,
+     "quota_meno_soldi": 0.0,
+     "quota_perdita_reale": 0.0,
+     "peggiore_annuo": 0.03400727273010107,
+     "mediano_annuo": 0.058805608692687805
+    }
+   },
+   "bootstrap": {
+    "finale_lordo": {
+     "5": 322079,
+     "25": 406892,
+     "50": 480915,
+     "75": 574516,
+     "95": 743951
+    },
+    "finale_netto": {
+     "5": 309177,
+     "25": 378808,
+     "50": 439581,
+     "75": 516427,
+     "95": 655534
+    },
+    "finale_reale": {
+     "5": 230601,
+     "25": 292227,
+     "50": 345275,
+     "75": 407871,
+     "95": 520095
+    },
+    "p_finale_sotto_250k": 0.003,
+    "p_perdita_reale": 0.0952,
+    "p_anno5_sotto_250k": 0.0281,
+    "p_dd_oltre_15": 0.1607,
+    "dd_mediana": 0.10823719338205429,
+    "dd_p95": 0.18821817858101803,
+    "reale_annuo_mediano": 0.03281496712348164
+   },
+   "compatibile": false
+  },
+  "M0 senza vantaggio tech": {
+   "storia": {
+    "cagr_lordo": 0.06826692063231632,
+    "cagr_netto": 0.054748329164515,
+    "cagr_netto_reale": 0.028823169529907933,
+    "vol": 0.059836490007939544,
+    "sharpe": 0.5448805469573085,
+    "sortino": 0.8413515006373077,
+    "max_dd": 0.18687179280399946,
+    "cvar5_mensile": -0.03336698369270176,
+    "ulcer": 0.0558939913019291,
+    "peggiori_12m": -0.1430484243869905,
+    "peggiori_5a_reali": -0.1814537296808404
+   },
+   "partenze": {
+    "5a": {
+     "partenze": 367,
+     "quota_meno_soldi": 0.0326975476839237,
+     "quota_perdita_reale": 0.12534059945504086,
+     "peggiore_annuo": -0.022321212187958128,
+     "mediano_annuo": 0.050223881910212986
+    },
+    "10a": {
+     "partenze": 307,
+     "quota_meno_soldi": 0.0,
+     "quota_perdita_reale": 0.04234527687296417,
+     "peggiore_annuo": 0.01638412506135034,
+     "mediano_annuo": 0.04913895510188371
+    }
+   },
+   "bootstrap": {
+    "finale_lordo": {
+     "5": 306316,
+     "25": 381521,
+     "50": 442085,
+     "75": 509556,
+     "95": 625909
+    },
+    "finale_netto": {
+     "5": 296235,
+     "25": 357979,
+     "50": 407702,
+     "75": 463095,
+     "95": 558621
+    },
+    "finale_reale": {
+     "5": 222664,
+     "25": 275934,
+     "50": 319211,
+     "75": 367042,
+     "95": 447391
+    },
+    "p_finale_sotto_250k": 0.0053,
+    "p_perdita_reale": 0.1307,
+    "p_anno5_sotto_250k": 0.032,
+    "p_dd_oltre_15": 0.1209,
+    "dd_mediana": 0.09312151307173944,
+    "dd_p95": 0.17921156637157518,
+    "reale_annuo_mediano": 0.02474032378964175
+   },
+   "compatibile": false
+  },
+  "M0 con metà vantaggio tech": {
+   "storia": {
+    "cagr_lordo": 0.07373654332180979,
+    "cagr_netto": 0.05940440472297581,
+    "cagr_netto_reale": 0.0333648011980241,
+    "vol": 0.06020080772774986,
+    "sharpe": 0.6166955205763094,
+    "sortino": 0.9665250297220851,
+    "max_dd": 0.18209417423075447,
+    "cvar5_mensile": -0.03334154988713732,
+    "ulcer": 0.05261987845397509,
+    "peggiori_12m": -0.1409997903579734,
+    "peggiori_5a_reali": -0.16319894395847379
+   },
+   "partenze": {
+    "5a": {
+     "partenze": 367,
+     "quota_meno_soldi": 0.0326975476839237,
+     "quota_perdita_reale": 0.07629427792915532,
+     "peggiore_annuo": -0.018359476430658828,
+     "mediano_annuo": 0.0548280572805091
+    },
+    "10a": {
+     "partenze": 307,
+     "quota_meno_soldi": 0.0,
+     "quota_perdita_reale": 0.0,
+     "peggiore_annuo": 0.02079472822677797,
+     "mediano_annuo": 0.05395023804101262
+    }
+   },
+   "bootstrap": {
+    "finale_lordo": {
+     "5": 319739,
+     "25": 398912,
+     "50": 462328,
+     "75": 533309,
+     "95": 655822
+    },
+    "finale_netto": {
+     "5": 307256,
+     "25": 372257,
+     "50": 424321,
+     "75": 482597,
+     "95": 583180
+    },
+    "finale_reale": {
+     "5": 230902,
+     "25": 286897,
+     "50": 332275,
+     "75": 382324,
+     "95": 466707
+    },
+    "p_finale_sotto_250k": 0.0036,
+    "p_perdita_reale": 0.1008,
+    "p_anno5_sotto_250k": 0.0251,
+    "p_dd_oltre_15": 0.1038,
+    "dd_mediana": 0.09244808268491977,
+    "dd_p95": 0.1731674828754308,
+    "reale_annuo_mediano": 0.028858848336323017
+   },
+   "compatibile": false
+  }
+ },
+ "F_inflazione": {
+  "aritmetica_annua": 0.02455400907922515,
+  "geometrica_annua": 0.024323914440852912,
+  "mediana_annua": 0.02237762237762264,
+  "dev_std_annua": 0.022408016668406455,
+  "anni": [
+   1991,
+   2025
+  ],
+  "vantaggio_tech_annuo_su_AZ": 0.05378873705157505
+ }
+}

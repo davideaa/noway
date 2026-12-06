@@ -1,0 +1,135 @@
+{
+ "storia_inflazione": {
+  "media_1991_2026": 0.025198848939660845,
+  "per_decennio": {
+   "1991-2000": 0.034685960335590904,
+   "2001-2010": 0.022592411396031187,
+   "2011-2020": 0.009781653318934547,
+   "2021-2026": 0.04085926288107444
+  },
+  "anno_max": [
+   2022,
+   0.12337662337662314
+  ],
+  "anno_min": [
+   2020,
+   -0.0028901734104046506
+  ],
+  "anni_negativi": [
+   2020
+  ]
+ },
+ "portafogli": {
+  "tuo mix (INNOV20 ORO20 BTP25 LIQ35)": {
+   "nominale_netto_annuo_mediano": 0.05878327708878395,
+   "scenari": {
+    "inflazione storica rimescolata": {
+     "reale_annuo_mediano": 0.03315447021835083,
+     "p_perdita_reale": 0.0758,
+     "reale_annuo_caso_brutto": -0.005205481521609712
+    },
+    "2% fisso (obiettivo BCE)": {
+     "reale_annuo_mediano": 0.0380228206752784,
+     "p_perdita_reale": 0.0278,
+     "reale_annuo_caso_brutto": 0.004545209826917196
+    },
+    "3% fisso": {
+     "reale_annuo_mediano": 0.02794492921241165,
+     "p_perdita_reale": 0.0828,
+     "reale_annuo_caso_brutto": -0.005207656287907314
+    },
+    "4% fisso": {
+     "reale_annuo_mediano": 0.018060843354599898,
+     "p_perdita_reale": 0.1822,
+     "reale_annuo_caso_brutto": -0.014772967285138994
+    },
+    "6% fisso (come 2022-23 per 10 anni)": {
+     "reale_annuo_mediano": -0.0011478518030341167,
+     "p_perdita_reale": 0.5226,
+     "reale_annuo_caso_brutto": -0.03336215658164576
+    }
+   },
+   "storico": {
+    "cagr_netto": 0.0640084722416181,
+    "max_dd": 0.1772849096757706,
+    "tasse_pagate_ribilanciando": 1.1686658935813121,
+    "cagr_netto_senza_ribilanciare": 0.08631702807851971,
+    "max_dd_senza_ribilanciare": 0.477402038155905
+   }
+  },
+  "15% equilibrato (AZ30 BTP25 LIQ25 ORO20)": {
+   "nominale_netto_annuo_mediano": 0.05238778333922545,
+   "scenari": {
+    "inflazione storica rimescolata": {
+     "reale_annuo_mediano": 0.027291020079813988,
+     "p_perdita_reale": 0.1066,
+     "reale_annuo_caso_brutto": -0.00841013898242493
+    },
+    "2% fisso (obiettivo BCE)": {
+     "reale_annuo_mediano": 0.031752728763946525,
+     "p_perdita_reale": 0.051,
+     "reale_annuo_caso_brutto": -0.00011237514849682384
+    },
+    "3% fisso": {
+     "reale_annuo_mediano": 0.021735711979830485,
+     "p_perdita_reale": 0.1222,
+     "reale_annuo_caso_brutto": -0.009820021991715278
+    },
+    "4% fisso": {
+     "reale_annuo_mediano": 0.01191133013387069,
+     "p_perdita_reale": 0.2696,
+     "reale_annuo_caso_brutto": -0.01934098331871803
+    },
+    "6% fisso (come 2022-23 per 10 anni)": {
+     "reale_annuo_mediano": -0.007181336472428801,
+     "p_perdita_reale": 0.6378,
+     "reale_annuo_caso_brutto": -0.0378439836334592
+    }
+   },
+   "storico": {
+    "cagr_netto": 0.05810198300692715,
+    "max_dd": 0.12314006019975088,
+    "tasse_pagate_ribilanciando": 0.7419204652300728,
+    "cagr_netto_senza_ribilanciare": 0.062150856777699826,
+    "max_dd_senza_ribilanciare": 0.13457502622005635
+   }
+  },
+  "15% senno di poi": {
+   "nominale_netto_annuo_mediano": 0.05796194445068492,
+   "scenari": {
+    "inflazione storica rimescolata": {
+     "reale_annuo_mediano": 0.03209628008012966,
+     "p_perdita_reale": 0.0892,
+     "reale_annuo_caso_brutto": -0.006640034257256122
+    },
+    "2% fisso (obiettivo BCE)": {
+     "reale_annuo_mediano": 0.0372175925987106,
+     "p_perdita_reale": 0.0356,
+     "reale_annuo_caso_brutto": 0.0028719725014560993
+    },
+    "3% fisso": {
+     "reale_annuo_mediano": 0.027147518884160116,
+     "p_perdita_reale": 0.1012,
+     "reale_annuo_caso_brutto": -0.006864648590791056
+    },
+    "4% fisso": {
+     "reale_annuo_mediano": 0.017271100433350783,
+     "p_perdita_reale": 0.2078,
+     "reale_annuo_caso_brutto": -0.016414026969725715
+    },
+    "6% fisso (come 2022-23 per 10 anni)": {
+     "reale_annuo_mediano": -0.0019226939144482147,
+     "p_perdita_reale": 0.5294,
+     "reale_annuo_caso_brutto": -0.03497225287595729
+    }
+   },
+   "storico": {
+    "cagr_netto": 0.0647232762130805,
+    "max_dd": 0.14345288797972344,
+    "tasse_pagate_ribilanciando": 0.9934417992693985,
+    "cagr_netto_senza_ribilanciare": 0.0773755982966906,
+    "max_dd_senza_ribilanciare": 0.3728223518863074
+   }
+  }
+ }
+}

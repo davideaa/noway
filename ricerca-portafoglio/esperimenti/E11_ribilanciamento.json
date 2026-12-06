@@ -1,0 +1,389 @@
+{
+ "btp_quota": 0.73827980804725,
+ "regole": {
+  "base": {
+   "R0": {
+    "finale": {
+     "5": 355036,
+     "25": 392873,
+     "50": 428655,
+     "75": 474803,
+     "95": 554812
+    },
+    "finale_oggi_tipico": 303881,
+    "p400": 0.7024,
+    "p_perde_potere": 0.0424,
+    "calo_tipico": 0.08008681932962308,
+    "calo_1su20": 0.15265669958053485,
+    "p_calo_15": 0.0585,
+    "p_sotto_250k_dopo_3_anni": 0.0656,
+    "p_sotto_250k_mai": 0.6153,
+    "tasse_pagate_lungo_la_strada": 0,
+    "ribilanciamenti_medi": 0.0,
+    "peso_finale_oro": 0.2240601879354744,
+    "peso_finale_tech": 0.3804210944271761,
+    "peso_finale_oro_1su20": 0.489237992891379
+   },
+   "R1": {
+    "finale": {
+     "5": 352745,
+     "25": 390019,
+     "50": 422725,
+     "75": 461488,
+     "95": 529443
+    },
+    "finale_oggi_tipico": 299678,
+    "p400": 0.6739,
+    "p_perde_potere": 0.0497,
+    "calo_tipico": 0.07633832385224204,
+    "calo_1su20": 0.14965872999227126,
+    "p_calo_15": 0.0493,
+    "p_sotto_250k_dopo_3_anni": 0.0711,
+    "p_sotto_250k_mai": 0.6152,
+    "tasse_pagate_lungo_la_strada": 5403,
+    "ribilanciamenti_medi": 9.0,
+    "peso_finale_oro": 0.24870210909630835,
+    "peso_finale_tech": 0.2646559866086671,
+    "peso_finale_oro_1su20": 0.3321610041574153
+   },
+   "R2": {
+    "finale": {
+     "5": 352401,
+     "25": 390404,
+     "50": 424252,
+     "75": 463295,
+     "95": 531994
+    },
+    "finale_oggi_tipico": 300760,
+    "p400": 0.6812,
+    "p_perde_potere": 0.0507,
+    "calo_tipico": 0.07810408279256248,
+    "calo_1su20": 0.15135210789478312,
+    "p_calo_15": 0.0517,
+    "p_sotto_250k_dopo_3_anni": 0.0706,
+    "p_sotto_250k_mai": 0.6154,
+    "tasse_pagate_lungo_la_strada": 6170,
+    "ribilanciamenti_medi": 6.5288,
+    "peso_finale_oro": 0.24155822708998576,
+    "peso_finale_tech": 0.2628280300597915,
+    "peso_finale_oro_1su20": 0.2883730568538861
+   },
+   "R3": {
+    "finale": {
+     "5": 353837,
+     "25": 391395,
+     "50": 425248,
+     "75": 467235,
+     "95": 542938
+    },
+    "finale_oggi_tipico": 301466,
+    "p400": 0.6876,
+    "p_perde_potere": 0.0461,
+    "calo_tipico": 0.07786772784545098,
+    "calo_1su20": 0.1508774322456286,
+    "p_calo_15": 0.0515,
+    "p_sotto_250k_dopo_3_anni": 0.0708,
+    "p_sotto_250k_mai": 0.6152,
+    "tasse_pagate_lungo_la_strada": 737,
+    "ribilanciamenti_medi": 3.0,
+    "peso_finale_oro": 0.23303316131686946,
+    "peso_finale_tech": 0.3383665377821462,
+    "peso_finale_oro_1su20": 0.4473295800577752
+   }
+  },
+  "prudente": {
+   "R0": {
+    "finale": {
+     "5": 315391,
+     "25": 338306,
+     "50": 357791,
+     "75": 382085,
+     "95": 424866
+    },
+    "finale_oggi_tipico": 253645,
+    "p400": 0.1354,
+    "p_perde_potere": 0.435,
+    "calo_tipico": 0.08537964539155934,
+    "calo_1su20": 0.16709845220851594,
+    "p_calo_15": 0.0942,
+    "p_sotto_250k_dopo_3_anni": 0.1526,
+    "p_sotto_250k_mai": 0.688,
+    "tasse_pagate_lungo_la_strada": 0,
+    "ribilanciamenti_medi": 0.0,
+    "peso_finale_oro": 0.21491031826332782,
+    "peso_finale_tech": 0.2539328580903147,
+    "peso_finale_oro_1su20": 0.4773301026230483
+   },
+   "R1": {
+    "finale": {
+     "5": 315648,
+     "25": 339194,
+     "50": 358237,
+     "75": 380468,
+     "95": 419329
+    },
+    "finale_oggi_tipico": 253961,
+    "p400": 0.12,
+    "p_perde_potere": 0.4289,
+    "calo_tipico": 0.08309108096241402,
+    "calo_1su20": 0.1661241259018606,
+    "p_calo_15": 0.0907,
+    "p_sotto_250k_dopo_3_anni": 0.1556,
+    "p_sotto_250k_mai": 0.6887,
+    "tasse_pagate_lungo_la_strada": 2265,
+    "ribilanciamenti_medi": 9.0,
+    "peso_finale_oro": 0.24695305451159325,
+    "peso_finale_tech": 0.2534883501320525,
+    "peso_finale_oro_1su20": 0.33015536391083034
+   },
+   "R2": {
+    "finale": {
+     "5": 315132,
+     "25": 339505,
+     "50": 358640,
+     "75": 381195,
+     "95": 421079
+    },
+    "finale_oggi_tipico": 254247,
+    "p400": 0.1272,
+    "p_perde_potere": 0.4242,
+    "calo_tipico": 0.08391646592379726,
+    "calo_1su20": 0.16650197008922063,
+    "p_calo_15": 0.0929,
+    "p_sotto_250k_dopo_3_anni": 0.1557,
+    "p_sotto_250k_mai": 0.6888,
+    "tasse_pagate_lungo_la_strada": 2439,
+    "ribilanciamenti_medi": 5.7323,
+    "peso_finale_oro": 0.24045558018015947,
+    "peso_finale_tech": 0.2548270338530438,
+    "peso_finale_oro_1su20": 0.28654432037221894
+   },
+   "R3": {
+    "finale": {
+     "5": 315391,
+     "25": 338776,
+     "50": 357971,
+     "75": 381193,
+     "95": 422673
+    },
+    "finale_oggi_tipico": 253772,
+    "p400": 0.1273,
+    "p_perde_potere": 0.4306,
+    "calo_tipico": 0.08398950787352116,
+    "calo_1su20": 0.16573633699821247,
+    "p_calo_15": 0.0905,
+    "p_sotto_250k_dopo_3_anni": 0.1544,
+    "p_sotto_250k_mai": 0.6886,
+    "tasse_pagate_lungo_la_strada": 401,
+    "ribilanciamenti_medi": 3.0,
+    "peso_finale_oro": 0.22480171703836288,
+    "peso_finale_tech": 0.25325714096002094,
+    "peso_finale_oro_1su20": 0.4363424758792323
+   }
+  },
+  "pessimista": {
+   "R0": {
+    "finale": {
+     "5": 305791,
+     "25": 326410,
+     "50": 342985,
+     "75": 363151,
+     "95": 398598
+    },
+    "finale_oggi_tipico": 243148,
+    "p400": 0.0468,
+    "p_perde_potere": 0.6344,
+    "calo_tipico": 0.087898765257378,
+    "calo_1su20": 0.1720617938402605,
+    "p_calo_15": 0.1104,
+    "p_sotto_250k_dopo_3_anni": 0.191,
+    "p_sotto_250k_mai": 0.7158,
+    "tasse_pagate_lungo_la_strada": 0,
+    "ribilanciamenti_medi": 0.0,
+    "peso_finale_oro": 0.21428273348691962,
+    "peso_finale_tech": 0.2540972665943172,
+    "peso_finale_oro_1su20": 0.47686794053722203
+   },
+   "R1": {
+    "finale": {
+     "5": 305789,
+     "25": 327204,
+     "50": 343472,
+     "75": 361921,
+     "95": 394219
+    },
+    "finale_oggi_tipico": 243494,
+    "p400": 0.0369,
+    "p_perde_potere": 0.6365,
+    "calo_tipico": 0.08608993616901717,
+    "calo_1su20": 0.1718719799642917,
+    "p_calo_15": 0.1078,
+    "p_sotto_250k_dopo_3_anni": 0.1921,
+    "p_sotto_250k_mai": 0.716,
+    "tasse_pagate_lungo_la_strada": 1686,
+    "ribilanciamenti_medi": 9.0,
+    "peso_finale_oro": 0.24688821196203228,
+    "peso_finale_tech": 0.253519736065924,
+    "peso_finale_oro_1su20": 0.330222633914971
+   },
+   "R2": {
+    "finale": {
+     "5": 305496,
+     "25": 327389,
+     "50": 343722,
+     "75": 362494,
+     "95": 395557
+    },
+    "finale_oggi_tipico": 243671,
+    "p400": 0.0391,
+    "p_perde_potere": 0.6278,
+    "calo_tipico": 0.08676012559250768,
+    "calo_1su20": 0.17191283311352723,
+    "p_calo_15": 0.1093,
+    "p_sotto_250k_dopo_3_anni": 0.1936,
+    "p_sotto_250k_mai": 0.7167,
+    "tasse_pagate_lungo_la_strada": 1827,
+    "ribilanciamenti_medi": 5.7543,
+    "peso_finale_oro": 0.240420810826593,
+    "peso_finale_tech": 0.25484428996596553,
+    "peso_finale_oro_1su20": 0.28654625438280107
+   },
+   "R3": {
+    "finale": {
+     "5": 305671,
+     "25": 326779,
+     "50": 343128,
+     "75": 362419,
+     "95": 396847
+    },
+    "finale_oggi_tipico": 243250,
+    "p400": 0.0421,
+    "p_perde_potere": 0.6318,
+    "calo_tipico": 0.08695929320200185,
+    "calo_1su20": 0.1718719799642917,
+    "p_calo_15": 0.107,
+    "p_sotto_250k_dopo_3_anni": 0.1915,
+    "p_sotto_250k_mai": 0.7158,
+    "tasse_pagate_lungo_la_strada": 334,
+    "ribilanciamenti_medi": 3.0,
+    "peso_finale_oro": 0.2243513788767902,
+    "peso_finale_tech": 0.25340457006700406,
+    "peso_finale_oro_1su20": 0.4361007305742372
+   }
+  }
+ },
+ "criterio": {
+  "R0": {
+   "dettaglio": {
+    "base": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "prudente": {
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "pessimista": {
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    }
+   },
+   "sostituisce_R1": false
+  },
+  "R2": {
+   "dettaglio": {
+    "base": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "prudente": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "pessimista": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    }
+   },
+   "sostituisce_R1": true
+  },
+  "R3": {
+   "dettaglio": {
+    "base": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "prudente": {
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "pessimista": {
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    }
+   },
+   "sostituisce_R1": false
+  }
+ },
+ "anatomia": {
+  "n_percorsi": 501,
+  "calo_medio": 0.16833319986620385,
+  "da_btp": -0.1156059129953063,
+  "da_rischio": -0.05272728687089757,
+  "rialzo_rendimento_btp": 0.03769983333333333,
+  "mesi_alla_discesa": 16.0,
+  "anno_del_fondo_mediano": 2.1666666666666665,
+  "anni_storici": [
+   [
+    "2022",
+    0.555
+   ],
+   [
+    "2008",
+    0.187
+   ],
+   [
+    "2011",
+    0.063
+   ],
+   [
+    "2021",
+    0.041
+   ],
+   [
+    "2018",
+    0.031
+   ],
+   [
+    "2007",
+    0.028
+   ],
+   [
+    "2015",
+    0.02
+   ],
+   [
+    "2023",
+    0.013
+   ]
+  ]
+ }
+}

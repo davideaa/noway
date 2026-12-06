@@ -1,0 +1,395 @@
+<title>Tre scelte per il TFR</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a family money decision, explained to someone who knows nothing about markets
+   IDEA the same instrument desk as the portfolio app: three options side by side like three price tags
+   PICTURE three fan charts on one shared scale, floor and inflation line on each, switching between three futures
+   COLOUR aluminium ground, black ink, orange for the options, grey for inflation; night graphite
+   TYPE Geist 500 for figures and titles, Geist for text
+   LAYOUT laptop: title + finding + future switch, then three columns; phone: one option after another */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1c1d20);--ink:light-dark(#0d0e10,#ececee);--mute:light-dark(#5b5f66,#9a9ea6);--line:light-dark(#c9cbd0,#33363b);--acc:#ff4f00;--btp:light-dark(#2b2d31,#c7c9ce);--inf:light-dark(#8a8f98,#7d828b);--good:light-dark(#127a3e,#4cc283);--bad:light-dark(#b3261e,#ff7b6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:500;margin:0 0 10px}
+h2{font-size:clamp(22px,2.4vw,30px);line-height:1.1;letter-spacing:-.015em;font-weight:500;margin:0 0 8px}
+h3{font-size:22px;font-weight:500;margin:0;letter-spacing:-.01em}
+p{margin:.3em 0 .8em;max-width:72ch}
+.lead{font-size:18px;max-width:70ch}
+.lead b{color:var(--acc);font-weight:500}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+.seg button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--ink);padding:9px 16px;cursor:pointer;min-height:44px;white-space:nowrap}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.futnote{color:var(--mute);font-size:14px;max-width:46ch;margin:0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column}
+.card.rec{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tag{font-size:13px;border:1px solid currentColor;border-radius:999px;padding:1px 9px;white-space:nowrap;color:var(--acc)}
+.mixbar{display:flex;height:12px;border-radius:3px;overflow:hidden;margin:10px 0 4px}
+.mixbar i{display:block;height:100%}
+.mixtxt{font-size:13px;color:var(--mute);margin:0 0 10px}
+.big{font-size:clamp(34px,3.6vw,46px);font-weight:500;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;color:var(--acc);margin-top:4px}
+.sub{font-size:14px;color:var(--mute);margin:4px 0 0}
+.fig{position:relative;min-height:220px;margin:12px 0 6px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Geist,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.rows{margin-top:auto}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.row b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.liq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.yr{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 10px;align-items:center;margin:10px 0}
+.yr span{font-size:14px;color:var(--mute)}
+.track{display:flex;height:26px;border-radius:4px;overflow:hidden;background:var(--line)}
+.track i{display:block;height:100%}
+.yr small{grid-column:2;font-size:13px;color:var(--mute);line-height:1.35}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul{padding-left:1.2em;margin:.3em 0}li{margin:.25em 0}
+.note{font-size:13px;color:var(--mute)}
+.robot{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;margin-top:14px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;margin:4px 0 10px}
+.sl span{font-size:14px}.sl output{font-weight:500;font-variant-numeric:tabular-nums;font-size:15px}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--acc);min-height:32px;margin:0}
+.sl small{grid-column:1/-1;font-size:12.5px;color:var(--mute);line-height:1.35}
+.ctl h3{font-size:16px;margin:14px 0 4px;color:var(--mute)}.ctl h3:first-child{margin-top:0}
+.rbsum{font-size:15px;margin:0 0 10px}.rbsum b{font-weight:500}
+.warn{color:var(--bad)}.okc{color:var(--good)}
+.hlc{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+@media(max-width:900px){.robot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cols,.liq,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.seg button{padding:9px 11px;font-size:14px}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>Tre scelte per i 250.000 € del TFR</h1>
+<p class="lead" id="finding"></p>
+<div class="top">
+ <div><div class="seg" role="group" aria-label="Futuro"><button data-s="base" class="on">Come gli ultimi 20 anni</button><button data-s="prudente">Prudente</button><button data-s="pessimista">Pessimista</button></div></div>
+ <p class="futnote" id="futnote"></p>
+</div>
+<div class="cols" id="cols"></div>
+<div class="legend"><span><i style="background:var(--acc)"></i>caso tipico</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent);height:10px"></i>metà dei casi</span><span><i style="background:color-mix(in srgb,var(--acc) 13%,transparent);height:10px"></i>9 casi su 10</span><span><i style="background:var(--inf)"></i>pareggio con l'inflazione (3,5% l'anno)</span><span><i style="background:var(--btp);height:8px;width:8px;border-radius:50%"></i>minimo garantito a scadenza</span><span>valori sul conto, già al netto di tasse e costi</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Prova tu: muovi i valori</h2>
+<p>Parti da una delle tre scelte e cambia quello che vuoi: i conti si rifanno da soli, con gli stessi 10.000 futuri, le stesse tasse e gli stessi costi delle schede sopra.</p>
+<div class="seg" id="rbPre" role="group" aria-label="Parti da"><button data-p="Tranquilla">Tranquilla</button><button data-p="Equilibrata" class="on">Equilibrata</button><button data-p="Crescita">Crescita</button></div>
+<div class="robot">
+ <div class="panel ctl">
+  <h3>Il paracadute</h3>
+  <label class="sl"><span>Minimo garantito nel 2036</span><output id="oFloor"></output><input type="range" id="rFloor" min="0" max="340000" step="1000"><small id="sFloor"></small></label>
+  <label class="sl"><span>Rendimento del BTP il giorno dell'acquisto</span><output id="oY"></output><input type="range" id="rY" min="3" max="5.5" step="0.01"><small>Oggi circa 4,28% (inizio dicembre 2026). Più è basso, più BTP serve per lo stesso minimo.</small></label>
+  <h3>Come dividere il resto</h3>
+  <label class="sl"><span>Azioni mondo</span><output id="oAZ"></output><input type="range" id="rAZ" min="0" max="100" step="1"></label>
+  <label class="sl"><span>Tecnologia</span><output id="oINNOV"></output><input type="range" id="rINNOV" min="0" max="100" step="1"></label>
+  <label class="sl"><span>Oro</span><output id="oORO"></output><input type="range" id="rORO" min="0" max="100" step="1"></label>
+  <label class="sl"><span>BOT e liquidità</span><output id="oLIQ"></output><input type="range" id="rLIQ" min="0" max="100" step="1"><small>Le quattro quote si rifanno a 100 da sole. Ogni gennaio si ribilancia solo questa parte.</small></label>
+  <h3>Il metro</h3>
+  <label class="sl"><span>Inflazione media</span><output id="oI"></output><input type="range" id="rI" min="1.5" max="5" step="0.25"></label>
+  <label class="sl"><span>Obiettivo sul conto nel 2036</span><output id="oG"></output><input type="range" id="rG" min="250000" max="600000" step="10000"></label>
+ </div>
+ <div class="panel">
+  <p class="rbsum" id="rbSum"></p>
+  <div class="scroll"><table><thead id="rbHead"></thead><tbody id="rbTab"></tbody></table></div>
+  <div class="fig" id="fRb" style="min-height:280px"></div>
+  <div class="legend"><span><i style="background:var(--acc)"></i>caso tipico</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent);height:10px"></i>metà dei casi</span><span><i style="background:color-mix(in srgb,var(--acc) 13%,transparent);height:10px"></i>9 casi su 10</span><span><i style="background:var(--inf)"></i>pareggio inflazione</span><span><i style="background:var(--ink);height:1px"></i>obiettivo</span><span id="rbFut"></span></div>
+  <p class="note" id="rbVerd"></p>
+ </div>
+</div>
+<p class="note">Il grafico segue il futuro scelto in alto nella pagina. Qui la Crescita ha il BTP tenuto fino a scadenza invece che rinnovato ogni anno, quindi i suoi numeri differiscono un poco dalla scheda. Calcoli fatti nel browser; il motore è verificato contro quelli del progetto (44 controlli su 44).</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 id="spTitle">E se metto tutto nell'S&amp;P 500?</h2>
+<p id="spLead"></p>
+<div>
+ <div class="panel"><div class="fig" id="fSP" style="min-height:300px"></div><div class="legend"><span><i style="background:var(--ink)"></i>S&amp;P 500, caso tipico</span><span><i style="background:color-mix(in srgb,var(--ink) 16%,transparent);height:10px"></i>9 casi su 10</span><span><i style="background:var(--acc)"></i>Equilibrata, caso tipico</span><span><i style="background:var(--inf)"></i>pareggio inflazione</span></div></div>
+ <div class="panel" style="margin-top:14px"><div class="scroll"><table><thead><tr><th></th><th class="n">Tipico 2036</th><th class="n">1 caso su 20</th><th class="n">Calo, 1 su 20</th><th class="n">Perde potere d'acquisto</th></tr></thead><tbody id="spTab"></tbody></table></div><p class="note">S&amp;P 500 = un ETF che lo replica (TER 0,07%), al netto di tasse e bollo. Per la storia si usa il mercato azionario USA intero, molto simile all'S&amp;P 500 ma non identico.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Tutti i numeri, come li guarda un professionista</h2>
+<p>Le stesse misure per le tre scelte e per l'S&amp;P 500. Seguono il futuro scelto in alto; l'ultima scelta mostra gli anni veri 2006–2026. Sono calcolate sul valore del conto mese per mese, con il BTP al prezzo del giorno.</p>
+<div class="seg" id="stSeg" role="group" aria-label="Periodo"><button data-s="cur" class="on">Futuro scelto in alto</button><button data-s="storia">Anni veri 2006–2026</button></div>
+<div class="panel" style="margin-top:12px"><div class="scroll"><table><thead id="stHead"></thead><tbody id="stTab"></tbody></table></div>
+<p class="note" id="stNote"></p></div>
+<div style="display:grid;gap:16px;margin-top:16px">
+ <div class="panel"><h3>Da cosa vengono i cali</h3><div id="causa"></div></div>
+ <div class="panel"><h3>Si può prevedere qualcosa dai tassi?</h3><div id="prev"></div></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Gli ultimi 20 anni veri, ottobre 2006 – settembre 2026</h2>
+<p id="histLead"></p>
+<div class="panel"><div class="fig" id="fHist" style="min-height:340px"></div></div>
+<p class="note">Qui il BTP è quello "rinnovato" ogni anno a 10 anni, perché nel 2006 il BTP 2036 non esisteva: sale e scende con i tassi (2011–12 e 2022). Un BTP tenuto fino a scadenza non perde, ed è quello che le tre scelte comprano oggi. Le curve sono nette di costi, bollo e tasse di vendita.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Se servono i soldi: quanto si prende subito</h2>
+<p>Niente è vincolato: BTP ed ETF si vendono in qualunque giorno di borsa e i soldi arrivano in due giorni. La differenza è <b>quanto si può prendere senza rimetterci</b>. Il minimo garantito vale solo se il BTP si tiene fino al 2036; venduto prima, si prende il prezzo di quel giorno.</p>
+<div class="liq" id="liq"></div>
+<div class="legend"><span><i style="background:var(--acc);height:10px"></i>si prende quando vuoi, senza toccare il minimo garantito (valore tipico)</span><span><i style="background:var(--btp);height:10px"></i>BTP: si vende al prezzo del giorno</span><span><i style="background:var(--good);height:10px"></i>liquidità e BOT, subito</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Cosa si compra su Fineco, e quanto costa davvero</h2>
+<p>Strumenti reali, quotati a Milano. Importi per 250.000 €. Prima di comprare vanno ricontrollati sul KID e il giorno dell'acquisto: il prezzo del BTP cambia ogni giorno, e con lui la quota che serve per il minimo garantito.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Cosa</th><th>Strumento</th><th class="n">Costo annuo (TER)</th><th class="n">Commissione d'acquisto</th><th class="n">Tranquilla</th><th class="n">Equilibrata</th><th class="n">Crescita</th></tr></thead><tbody id="shop"></tbody></table></div>
+<div class="panel" style="margin-top:14px"><div class="scroll"><table><thead><tr><th>Costi veri, Equilibrata</th><th class="n">Euro</th><th>Nelle simulazioni</th></tr></thead><tbody id="costs"></tbody></table></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Perché fidarsi, e dove no</h2>
+<div class="two" id="trust"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+ <div class="panel">
+  <h2>Come sono fatte le previsioni</h2>
+  <p>Non sono operazioni da rimescolare: sono <b>mesi di mercato</b>. Si prendono i 240 mesi veri degli ultimi 20 anni (ottobre 2006 – settembre 2026), si tagliano a pezzi di 12 mesi e si rimontano in ordine casuale per 10 anni. Così si ottengono <b>10.000 futuri diversi</b>, ciascuno fatto di anni veri, con le crisi intere.</p>
+  <p>Questo risponde alla domanda «e se l'ordine degli eventi fosse stato diverso?». Per rispondere anche a «e se gli ultimi 20 anni fossero stati fortunati?» si abbassano i rendimenti medi lasciando uguali crolli e oscillazioni:</p>
+  <div class="scroll"><table><thead><tr><th>Futuro</th><th class="n">Azioni mondo</th><th class="n">Tecnologia</th><th class="n">Oro</th><th class="n">BTP</th></tr></thead><tbody id="futTab"></tbody></table></div>
+  <p class="note">BTP e liquidità sono ai tassi di oggi (4,28% e 2,6%) in tutti e tre i futuri: quelli si conoscono già.</p>
+ </div>
+ <div class="panel">
+  <h2>Da sapere prima di decidere</h2>
+  <ul id="know"></ul>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap note">Fonti: rendimenti mensili 1991–2026 di azioni mondo e tecnologia USA (Kenneth French, in euro), oro (Banca Mondiale), rendimento del BTP decennale (FRED/OCSE, ottobre 2026), inflazione italiana (Istat/Eurostat). Calcoli nel progetto, protocollo 08. Tasse: 26% su azioni e oro, 12,5% sui BTP; bollo 0,2% l'anno. È ricerca, non consulenza: prima di investire va vista da un consulente indipendente fee-only iscritto all'albo OCF.</div></section>
+
+<script>
+/*__MOTORE__*/
+/*__ROBOT__*/
+</script>
+<script>
+{
+const DATA = /*__DATA__*/null;
+const E9 = /*__E09__*/null;
+const S = DATA.scenari, CAP = 250000, OPT = ["Tranquilla","Equilibrata","Crescita"], REC = "Equilibrata";
+const eur = x => Math.round(x).toLocaleString("it-IT") + " €", k = x => Math.round(x/1000) + "k";
+const pc = x => x < .005 ? "meno dell'1%" : Math.round(x*100) + "%";
+const $ = id => document.getElementById(id);
+const DESC = {
+ Tranquilla:{tag:"",what:"Quasi tutto in un BTP che scade nel 2036, un pezzetto in azioni e oro.",mix:o=>[["BTP 2036",o.composizione.btp,"var(--btp)"],["Mondo, tecnologia, oro",o.composizione.rischio,"var(--acc)"]]},
+ Equilibrata:{tag:"consigliata",what:"Tre quarti in BTP 2036 per garantire i 250.000 €, il resto lavora in azioni e oro.",mix:o=>[["BTP 2036",o.composizione.btp,"var(--btp)"],["Mondo, tecnologia, oro",o.composizione.rischio,"var(--acc)"]]},
+ Crescita:{tag:"",what:"Azioni, tecnologia e molto oro, ribilanciati ogni anno. Nessun minimo garantito.",mix:()=>[["BTP",.25,"var(--btp)"],["BOT",.25,"var(--good)"],["Mondo, tecnologia, oro",.5,"var(--acc)"]]}};
+const FUT = {base:["Come gli ultimi 20 anni","Gli anni veri dal 2006 al 2026, con i BTP ai tassi di oggi. Sono stati anni buoni: azioni +9% l'anno, oro +11%."],
+ prudente:["Prudente","Peggio degli ultimi 20 anni: azioni e tecnologia +6% l'anno, oro +4%. Vicino a quello che stimano oggi i grandi gestori."],
+ pessimista:["Pessimista","Un decennio perso: azioni e tecnologia +4% l'anno, oro +2%."]};
+let cur = "base";
+document.querySelectorAll(".top .seg button").forEach(b => b.onclick = () => {cur = b.dataset.s; document.querySelectorAll(".top .seg button").forEach(x => x.className = x === b ? "on" : ""); render()});
+
+function fan(el, o, hi, lo){
+ const draw = () => {const W = el.clientWidth, H = el.clientHeight, L = 42, R = 22, T = 10, B = H - 24, F = o.ventaglio;
+  const X = i => L + (W-L-R)*i/10, Y = v => B - (B-T)*(v-lo)/(hi-lo);
+  const band = (a,b,op) => `<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[a])).join("")}${F.map((_,i)=>"L"+X(10-i)+","+Y(F[10-i][b])).join("")}Z" fill="color-mix(in srgb,var(--acc) ${op}%,transparent)"/>`;
+  let g = [];
+  for (let v = Math.ceil(lo/50000)*50000; v <= hi; v += 50000) g.push(`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${k(v)}</text>`);
+  g.push(band(0,4,13), band(1,3,35));
+  g.push(`<path d="${F.map((_,i)=>(i?"L":"M")+X(i)+","+Y(CAP*1.035**i)).join("")}" fill="none" stroke="var(--inf)" stroke-width="1.6" stroke-dasharray="5 4"/>`);
+  g.push(`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`);
+  if (o.pavimento) g.push(`<circle cx="${X(10)}" cy="${Y(o.pavimento)}" r="5" fill="var(--btp)"/><text x="${X(10)-9}" y="${Y(o.pavimento)+4}" text-anchor="end">minimo ${k(o.pavimento)}</text>`);
+  g.push([0,2,4,6,8,10].map(i => `<text x="${X(i)}" y="${B+18}" text-anchor="middle">${2026+i}</text>`).join(""));
+  el.innerHTML = `<svg role="img" aria-label="Futuri possibili anno per anno">${g.join("")}</svg>`};
+ if (!el._ro) {el._ro = new ResizeObserver(() => el._d && el._d()); el._ro.observe(el)} el._d = draw; draw();
+}
+
+function spRender(sc){
+ const sp = sc["S&P 500"], eq = sc.Equilibrata, el = $("fSP");
+ $("spLead").innerHTML = cur==="base" ? `Se i prossimi 10 anni ripetono gli ultimi 20, sì: caso tipico <b>${eur(sp.finale["50"])}</b> contro ${eur(eq.finale["50"])} dell'Equilibrata. Ma lungo la strada l'S&amp;P 500 scende oltre il 15% nel ${pc(sp.calo.p_oltre_15)} dei futuri, e una volta su 20 perde più del ${Math.round(sp.calo.caso_brutto*100)}%: 250.000 € che diventano circa ${eur(CAP*(1-sp.calo.caso_brutto))} sul conto.` : `In questo futuro il caso tipico è ${eur(sp.finale["50"])} contro ${eur(eq.finale["50"])} dell'Equilibrata, ma una volta su 20 l'S&amp;P 500 finisce a ${eur(sp.finale["5"])} dopo 10 anni, e lungo la strada scende oltre il 15% nel ${pc(sp.calo.p_oltre_15)} dei casi.`;
+ $("spTab").innerHTML = ["S&P 500","Crescita","Equilibrata","Tranquilla"].map(n => {const o = sc[n]; return `<tr><td>${n.replace("&","&amp;")}</td><td class="n"><b>${eur(o.finale["50"])}</b></td><td class="n">${eur(o.finale["5"])}</td><td class="n">−${Math.round(o.calo.caso_brutto*100)}%</td><td class="n">${pc(o.p_perdita_potere)}</td></tr>`}).join("");
+ const draw = () => {const W = el.clientWidth, H = el.clientHeight, L = 48, R = 104, T = 10, B = H - 24, F = sp.ventaglio, E = eq.ventaglio;
+  const hi = Math.max(...F.map(q=>q[4]))*1.04, lo = Math.min(...F.map(q=>q[0]))*.95, X = i => L + (W-L-R)*i/10, Y = v => B - (B-T)*(v-lo)/(hi-lo);
+  const st = [50000,100000,200000,250000,500000].find(x => (hi-lo)/x <= 7);
+  let g = []; for (let v = Math.ceil(lo/st)*st; v <= hi; v += st) g.push(`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${k(v)}</text>`);
+  g.push(`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[0])).join("")}${F.map((_,i)=>"L"+X(10-i)+","+Y(F[10-i][4])).join("")}Z" fill="color-mix(in srgb,var(--ink) 12%,transparent)"/>`);
+  g.push(`<path d="${F.map((_,i)=>(i?"L":"M")+X(i)+","+Y(CAP*1.035**i)).join("")}" fill="none" stroke="var(--inf)" stroke-width="1.6" stroke-dasharray="5 4"/>`);
+  g.push(`<path d="${E.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`);
+  g.push(`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`);
+  const labs = [[F[10][2],"var(--ink)","S&amp;P "+k(F[10][2])],[E[10][2],"var(--acc)","Equil. "+k(E[10][2])],[F[10][0],"var(--mute)","1 su 20: "+k(F[10][0])]].sort((a,b)=>b[0]-a[0]);
+  let last = -99; g.push(labs.map(([v,c,t]) => {let y = Y(v); if (y-last < 16) y = last+16; last = y; return `<text x="${W-R+4}" y="${y+4}" style="fill:${c};font-weight:500">${t}</text>`}).join(""));
+  g.push([0,2,4,6,8,10].map(i => `<text x="${X(i)}" y="${B+18}" text-anchor="middle">${2026+i}</text>`).join(""));
+  el.innerHTML = `<svg role="img" aria-label="S&amp;P 500 contro Equilibrata">${g.join("")}</svg>`};
+ if (!el._ro) {el._ro = new ResizeObserver(() => el._d && el._d()); el._ro.observe(el)} el._d = draw; draw();
+}
+
+function render(){
+ const sc = S[cur], allF = OPT.flatMap(n => sc[n].ventaglio.flat());
+ const hi = Math.ceil(Math.max(...allF)/50000)*50000, lo = Math.floor(Math.min(...allF, CAP)/50000)*50000;
+ $("futnote").textContent = FUT[cur][1];
+ $("cols").innerHTML = OPT.map(n => {const o = sc[n], d = DESC[n], mix = d.mix(o);
+  return `<article class="card${n===REC?" rec":""}"><div class="head"><h3>${n}</h3>${d.tag?`<span class="tag">${d.tag}</span>`:""}</div>
+  <div class="mixbar">${mix.map(([t,w,c]) => `<i style="width:${w*100}%;background:${c}" title="${t}"></i>`).join("")}</div>
+  <p class="mixtxt">${mix.map(([t,w]) => `${t} ${Math.round(w*100)}%`).join(" · ")}<br>${d.what}</p>
+  <div class="sub">nel 2036, caso tipico, sul conto</div><div class="big">${eur(o.finale["50"])}</div>
+  <p class="sub">che valgono <b>${eur(o.finale_oggi["50"])}</b> di oggi · guadagno vero <b class="${o.finale_oggi["50"]>=CAP?"":"neg"}">${o.finale_oggi["50"]>=CAP?"+":""}${eur(o.finale_oggi["50"]-CAP)}</b></p>
+  <div class="fig" id="f${n}"></div>
+  <div class="rows">
+   <div class="row"><span>Minimo garantito nel 2036</span><b>${o.pavimento?eur(o.pavimento):"nessuno"}</b></div>
+   <div class="row"><span>Caso brutto (1 su 20)</span><b>${eur(o.finale["5"])}</b></div>
+   <div class="row"><span>Arrivare a 400.000 €</span><b>${pc(o.p400)}</b></div>
+   <div class="row"><span>Perdere potere d'acquisto</span><b>${pc(o.p_perdita_potere)}</b></div>
+   <div class="row"><span>Calo sul conto lungo la strada, 1 su 20</span><b>−${Math.round(o.calo.caso_brutto*100)}%</b></div>
+  </div></article>`}).join("");
+ OPT.forEach(n => fan($("f"+n), sc[n], hi, lo));
+ spRender(sc);
+ const t = sc.Tranquilla, e = sc.Equilibrata, c = sc.Crescita;
+ const best = [...OPT].sort((a,b) => sc[b].finale["50"]-sc[a].finale["50"])[0];
+ $("finding").innerHTML = `Consiglio l'<b>Equilibrata</b>: 250.000 € garantiti nel 2036 e, in questo futuro, ${eur(e.finale["50"])} come caso tipico. ${cur==="base" ? `Se i prossimi 10 anni somigliano agli ultimi 20 la Crescita rende di più (${eur(c.finale["50"])}), ma senza paracadute.` : `In questo futuro la Crescita scende a ${eur(c.finale["50"])} e nel caso brutto a ${eur(c.finale["5"])}: il paracadute conta.`} Se per tuo padre conta di più avere un minimo più alto (300.000 €), la scelta è la <b>Tranquilla</b>, che però rende meno.`;
+ $("liq").innerHTML = OPT.map(n => {const o = sc[n];
+  const yrs = ["1","3","5","7"].map(y => {const L = o.disponibilita[y];
+   if (n === "Crescita") {const tot = L.totale_se_vendi_tutto["50"], b = L.subito_liquidita_bot;
+    return `<div class="yr"><span>${2026+ +y}</span><div class="track"><i style="width:${b/tot*100}%;background:var(--good)"></i><i style="width:${(1-b/tot)*100}%;background:var(--acc)"></i></div><small>tutto vendibile: tipico ${eur(tot)}; caso brutto ${eur(L.totale_se_vendi_tutto["5"])} · sotto 250.000 € in ${pc(L.p_sotto_250k)} dei casi</small></div>`}
+   const free = L.libero_senza_toccare_pavimento["50"], btp = o.composizione.btp_euro*L.btp_prezzo_su_100.mediana/100, tot = free + btp + L.cedole_in_cassa;
+   return `<div class="yr"><span>${2026+ +y}</span><div class="track"><i style="width:${free/tot*100}%;background:var(--acc)"></i><i style="width:${L.cedole_in_cassa/tot*100}%;background:var(--good)"></i><i style="width:${btp/tot*100}%;background:var(--btp)"></i></div><small>libero ${eur(free)} (caso brutto ${eur(L.libero_senza_toccare_pavimento["5"])}) · cedole in cassa ${eur(L.cedole_in_cassa)} · BTP venduto prima: tipico ${L.btp_prezzo_su_100.mediana.toFixed(0)}, caso brutto ${L.btp_prezzo_su_100.caso_brutto.toFixed(0)} su 100</small></div>`}).join("");
+  return `<div class="panel"><h3>${n}</h3>${yrs}</div>`}).join("");
+}
+
+{
+ const H = DATA.storia, el = $("fHist"), names = ["S&P 500","Crescita","Equilibrata","Tranquilla"], col = {"S&P 500":"var(--ink)",Crescita:"var(--acc)",Equilibrata:"color-mix(in srgb,var(--acc) 60%,var(--btp))",Tranquilla:"var(--inf)"};
+ const SS = H.sintesi;
+ $("histLead").innerHTML = `250.000 € messi a ottobre 2006: l'S&amp;P 500 sarebbe arrivato a <b>${eur(SS["S&P 500"].finale)}</b>, ma nel 2008–09 è sceso del ${Math.round(SS["S&P 500"].calo_max*100)}%. La Crescita a ${eur(SS.Crescita.finale)} con un calo massimo del ${Math.round(SS.Crescita.calo_max*100)}%; l'Equilibrata a ${eur(SS.Equilibrata.finale)} (calo massimo ${Math.round(SS.Equilibrata.calo_max*100)}%); la Tranquilla a ${eur(SS.Tranquilla.finale)} (${Math.round(SS.Tranquilla.calo_max*100)}%). Sono stati 20 anni ottimi per azioni USA, tecnologia e oro: per questo le simulazioni guardano anche i futuri prudente e pessimista.`;
+ const draw = () => {const W = el.clientWidth, Hh = el.clientHeight, L = 48, R = 104, T = 10, B = Hh - 24, n = H.date.length;
+  const all = names.flatMap(x => H.serie[x]), lo = Math.min(...all)*.95, hi = Math.max(...all)*1.05, lg = Math.log, X = i => L + (W-L-R)*i/(n-1), Y = v => B - (B-T)*(lg(v)-lg(lo))/(lg(hi)-lg(lo));
+  let g = [150e3,200e3,250e3,300e3,400e3,500e3,750e3,1e6,1.5e6,2e6].filter(v => v>=lo && v<=hi).map(v => `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v>=1e6?(v/1e6).toLocaleString("it-IT")+" mln":k(v)}</text>`);
+  g.push(names.slice().reverse().map(x => `<path d="${H.serie[x].map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join("")}" fill="none" stroke="${col[x]}" stroke-width="${x==="Equilibrata"?2.8:1.8}"/>`).join(""));
+  let last = -99; g.push(names.map(x => [H.serie[x][n-1],x]).sort((a,b)=>b[0]-a[0]).map(([v,x]) => {let y = Y(v); if (y-last < 16) y = last+16; last = y; return `<text x="${W-R+6}" y="${y+4}" style="fill:${col[x]};font-weight:500">${x.replace("&","&amp;")} ${k(v)}</text>`}).join(""));
+  const step = W < 520 ? 5 : 2; H.date.forEach((d,i) => {if (d.endsWith("-01") && +d.slice(0,4) % step === 0) g.push(`<text x="${X(i)}" y="${B+18}" text-anchor="middle">${d.slice(0,4)}</text>`)});
+  el.innerHTML = `<svg role="img" aria-label="Storia 2006-2026">${g.join("")}</svg>`};
+ const ro2 = new ResizeObserver(draw); ro2.observe(el);
+}
+{
+ const sc = DATA.scenari.base, tq = sc.Tranquilla.composizione, eqc = sc.Equilibrata.composizione, R = {AZ:.5,INNOV:.25,ORO:.25};
+ const amt = (o,a) => a==="BTP" ? o.btp_euro : o.rischio_euro*R[a];
+ const rows = [
+  ["BTP 2036","BTP 4% 1° ottobre 2036 · IT0005729931 (in alternativa BTP 3,8% luglio 2036 · IT0005706285)","nessuno","fino a 19 €","BTP"],
+  ["Azioni mondo","Xtrackers MSCI World 1C · IE00BJ0KDQ92","0,12%","zero fino al 1/12/2027","AZ"],
+  ["Tecnologia","iShares S&P 500 Information Technology Sector · IE00B3WJKG14","0,15%*","zero se in lista iShares, se no fino a 19 €","INNOV"],
+  ["Oro","Amundi Physical Gold ETC · FR0013416716","da verificare sul KID","zero fino al 1/7/2027","ORO"],
+  ["BOT / liquidità","BOT a 6–12 mesi, in asta o sul MOT","nessuno","fino a 19 €","LIQ"]];
+ const A = {AZ:.1,INNOV:.1,ORO:.3,BTP:.25,LIQ:.25};
+ $("shop").innerHTML = rows.map(([c,s,t,f,a]) => `<tr><td data-l="Cosa"><b>${c}</b></td><td data-l="Strumento">${s.replace("&","&amp;")}</td><td class="n" data-l="TER">${t}</td><td class="n" data-l="Commissione">${f}</td><td class="n" data-l="Tranquilla">${a==="LIQ"?"—":eur(amt(tq,a))}</td><td class="n" data-l="Equilibrata">${a==="LIQ"?"—":eur(amt(eqc,a))}</td><td class="n" data-l="Crescita">${eur(CAP*A[a])}</td></tr>`).join("") + `<tr><td colspan="7" class="note">* TER letto su un sito terzo (etf.at), da confermare. Questo ETF segue l'indice tecnologico dell'S&amp;P 500 con tetti al 35% e al 20%: i primi titoli pesano molto. Un ETF tecnologia "equal weight" in versione europea non l'ho trovato.</td></tr>`;
+ const r = eqc.rischio_euro;
+ $("costs").innerHTML = [
+  ["Bollo 0,20% l'anno su tutto","~500 € l'anno","incluso (0,20%)"],
+  ["TER degli ETF (mondo, tecnologia, oro)",`~${Math.round(r*(.5*.0012+.25*.0015+.25*.0015))} € l'anno`,"incluso, più alto del vero: 0,20% mondo, 0,35% tecnologia, 0,15% oro"],
+  ["BTP: nessun costo annuo","0 €","incluso (nessun TER)"],
+  ["Acquisto iniziale: 4 ordini","0–60 € una volta","non incluso: trascurabile"],
+  ["Ribilanciamento annuo della parte a rischio (2–3 ordini)","fino a ~57 € l'anno","0,10% di quanto si sposta"],
+  ["Tasse: cedole BTP 12,5%; guadagni ETF e oro 26%, pagati alla vendita","dipende dal risultato","incluse: ogni cifra della pagina è già netta"]
+ ].map(x => `<tr><td>${x[0]}</td><td class="n">${x[1]}</td><td>${x[2]}</td></tr>`).join("");
+ $("trust").innerHTML = `<div class="panel"><h3>Perché queste quote</h3><ul>
+  <li><b>La quota in BTP non è scelta: è calcolata.</b> È quella che, al rendimento di oggi, garantisce 250.000 € (o 300.000 €) nel 2036 con le sole cedole, senza reinvestirle. Nessun dato storico è stato usato per sceglierla, quindi non può essere "adattata al passato".</li>
+  <li><b>Il resto è diviso 50% mondo, 25% tecnologia, 25% oro per ruolo, non per risultato.</b> Il mondo paga il premio per il rischio. La tecnologia è la tua convinzione, tenuta a un quarto perché il test ha mostrato che chi ha vinto negli ultimi anni ha battuto il mercato dopo solo nel 39–45% dei casi. L'oro protegge nelle crisi, tenuto a un quarto perché su 10 anni ha perso nel 26% dei casi.</li>
+  <li><b>Ribilanciamento una volta l'anno, a gennaio, solo della parte a rischio.</b> Il BTP non si tocca fino al 2036. Ribilanciare a bande farebbe pagare meno tasse, ma non è stato misurato.</li>
+  <li><b>250.000 o 300.000 come minimo</b> è una scelta di carattere della famiglia, non un numero ottimizzato.</li></ul></div>
+ <div class="panel"><h3>Overfitting: quanto c'è, e cosa è stato fatto</h3><ul>
+  <li><b>Sono state provate più di 4.000 combinazioni.</b> Le migliori nella storia avevano il 35–40% in oro: le ho scartate proprio perché erano un risultato del passato (il Deflated Sharpe tiene conto di quante prove si sono fatte).</li>
+  <li><b>Fuori campione:</b> scegliendo il portafoglio con i soli dati disponibili a ogni data (2001–2021), il limite del 15% è stato rispettato 9 volte su 11. Guardare solo gli anni recenti ha previsto peggio della storia lunga in 12 serie su 12.</li>
+  <li><b>Il Monte Carlo usa la stessa storia</b>, quindi da solo è "in campione". Per questo ci sono i futuri prudente e pessimista: rendimenti più bassi del passato, con gli stessi crolli. Dati vergini non ne restano.</li>
+  <li><b>Limiti dei dati:</b> sono indici, non gli ETF (manca il piccolo errore di replica). La tecnologia storica è il settore tecnologico USA di French, non l'indice dell'ETF. Il BTP storico è sintetico. Gli errori trovati lungo la strada sono scritti nel registro del progetto, compreso il 366k corretto in 347k.</li></ul></div>`;
+}
+$("futTab").innerHTML = [["Come gli ultimi 20 anni","+9,3%","+17,3%","+11,0%"],["Prudente","+6%","+6%","+4%"],["Pessimista","+4%","+4%","+2%"]].map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(x=>`<td class="n">${x}</td>`).join("")}<td class="n">4,28%</td></tr>`).join("");
+$("know").innerHTML = [
+ `<b>Il BTP da solo</b> garantisce ${eur(DATA.btp_solo_garantito)} nel 2036 (${eur(DATA.btp_solo_con_cedole_in_liquidita)} con le cedole tenute in BOT). Prima avevo scritto 366.000 €: quella cifra supponeva di reinvestire le cedole al 4,68%, che non è garantito. I minimi qui sopra sono calcolati senza reinvestire niente.`,
+ `<b>Per pareggiare l'inflazione</b> al 3,5% l'anno servono ${eur(CAP*1.035**10)} nel 2036; al 4,5% ne servono ${eur(CAP*1.045**10)}. Il minimo garantito protegge i soldi, non il potere d'acquisto.`,
+ `<b>Il 4,28% va ricontrollato</b> il giorno dell'acquisto: è il rendimento di mercato del decennale a inizio dicembre 2026 (prima usavo il 4,68%, una media di ottobre: errore corretto). Con un rendimento più basso serve più BTP per lo stesso minimo, e il resto rende meno.`,
+ `<b>Quasi tutto dipende dallo Stato italiano</b>: tre quarti in un solo BTP. Dividerlo su 2–3 scadenze vicine è prudente, ma non è stato testato.`,
+ `<b>Le cedole</b> (circa 7.000 € netti l'anno nell'Equilibrata) arrivano sul conto e sono sempre disponibili. Spenderle però abbassa il minimo finale della stessa cifra.`,
+ `<b>Nessuna delle tre scelte</b> arriva a 400.000 € con alta probabilità nei futuri prudente e pessimista. 400.000 € sono possibili, non sicuri.`
+].map(x => `<li>${x}</li>`).join("");
+let stMode = "cur";
+document.querySelectorAll("#stSeg button").forEach(b => b.onclick = () => {stMode = b.dataset.s; document.querySelectorAll("#stSeg button").forEach(x => x.className = x === b ? "on" : ""); stRender()});
+function stRender(){
+ const key = stMode === "storia" ? "storia" : cur, T = E9.A[key], N = ["Tranquilla","Equilibrata","Crescita","S&P 500"], P = x => (x*100).toFixed(1).replace(".",",") + "%", F2 = x => x.toFixed(2).replace(".",","), F1 = x => x.toFixed(1).replace(".",",");
+ $("stHead").innerHTML = `<tr><th>${key==="storia"?"Anni veri 2006–2026":FUT[cur][0]}</th>${N.map(n => `<th class="n">${n.replace("&","&amp;")}</th>`).join("")}</tr>`;
+ const R = [["Rendimento l'anno, netto di tasse", o => P(o.rend_annuo_netto)], ["Oscillazione l'anno (volatilità)", o => P(o.volatilita)],
+  ["Sharpe: guadagno per unità di rischio", o => F2(o.sharpe)], ["Sortino: guadagno per unità di discesa", o => F2(o.sortino)], ["Calmar: guadagno / calo massimo", o => F2(o.calmar)],
+  ["Profit factor: mesi buoni / mesi cattivi", o => F2(o.profit_factor)], ["Mesi in guadagno", o => Math.round(o.mesi_positivi*100) + "%"],
+  ["Peggior mese (tipico)", o => P(o.peggior_mese_tipico)], ["Peggiori 12 mesi (tipico)", o => P(o.peggiori_12m_tipico)],
+  ["Calo massimo in 10 anni: medio", o => "−" + P(o.calo.medio)], ["… il valore più frequente", o => "−" + P(o.calo.piu_frequente)], ["… 1 caso su 20", o => `<span class="${o.calo.caso_brutto>.15?"warn":""}">−${P(o.calo.caso_brutto)}</span>`],
+  ["Cali oltre il 5%, ogni 10 anni", o => F1(o.episodi_10anni.oltre_5)], ["Cali oltre il 10%, ogni 10 anni", o => F1(o.episodi_10anni.oltre_10)],
+  ["Tempo sotto il massimo precedente", o => Math.round(o.mesi_sotto_massimo.quota*100) + "%"], ["Durata media di una discesa", o => F1(o.mesi_sotto_massimo.durata_media) + " mesi"]];
+ $("stTab").innerHTML = R.map(([l,f]) => `<tr><td>${l}</td>${N.map(n => `<td class="n">${f(T[n])}</td>`).join("")}</tr>`).join("");
+ $("stNote").innerHTML = key === "storia" ? "Negli anni veri c'è un solo percorso, quindi \"medio\", \"più frequente\" e \"1 caso su 20\" coincidono. Qui il BTP è rinnovato ogni anno a 10 anni: il calo del 2022 (tassi da 0,7% a 4,5%) pesa più che su un BTP comprato oggi al 4,28% e tenuto fino a scadenza." : "Valori tipici su 10.000 futuri. Sharpe sopra 0,5 è buono, sopra 1 molto buono; profit factor sopra 1,5 è solido. Il \"tempo sotto il massimo\" è alto per tutti: è normale, il conto passa più tempo a recuperare che a fare nuovi record, anche quando sale.";
+ const C = E9.B[cur], eqh = E9.B.storia.Equilibrata, nm = {BTP:"BTP",AZ:"azioni",INNOV:"tecnologia",ORO:"oro"}, why = {"2007-11":"crisi finanziaria","2010-11":"crisi dello spread italiano","2015-04":"vendite sui Bund e sui BTP, Grecia","2018-05":"crisi di governo, spread a 300","2020-03":"Covid","2021-09":"inflazione e rialzo dei tassi BCE"};
+ $("causa").innerHTML = `<p>Nei 10.000 futuri (${FUT[cur][0].toLowerCase()}), nel calo più grande di ogni percorso:</p><ul><li><b>Equilibrata:</b> in media −${P(-C.Equilibrata.perdita_da_btp_media)} dal BTP e −${P(-C.Equilibrata.perdita_da_rischio_media)} da azioni e oro. Il BTP è la causa principale ${Math.round(C.Equilibrata.btp_causa_principale*100)} volte su 100.</li><li><b>Tranquilla:</b> il BTP è la causa principale ${Math.round(C.Tranquilla.btp_causa_principale*100)} volte su 100.</li></ul><p>Negli anni veri, l'Equilibrata è scesa più del 5% queste volte:</p><ul>${eqh.map(e => `<li><b>${e.inizio} → ${e.fondo}</b>, −${P(e.calo)}: ${why[e.inizio]||""}. ${Object.entries(e.contributi).filter(([a,v])=>Math.abs(v)>=.005).map(([a,v])=>`${nm[a]} ${v>0?"+":"−"}${P(Math.abs(v))}`).join(", ")}; recuperato ${e.recupero}.</li>`).join("")}</ul><p class="note">Un calo del BTP è "sulla carta": tenuto fino al 2036 torna a 100. Un calo di azioni e oro è vero solo se si vende in quel momento.</p>`;
+ const H = E9.C, lab = {H1:"Pendenza dei tassi (BTP 10 anni − tasso a 3 mesi) → BTP nei 12 mesi dopo",H2:"Spread BTP−Bund → BTP contro Bund nei 12 mesi dopo",H3:"Salita dei tassi nell'ultimo anno → BTP nei 12 mesi dopo",H4:"Pendenza dei tassi tedeschi → azioni nei 12 mesi dopo"};
+ $("prev").innerHTML = `<p>Quattro idee, con i criteri scritti prima del test: prevedere davvero (forza statistica sopra 2,5), funzionare anche su anni non usati per costruirla, e far guadagnare davvero con una regola semplice.</p><div class="scroll"><table><thead><tr><th>Idea</th><th class="n">Forza (t)</th><th class="n">Prevede fuori campione</th><th class="n">Sharpe regola / tenere</th><th>Esito</th></tr></thead><tbody>${Object.keys(H).map(h => `<tr><td>${lab[h]}</td><td class="n">${F1(H[h].t_nw)}</td><td class="n">${H[h].r2_oos>0?"sì, "+Math.round(H[h].r2_oos*100)+"%":"no"}</td><td class="n">${F2(H[h].sharpe_regola)} / ${F2(H[h].sharpe_tenere)}</td><td>${H[h].passa?"<span class=okc>passa</span>":"<span class=warn>non passa</span>"}</td></tr>`).join("")}</tbody></table></div>
+ <p><b>La lezione:</b> i tassi prevedono bene <i>quanto</i> renderà un BTP (più rende oggi, più renderà), ma non <i>quando</i> conviene entrare o uscire: la regola di entrata e uscita non guadagna più del tenere. Il vantaggio prevedibile del BTP è il suo rendimento, e comprandolo oggi al 4,28% e tenendolo fino al 2036 lo si incassa già tutto. L'idea sulle azioni (4) ha evitato il 2008, ma in un solo episodio: non è affidabile.</p>`;
+}
+const RB = Robot.make(DATA.robot, Motore, 10000);
+const PRE = {Tranquilla:{floor:300000,AZ:50,INNOV:25,ORO:25,LIQ:0},Equilibrata:{floor:250000,AZ:50,INNOV:25,ORO:25,LIQ:0},Crescita:{floor:87000,AZ:10,INNOV:10,ORO:30,LIQ:25}};
+const NM = {AZ:"mondo",INNOV:"tecnologia",ORO:"oro",LIQ:"BOT"}, it = (x,d=2) => x.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
+let rbOut = null, rbRef = null, rbT = null;
+function rbSet(p){const v = PRE[p]; $("rFloor").value = v.floor; for (const a in NM) $("r"+a).value = v[a]; document.querySelectorAll("#rbPre button").forEach(b => b.className = b.dataset.p === p ? "on" : ""); rbGo()}
+function rbRead(){return {floor:+$("rFloor").value, mix:{AZ:+$("rAZ").value,INNOV:+$("rINNOV").value,ORO:+$("rORO").value,LIQ:+$("rLIQ").value}, Y:+$("rY").value/100, infl:1+$("rI").value/100, goal:+$("rG").value}}
+function rbGo(){clearTimeout(rbT); rbT = setTimeout(rbCalc, 40)}
+function rbCalc(){
+ const o = rbRead(), tot = Object.values(o.mix).reduce((s,x)=>s+x,0) || 1;
+ rbOut = RB.calc(o); const R = rbOut, rest = CAP*R.rischio;
+ $("oFloor").textContent = o.floor ? eur(o.floor) : "nessuno"; $("oY").textContent = it(o.Y*100) + "%"; $("oI").textContent = it((o.infl-1)*100) + "%"; $("oG").textContent = eur(o.goal);
+ for (const a in NM) $("o"+a).textContent = Math.round(o.mix[a]/tot*100) + "%";
+ $("sFloor").innerHTML = o.floor ? `Servono <b>${eur(R.btp_euro)}</b> di BTP 2036 (${Math.round(R.btp*100)}%). Il massimo possibile, tutto in BTP, è circa ${eur(CAP*(1+10*o.Y*.875-.02))}.` : "Nessun BTP: tutto lavora, nessun minimo garantito.";
+ $("rbSum").innerHTML = `<b>${eur(R.btp_euro)}</b> in BTP 2036, <b>${eur(rest)}</b> nel resto: ` + Object.keys(NM).filter(a => o.mix[a]).map(a => `${NM[a]} ${eur(rest*o.mix[a]/tot)}`).join(", ") + ".";
+ rbShow(o);
+}
+function rbShow(o){
+ o = o || rbRead(); const R = rbOut; if (!R) return;
+ const nar = innerWidth < 600, E = x => nar ? Math.round(x/1000) + "k" : eur(x);
+ const lab = {base:nar?"Come 20 anni":"Come ultimi 20 anni",prudente:"Prudente",pessimista:nar?"Pessim.":"Pessimista"}, K = Object.keys(R.scen);
+ $("rbHead").innerHTML = `<tr><th>Nel 2036, sul conto</th>${K.map(sc => `<th class="n${sc===cur?" hlc":""}">${lab[sc]}</th>`).join("")}</tr>`;
+ const rows = [["1 caso su 20 (brutto)", r => E(r.finale[5])], ["<b>Caso tipico</b>", r => `<b>${E(r.finale[50])}</b>`], ["1 caso su 20 (buono)", r => E(r.finale[95])],
+  ["Tipico, in soldi di oggi", r => E(r.finale[50]/o.infl**10)], [`Arriva a ${Math.round(o.goal/1000)}.000 €`, r => pc(r.p_obiettivo)], ["Perde potere d'acquisto", r => pc(r.p_perdita_potere)],
+  ["Calo sulla carta, 1 su 20", r => `<span class="${r.calo_brutto>.15?"warn":""}">−${Math.round(r.calo_brutto*100)}%</span>`]];
+ $("rbTab").innerHTML = rows.map(([l,f]) => `<tr><td>${l}</td>${K.map(sc => `<td class="n${sc===cur?" hlc":""}">${f(R.scen[sc])}</td>`).join("")}</tr>`).join("");
+ rbDraw(o);
+}
+function rbDraw(o){
+ const r = rbOut.scen[cur], el = $("fRb"), F = r.ventaglio;
+ $("rbFut").textContent = "futuro: " + FUT[cur][0].toLowerCase();
+ const bad = r.calo_brutto > .15;
+ $("rbVerd").innerHTML = `In questo futuro: tipico <b>${eur(r.finale[50])}</b>, una volta su 20 ${eur(r.finale[5])}. ${o.floor ? `Il minimo di ${eur(o.floor)} è garantito se il BTP si tiene fino al 2036.` : "Nessun minimo garantito."} Lungo la strada il conto scende sulla carta di circa il ${Math.round(r.calo_mediana*100)}% di solito; <span class="${bad?"warn":"okc"}">oltre il 15% in ${pc(r.p_oltre_15)} dei casi</span>.`;
+ const draw = () => {const W = el.clientWidth, H = el.clientHeight, L = 48, R = 96, T = 10, B = H - 24;
+  const hi = Math.max(F[10][4], o.goal, CAP*o.infl**10)*1.04, lo = Math.min(F[10][0]*.95, CAP*.9, ...F.map(q=>q[0]*.98)), X = i => L + (W-L-R)*i/10, Y = v => B - (B-T)*(v-lo)/(hi-lo);
+  const st = [25000,50000,100000,200000].find(x => (hi-lo)/x <= 7) || 250000;
+  let g = []; for (let v = Math.ceil(lo/st)*st; v <= hi; v += st) g.push(`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${k(v)}</text>`);
+  const band = (a,b,op) => `<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[a])).join("")}${F.map((_,i)=>"L"+X(10-i)+","+Y(F[10-i][b])).join("")}Z" fill="color-mix(in srgb,var(--acc) ${op}%,transparent)"/>`;
+  g.push(band(0,4,13), band(1,3,35));
+  g.push(`<line x1="${L}" x2="${W-R}" y1="${Y(o.goal)}" y2="${Y(o.goal)}" stroke="var(--ink)" stroke-width="1"/><text x="${W-R+4}" y="${Y(o.goal)+4}" style="fill:var(--ink)">obiettivo</text>`);
+  g.push(`<path d="${F.map((_,i)=>(i?"L":"M")+X(i)+","+Y(CAP*o.infl**i)).join("")}" fill="none" stroke="var(--inf)" stroke-width="1.6" stroke-dasharray="5 4"/>`);
+  g.push(`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`);
+  if (o.floor) g.push(`<circle cx="${X(10)}" cy="${Y(o.floor)}" r="4.5" fill="var(--btp)"/>`);
+  const labs = [[F[10][2],"var(--acc)","tipico "+k(F[10][2])],[F[10][0],"var(--mute)","1 su 20 "+k(F[10][0])]];
+  let last = -99; labs.sort((a,b)=>b[0]-a[0]).forEach(([v,c,t]) => {let y = Y(v); if (Math.abs(y-Y(o.goal)) < 14) y = Y(o.goal)+16; if (y-last < 16) y = last+16; last = y; g.push(`<text x="${W-R+4}" y="${y+4}" style="fill:${c};font-weight:500">${t}</text>`)});
+  g.push((W < 480 ? [0,5,10] : [0,2,4,6,8,10]).map(i => `<text x="${X(i)}" y="${B+18}" text-anchor="middle">${2026+i}</text>`).join(""));
+  el.innerHTML = `<svg role="img" aria-label="Ventaglio della combinazione scelta">${g.join("")}</svg>`};
+ if (!el._ro) {el._ro = new ResizeObserver(() => el._d && el._d()); el._ro.observe(el)} el._d = draw; draw();
+}
+document.querySelectorAll("#rbPre button").forEach(b => b.onclick = () => rbSet(b.dataset.p));
+document.querySelectorAll(".ctl input").forEach(i => i.oninput = () => {document.querySelectorAll("#rbPre button").forEach(b => b.className = ""); rbGo()});
+$("rY").value = (DATA.robot.btp_oggi*100).toFixed(2); $("rI").value = 3.5; $("rG").value = 400000;
+const _render = render; render = function(){_render(); rbShow(); stRender()};
+rbSet("Equilibrata");
+render();
+}
+</script>

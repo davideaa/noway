@@ -1,0 +1,1404 @@
+<title>Tre scelte per il TFR</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a family money decision, explained to someone who knows nothing about markets
+   IDEA the same instrument desk as the portfolio app: three options side by side like three price tags
+   PICTURE three fan charts on one shared scale, floor and inflation line on each, switching between three futures
+   COLOUR aluminium ground, black ink, orange for the options, grey for inflation; night graphite
+   TYPE Geist 500 for figures and titles, Geist for text
+   LAYOUT laptop: title + finding + future switch, then three columns; phone: one option after another */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1c1d20);--ink:light-dark(#0d0e10,#ececee);--mute:light-dark(#5b5f66,#9a9ea6);--line:light-dark(#c9cbd0,#33363b);--acc:#ff4f00;--btp:light-dark(#2b2d31,#c7c9ce);--inf:light-dark(#8a8f98,#7d828b);--good:light-dark(#127a3e,#4cc283);--bad:light-dark(#b3261e,#ff7b6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:500;margin:0 0 10px}
+h2{font-size:clamp(22px,2.4vw,30px);line-height:1.1;letter-spacing:-.015em;font-weight:500;margin:0 0 8px}
+h3{font-size:22px;font-weight:500;margin:0;letter-spacing:-.01em}
+p{margin:.3em 0 .8em;max-width:72ch}
+.lead{font-size:18px;max-width:70ch}
+.lead b{color:var(--acc);font-weight:500}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+.seg button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--ink);padding:9px 16px;cursor:pointer;min-height:44px;white-space:nowrap}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.futnote{color:var(--mute);font-size:14px;max-width:46ch;margin:0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column}
+.card.rec{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tag{font-size:13px;border:1px solid currentColor;border-radius:999px;padding:1px 9px;white-space:nowrap;color:var(--acc)}
+.mixbar{display:flex;height:12px;border-radius:3px;overflow:hidden;margin:10px 0 4px}
+.mixbar i{display:block;height:100%}
+.mixtxt{font-size:13px;color:var(--mute);margin:0 0 10px}
+.big{font-size:clamp(34px,3.6vw,46px);font-weight:500;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;color:var(--acc);margin-top:4px}
+.sub{font-size:14px;color:var(--mute);margin:4px 0 0}
+.fig{position:relative;min-height:220px;margin:12px 0 6px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Geist,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.rows{margin-top:auto}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.row b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.liq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.yr{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 10px;align-items:center;margin:10px 0}
+.yr span{font-size:14px;color:var(--mute)}
+.track{display:flex;height:26px;border-radius:4px;overflow:hidden;background:var(--line)}
+.track i{display:block;height:100%}
+.yr small{grid-column:2;font-size:13px;color:var(--mute);line-height:1.35}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul{padding-left:1.2em;margin:.3em 0}li{margin:.25em 0}
+.note{font-size:13px;color:var(--mute)}
+.robot{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;margin-top:14px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;margin:4px 0 10px}
+.sl span{font-size:14px}.sl output{font-weight:500;font-variant-numeric:tabular-nums;font-size:15px}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--acc);min-height:32px;margin:0}
+.sl small{grid-column:1/-1;font-size:12.5px;color:var(--mute);line-height:1.35}
+.ctl h3{font-size:16px;margin:14px 0 4px;color:var(--mute)}.ctl h3:first-child{margin-top:0}
+.rbsum{font-size:15px;margin:0 0 10px}.rbsum b{font-weight:500}
+.warn{color:var(--bad)}.okc{color:var(--good)}
+.hlc{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+@media(max-width:900px){.robot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cols,.liq,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.seg button{padding:9px 11px;font-size:14px}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>Tre scelte per i 250.000 € del TFR</h1>
+<p class="lead" id="finding"></p>
+<div class="top">
+ <div><div class="seg" role="group" aria-label="Futuro"><button data-s="base" class="on">Come gli ultimi 20 anni</button><button data-s="prudente">Prudente</button><button data-s="pessimista">Pessimista</button></div></div>
+ <p class="futnote" id="futnote"></p>
+</div>
+<div class="cols" id="cols"></div>
+<div class="legend"><span><i style="background:var(--acc)"></i>caso tipico</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent);height:10px"></i>metà dei casi</span><span><i style="background:color-mix(in srgb,var(--acc) 13%,transparent);height:10px"></i>9 casi su 10</span><span><i style="background:var(--inf)"></i>pareggio con l'inflazione (3,5% l'anno)</span><span><i style="background:var(--btp);height:8px;width:8px;border-radius:50%"></i>minimo garantito a scadenza</span><span>valori sul conto, già al netto di tasse e costi</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Prova tu: muovi i valori</h2>
+<p>Parti da una delle tre scelte e cambia quello che vuoi: i conti si rifanno da soli, con gli stessi 10.000 futuri, le stesse tasse e gli stessi costi delle schede sopra.</p>
+<div class="seg" id="rbPre" role="group" aria-label="Parti da"><button data-p="Tranquilla">Tranquilla</button><button data-p="Equilibrata" class="on">Equilibrata</button><button data-p="Crescita">Crescita</button></div>
+<div class="robot">
+ <div class="panel ctl">
+  <h3>Il paracadute</h3>
+  <label class="sl"><span>Minimo garantito nel 2036</span><output id="oFloor"></output><input type="range" id="rFloor" min="0" max="340000" step="1000"><small id="sFloor"></small></label>
+  <label class="sl"><span>Rendimento del BTP il giorno dell'acquisto</span><output id="oY"></output><input type="range" id="rY" min="3" max="5.5" step="0.01"><small>Oggi circa 4,28% (inizio dicembre 2026). Più è basso, più BTP serve per lo stesso minimo.</small></label>
+  <h3>Come dividere il resto</h3>
+  <label class="sl"><span>Azioni mondo</span><output id="oAZ"></output><input type="range" id="rAZ" min="0" max="100" step="1"></label>
+  <label class="sl"><span>Tecnologia</span><output id="oINNOV"></output><input type="range" id="rINNOV" min="0" max="100" step="1"></label>
+  <label class="sl"><span>Oro</span><output id="oORO"></output><input type="range" id="rORO" min="0" max="100" step="1"></label>
+  <label class="sl"><span>BOT e liquidità</span><output id="oLIQ"></output><input type="range" id="rLIQ" min="0" max="100" step="1"><small>Le quattro quote si rifanno a 100 da sole. Ogni gennaio si ribilancia solo questa parte.</small></label>
+  <h3>Il metro</h3>
+  <label class="sl"><span>Inflazione media</span><output id="oI"></output><input type="range" id="rI" min="1.5" max="5" step="0.25"></label>
+  <label class="sl"><span>Obiettivo sul conto nel 2036</span><output id="oG"></output><input type="range" id="rG" min="250000" max="600000" step="10000"></label>
+ </div>
+ <div class="panel">
+  <p class="rbsum" id="rbSum"></p>
+  <div class="scroll"><table><thead id="rbHead"></thead><tbody id="rbTab"></tbody></table></div>
+  <div class="fig" id="fRb" style="min-height:280px"></div>
+  <div class="legend"><span><i style="background:var(--acc)"></i>caso tipico</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent);height:10px"></i>metà dei casi</span><span><i style="background:color-mix(in srgb,var(--acc) 13%,transparent);height:10px"></i>9 casi su 10</span><span><i style="background:var(--inf)"></i>pareggio inflazione</span><span><i style="background:var(--ink);height:1px"></i>obiettivo</span><span id="rbFut"></span></div>
+  <p class="note" id="rbVerd"></p>
+ </div>
+</div>
+<p class="note">Il grafico segue il futuro scelto in alto nella pagina. Qui la Crescita ha il BTP tenuto fino a scadenza invece che rinnovato ogni anno, quindi i suoi numeri differiscono un poco dalla scheda. Calcoli fatti nel browser; il motore è verificato contro quelli del progetto (44 controlli su 44).</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 id="spTitle">E se metto tutto nell'S&amp;P 500?</h2>
+<p id="spLead"></p>
+<div>
+ <div class="panel"><div class="fig" id="fSP" style="min-height:300px"></div><div class="legend"><span><i style="background:var(--ink)"></i>S&amp;P 500, caso tipico</span><span><i style="background:color-mix(in srgb,var(--ink) 16%,transparent);height:10px"></i>9 casi su 10</span><span><i style="background:var(--acc)"></i>Equilibrata, caso tipico</span><span><i style="background:var(--inf)"></i>pareggio inflazione</span></div></div>
+ <div class="panel" style="margin-top:14px"><div class="scroll"><table><thead><tr><th></th><th class="n">Tipico 2036</th><th class="n">1 caso su 20</th><th class="n">Calo, 1 su 20</th><th class="n">Perde potere d'acquisto</th></tr></thead><tbody id="spTab"></tbody></table></div><p class="note">S&amp;P 500 = un ETF che lo replica (TER 0,07%), al netto di tasse e bollo. Per la storia si usa il mercato azionario USA intero, molto simile all'S&amp;P 500 ma non identico.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Tutti i numeri, come li guarda un professionista</h2>
+<p>Le stesse misure per le tre scelte e per l'S&amp;P 500. Seguono il futuro scelto in alto; l'ultima scelta mostra gli anni veri 2006–2026. Sono calcolate sul valore del conto mese per mese, con il BTP al prezzo del giorno.</p>
+<div class="seg" id="stSeg" role="group" aria-label="Periodo"><button data-s="cur" class="on">Futuro scelto in alto</button><button data-s="storia">Anni veri 2006–2026</button></div>
+<div class="panel" style="margin-top:12px"><div class="scroll"><table><thead id="stHead"></thead><tbody id="stTab"></tbody></table></div>
+<p class="note" id="stNote"></p></div>
+<div style="display:grid;gap:16px;margin-top:16px">
+ <div class="panel"><h3>Da cosa vengono i cali</h3><div id="causa"></div></div>
+ <div class="panel"><h3>Si può prevedere qualcosa dai tassi?</h3><div id="prev"></div></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Gli ultimi 20 anni veri, ottobre 2006 – settembre 2026</h2>
+<p id="histLead"></p>
+<div class="panel"><div class="fig" id="fHist" style="min-height:340px"></div></div>
+<p class="note">Qui il BTP è quello "rinnovato" ogni anno a 10 anni, perché nel 2006 il BTP 2036 non esisteva: sale e scende con i tassi (2011–12 e 2022). Un BTP tenuto fino a scadenza non perde, ed è quello che le tre scelte comprano oggi. Le curve sono nette di costi, bollo e tasse di vendita.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Se servono i soldi: quanto si prende subito</h2>
+<p>Niente è vincolato: BTP ed ETF si vendono in qualunque giorno di borsa e i soldi arrivano in due giorni. La differenza è <b>quanto si può prendere senza rimetterci</b>. Il minimo garantito vale solo se il BTP si tiene fino al 2036; venduto prima, si prende il prezzo di quel giorno.</p>
+<div class="liq" id="liq"></div>
+<div class="legend"><span><i style="background:var(--acc);height:10px"></i>si prende quando vuoi, senza toccare il minimo garantito (valore tipico)</span><span><i style="background:var(--btp);height:10px"></i>BTP: si vende al prezzo del giorno</span><span><i style="background:var(--good);height:10px"></i>liquidità e BOT, subito</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Cosa si compra su Fineco, e quanto costa davvero</h2>
+<p>Strumenti reali, quotati a Milano. Importi per 250.000 €. Prima di comprare vanno ricontrollati sul KID e il giorno dell'acquisto: il prezzo del BTP cambia ogni giorno, e con lui la quota che serve per il minimo garantito.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Cosa</th><th>Strumento</th><th class="n">Costo annuo (TER)</th><th class="n">Commissione d'acquisto</th><th class="n">Tranquilla</th><th class="n">Equilibrata</th><th class="n">Crescita</th></tr></thead><tbody id="shop"></tbody></table></div>
+<div class="panel" style="margin-top:14px"><div class="scroll"><table><thead><tr><th>Costi veri, Equilibrata</th><th class="n">Euro</th><th>Nelle simulazioni</th></tr></thead><tbody id="costs"></tbody></table></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Perché fidarsi, e dove no</h2>
+<div class="two" id="trust"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+ <div class="panel">
+  <h2>Come sono fatte le previsioni</h2>
+  <p>Non sono operazioni da rimescolare: sono <b>mesi di mercato</b>. Si prendono i 240 mesi veri degli ultimi 20 anni (ottobre 2006 – settembre 2026), si tagliano a pezzi di 12 mesi e si rimontano in ordine casuale per 10 anni. Così si ottengono <b>10.000 futuri diversi</b>, ciascuno fatto di anni veri, con le crisi intere.</p>
+  <p>Questo risponde alla domanda «e se l'ordine degli eventi fosse stato diverso?». Per rispondere anche a «e se gli ultimi 20 anni fossero stati fortunati?» si abbassano i rendimenti medi lasciando uguali crolli e oscillazioni:</p>
+  <div class="scroll"><table><thead><tr><th>Futuro</th><th class="n">Azioni mondo</th><th class="n">Tecnologia</th><th class="n">Oro</th><th class="n">BTP</th></tr></thead><tbody id="futTab"></tbody></table></div>
+  <p class="note">BTP e liquidità sono ai tassi di oggi (4,28% e 2,6%) in tutti e tre i futuri: quelli si conoscono già.</p>
+ </div>
+ <div class="panel">
+  <h2>Da sapere prima di decidere</h2>
+  <ul id="know"></ul>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap note">Fonti: rendimenti mensili 1991–2026 di azioni mondo e tecnologia USA (Kenneth French, in euro), oro (Banca Mondiale), rendimento del BTP decennale (FRED/OCSE, ottobre 2026), inflazione italiana (Istat/Eurostat). Calcoli nel progetto, protocollo 08. Tasse: 26% su azioni e oro, 12,5% sui BTP; bollo 0,2% l'anno. È ricerca, non consulenza: prima di investire va vista da un consulente indipendente fee-only iscritto all'albo OCF.</div></section>
+
+<script>
+// Portfolio engine for the interactive page. Mirrors codice/simula.py run() (rule=None) exactly.
+// Works in the browser (window.Motore) and in node (module.exports) for the parity test.
+(function (root) {
+  const ASSETS = ["AZ", "BUND", "BTP", "LIQ", "ORO", "INNOV", "ILB"];
+  const TER = { AZ: .0020, BUND: .0015, BTP: .0015, LIQ: .0010, ORO: .0015, INNOV: .0035, ILB: .0012 };
+  const TAX = { AZ: .26, BUND: .125, BTP: .125, LIQ: .125, ORO: .26, INNOV: .26, ILB: .125 };
+  const TRADE = .0010, BOLLO = .0020;
+
+  // D: {date:[YYYY-MM], AZ:[...], ...}; w: weights summing to 1; i0,i1: month index range [i0,i1)
+  function simula(D, w, i0, i1, opt) {
+    opt = opt || {};
+    const reb = opt.ribilancia !== false, costs = opt.costi !== false, taxes = opt.tasse !== false;
+    const k = ASSETS.length, tg = ASSETS.map(a => w[a] || 0);
+    let h = tg.slice(), basis = tg.slice();
+    const V = [], NET = [], RET = [], TAXP = [];
+    for (let t = i0; t < i1; t++) {
+      let v0 = 0; for (let j = 0; j < k; j++) v0 += h[j];
+      const month = +D.date[t].slice(5, 7);
+      if (t > i0 && reb && month === 1) {
+        let taxpaid = 0, absd = 0;
+        for (let j = 0; j < k; j++) {
+          const d = tg[j] * v0 - h[j];
+          const sell = d < 0 ? -d : 0;
+          const frac = h[j] > 0 ? sell / h[j] : 0;
+          const gain = sell - basis[j] * frac;
+          if (taxes && gain > 0) taxpaid += TAX[ASSETS[j]] * gain;
+          basis[j] = basis[j] * (1 - frac) + (d > 0 ? d : 0);
+          h[j] = h[j] + d; absd += Math.abs(d);
+        }
+        const tc = (costs ? TRADE * absd : 0) + taxpaid, sc = (v0 - tc) / v0;
+        for (let j = 0; j < k; j++) { h[j] *= sc; basis[j] *= sc; }
+        TAXP.push(taxpaid);
+      } else TAXP.push(0);
+      let v1 = 0, latent = 0;
+      for (let j = 0; j < k; j++) {
+        const a = ASSETS[j], r = tg[j] > 0 || h[j] > 0 ? (D[a][t] || 0) : 0;
+        h[j] = h[j] * (1 + r) * (1 - (costs ? TER[a] / 12 : 0));
+        if (costs) h[j] *= (1 - BOLLO / 12);
+        v1 += h[j];
+        if (taxes && h[j] > basis[j]) latent += TAX[a] * (h[j] - basis[j]);
+      }
+      V.push(v1); NET.push(v1 - latent); RET.push(v1 / (t === i0 ? 1 : v0) - 1);
+    }
+    return { V, NET, RET, TAXP };
+  }
+
+  function maxDD(v) {
+    let peak = 1, m = 0, at = -1, pk = -1, pkAt = -1;
+    for (let i = 0; i < v.length; i++) {
+      if (v[i] > peak) { peak = v[i]; pk = i; }
+      const d = 1 - v[i] / peak; if (d > m) { m = d; at = i; pkAt = pk; }
+    }
+    return { dd: m, at, peakAt: pkAt };
+  }
+  const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); };
+  function Phi(x) { // normal CDF (Abramowitz-Stegun 7.1.26 via erf)
+    const s = x < 0 ? -1 : 1, z = Math.abs(x) / Math.SQRT2, t = 1 / (1 + .3275911 * z);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-z * z);
+    return .5 * (1 + s * y);
+  }
+
+  // metrics. rf: LIQ monthly returns over same range; infl: monthly inflation; dsr: {sr0, n}
+  function metriche(sim, rf, infl, dsr) {
+    const r = sim.RET, n = r.length, ex = r.map((x, i) => x - rf[i]);
+    const net = sim.NET[n - 1], cagr = Math.pow(net, 12 / n) - 1;
+    const dd = maxDD(sim.V);
+    let ci = 1; for (const x of infl) ci *= 1 + x;
+    const real = Math.pow(net / ci, 12 / n) - 1;
+    const sr = mean(ex) / sd(ex), down = Math.sqrt(mean(ex.map(x => Math.min(0, x) ** 2)));
+    const m = mean(ex), s = sd(ex);
+    const skew = mean(ex.map(x => ((x - m) / s) ** 3)), kurt = mean(ex.map(x => ((x - m) / s) ** 4));
+    let dsrv = null;
+    if (dsr) dsrv = Phi((sr - dsr.sr0) * Math.sqrt(n - 1) / Math.sqrt(1 - skew * sr + (kurt - 1) / 4 * sr * sr));
+    // recovery: longest stretch below previous peak
+    let peak = 1, cur = 0, lng = 0;
+    for (const v of sim.V) { if (v >= peak) { peak = v; cur = 0; } else { cur++; if (cur > lng) lng = cur; } }
+    return { cagr, real, vol: sd(r) * Math.sqrt(12), dd: dd.dd, ddAt: dd.at, ddPeakAt: dd.peakAt, sharpe: sr * Math.sqrt(12),
+      sortino: m / down * Math.sqrt(12), calmar: dd.dd > 0 ? cagr / dd.dd : null, dsr: dsrv, recupero: lng, net, mesi: n };
+  }
+
+  function rng(seed) { let s = seed % 2147483647; if (s <= 0) s += 2147483646; return () => (s = s * 16807 % 2147483647) / 2147483647; }
+
+  // block bootstrap joint months; returns percentiles of final net value (nominal & real) and DD probabilities
+  function montecarlo(r, infl, taxRate, years, paths, seed) {
+    const n = r.length, H = years * 12, B = 12, rand = rng(seed || 7);
+    const finN = new Float64Array(paths), finR = new Float64Array(paths), mdd = new Float64Array(paths);
+    const fan = Array.from({ length: years + 1 }, () => new Float64Array(paths));
+    for (let p = 0; p < paths; p++) {
+      let v = 1, ci = 1, pk = 1, m = 0, step = 0;
+      fan[0][p] = 1;
+      while (step < H) {
+        const s0 = Math.floor(rand() * n);
+        for (let b = 0; b < B && step < H; b++, step++) {
+          const i = (s0 + b) % n; v *= 1 + r[i]; ci *= 1 + infl[i];
+          if (v > pk) pk = v; const d = 1 - v / pk; if (d > m) m = d;
+          if ((step + 1) % 12 === 0) fan[(step + 1) / 12][p] = (v - taxRate * Math.max(0, v - 1)) / ci;
+        }
+      }
+      finN[p] = v - taxRate * Math.max(0, v - 1); finR[p] = finN[p] / ci; mdd[p] = m;
+    }
+    const q = (arr, x) => { const a = Array.from(arr).sort((a, b) => a - b); return a[Math.min(a.length - 1, Math.floor(x * a.length))]; };
+    const frac = (arr, f) => { let c = 0; for (const x of arr) if (f(x)) c++; return c / arr.length; };
+    return { finN, finR, mdd, q, frac,
+      fan: fan.map(a => [.05, .25, .5, .75, .95].map(x => q(a, x))) };
+  }
+
+  const api = { ASSETS, TER, TAX, simula, metriche, maxDD, montecarlo, Phi };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Motore = api;
+})(typeof window !== "undefined" ? window : this);
+
+// In-page simulator for the "Prova tu" section. Mirrors codice/esperimento_08.py (floor options) with any weights.
+// Needs Motore (app/motore.js). Browser: window.Robot; node: module.exports.
+(function (root) {
+  const TAX = { AZ: .26, INNOV: .26, ORO: .26, LIQ: .125 }, CAP = 250000, PCT = [5, 25, 50, 75, 95];
+  const gmean = a => { let l = 0; for (const x of a) l += Math.log1p(x); return Math.expm1(l * 12 / a.length) };
+  function shift(a, t) { let lo = -.05, hi = .05, k = 0; for (let i = 0; i < 60; i++) { k = (lo + hi) / 2; if (gmean(a.map(x => x + k)) < t) lo = k; else hi = k } return a.map(x => x + k) }
+  function lcg(seed) { let s = seed; return () => (s = s * 16807 % 2147483647) / 2147483647 }
+  function q(sorted, p) { const i = p / 100 * (sorted.length - 1), lo = Math.floor(i), hi = Math.ceil(i); return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo) }
+  function make(R, Motore, NP) {
+    NP = NP || 5000; const n = R.date.length, rnd = lcg(8), IDX = new Int32Array(NP * 120);
+    for (let p = 0; p < NP; p++) for (let b = 0; b < 10; b++) { const s = Math.floor(rnd() * n); for (let m = 0; m < 12; m++) IDX[p * 120 + b * 12 + m] = (s + m) % n }
+    const scen = {}; for (const k in R.scenari) { const D = { date: R.date }; for (const a of ["AZ", "INNOV", "ORO", "LIQ"]) D[a] = R.scenari[k][a] != null ? shift(R[a], R.scenari[k][a]) : R[a].slice(); scen[k] = D }
+    let ppY = null, PP = null;
+    function prices(Y) {                       // BTP bought at par today with coupon = Y, repriced on bootstrapped yield changes
+      if (ppY === Y) return PP; ppY = Y; PP = new Float32Array(NP * 120);
+      const G = 341, gl = -.02, gs = .17 / (G - 1), tab = new Float64Array(120 * G);
+      for (let j = 0; j < 120; j++) { const m = 119 - j; for (let g = 0; g < G; g++) { const y = gl + g * gs; if (m === 0) { tab[j * G + g] = 1; continue } let v = 0, last = 0; for (let mm = (m % 12 || 12); mm <= m; mm += 12) { v += Y / (1 + y) ** (mm / 12); last = mm } tab[j * G + g] = v + 1 / (1 + y) ** (last / 12) } }
+      for (let p = 0; p < NP; p++) { let yl = Y; for (let j = 0; j < 120; j++) { yl += R.dy[IDX[p * 120 + j]]; const x = Math.min(Math.max((yl - gl) / gs, 0), G - 1), i = Math.min(Math.floor(x), G - 2), f = x - i; PP[p * 120 + j] = tab[j * G + i] * (1 - f) + tab[j * G + i + 1] * f } }
+      return PP
+    }
+    // o: {floor, mix:{AZ,INNOV,ORO,LIQ} (any scale), Y, infl, goal}
+    function calc(o) {
+      const Y = o.Y, CPN = Y * .875, FF = 1 + 10 * CPN - 10 * .002, b = Math.min(1, (o.floor || 0) / FF / CAP), r = 1 - b;
+      const tot = ["AZ", "INNOV", "ORO", "LIQ"].reduce((s, a) => s + (o.mix[a] || 0), 0) || 1, w = {}; let tw = 0;
+      for (const a of ["AZ", "INNOV", "ORO", "LIQ"]) { w[a] = (o.mix[a] || 0) / tot; tw += w[a] * TAX[a] }
+      const lm = (1 + R.liq * .875) ** (1 / 12), cash = new Float64Array(120); let c = 0;
+      for (let t = 0; t < 120; t++) { c *= lm; if ((t + 1) % 12 === 0) c += CPN - .002; cash[t] = c }
+      const P = b > 0 ? prices(Y) : null, need = CAP * o.infl ** 10, out = { btp: b, rischio: r, btp_euro: CAP * b, pavimento: b * CAP * (1 + 10 * CPN - 10 * .002), scen: {} };
+      for (const k in scen) {
+        const ret = r > 0 ? Motore.simula(scen[k], w, 0, n).RET : null, fin = new Float64Array(NP), dd = new Float64Array(NP), fan = Array.from({ length: 10 }, () => new Float64Array(NP));
+        for (let p = 0; p < NP; p++) {
+          let g = 1, peak = 1, m = 0;
+          for (let t = 0; t < 120; t++) {
+            if (ret) g *= 1 + ret[IDX[p * 120 + t]];
+            const v = (b ? b * (P[p * 120 + t] + cash[t]) : 0) + r * g; if (v > peak) peak = v; else if (1 - v / peak > m) m = 1 - v / peak;
+            if ((t + 1) % 12 === 0) { const net = CAP * ((b ? b * (P[p * 120 + t] + cash[t]) : 0) + r * (g - tw * Math.max(g - 1, 0))); fan[(t + 1) / 12 - 1][p] = net; if (t === 119) fin[p] = net }
+          }
+          dd[p] = m
+        }
+        const fs = Float64Array.from(fin).sort(), ds = Float64Array.from(dd).sort(); let pg = 0, pl = 0, p15 = 0;
+        for (let p = 0; p < NP; p++) { if (fin[p] >= o.goal) pg++; if (fin[p] < need) pl++; if (dd[p] > .15) p15++ }
+        out.scen[k] = { finale: Object.fromEntries(PCT.map(x => [x, q(fs, x)])), p_obiettivo: pg / NP, p_perdita_potere: pl / NP, calo_mediana: q(ds, 50), calo_brutto: q(ds, 95), p_oltre_15: p15 / NP,
+          ventaglio: [[CAP, CAP, CAP, CAP, CAP]].concat(fan.map(a => { const s = a.sort(); return PCT.map(x => q(s, x)) })) }
+      }
+      return out
+    }
+    return { calc }
+  }
+  const api = { make, CAP };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Robot = api;
+})(this);
+
+</script>
+<script>
+{
+const DATA = {"pavimento_fattore":1.3544999999999998,"btp_solo_garantito":338625,"btp_solo_con_cedole_in_liquidita":348271,"finestra":["2006-10-31","2026-09-30"],"scenari":{"base":{"Tranquilla":{"composizione":{"btp":0.8859357696567,"rischio":0.11406423034330004,"btp_euro":221484,"rischio_euro":28516},"pavimento":300000,"finale":{"5":349185,"25":364774,"50":378565,"75":394813,"95":422801},"finale_oggi":{"5":247544,"25":258595,"50":268372,"75":279890,"95":299731},"p400":0.1972,"p_perdita_potere":0.0811,"p_perdita_potere_stress":0.6615,"p_sotto_btp_solo":0.0421,"calo":{"mediana":0.07233147794459266,"caso_brutto":0.16026700242677494,"p_oltre_15":0.0713},"ventaglio":[[250000,250000,250000,250000,250000],[225999,249513,262352,272745,294189],[230873,257054,272130,289185,315076],[239400,266315,284479,303071,332325],[250344,277226,296305,315502,345378],[263040,290035,308849,328338,357591],[278097,303079,321539,340235,367990],[294777,317604,334748,352668,378815],[312408,332992,348813,365261,390679],[331817,349172,362965,378899,404872],[349185,364774,378565,394813,422801]],"disponibilita":{"1":{"libero_senza_toccare_pavimento":{"5":25530,"25":29761,"50":31223,"75":32767,"95":35014},"cedole_in_cassa":7852,"btp_prezzo_su_100":{"mediana":101.1,"caso_brutto":85.4,"p_sotto_100":0.4666},"totale_se_vendi_tutto":{"5":225999,"25":249513,"50":262352,"75":272745,"95":294189}},"3":{"libero_senza_toccare_pavimento":{"5":27786,"25":33334,"50":37120,"75":40836,"95":46431},"cedole_in_cassa":24095,"btp_prezzo_su_100":{"mediana":100.7,"caso_brutto":82.5,"p_sotto_100":0.4749},"totale_se_vendi_tutto":{"5":239400,"25":266315,"50":284479,"75":303071,"95":332325}},"5":{"libero_senza_toccare_pavimento":{"5":30741,"25":38342,"50":44137,"75":50520,"95":60182},"cedole_in_cassa":41085,"btp_prezzo_su_100":{"mediana":100.6,"caso_brutto":83.4,"p_sotto_100":0.4785},"totale_se_vendi_tutto":{"5":263040,"25":290035,"50":308849,"75":328338,"95":357591}},"7":{"libero_senza_toccare_pavimento":{"5":34203,"25":44433,"50":52871,"75":62516,"95":78188},"cedole_in_cassa":58858,"btp_prezzo_su_100":{"mediana":100.4,"caso_brutto":87.4,"p_sotto_100":0.4811},"totale_se_vendi_tutto":{"5":294777,"25":317604,"50":334748,"75":352668,"95":378815}}}},"Equilibrata":{"composizione":{"btp":0.73827980804725,"rischio":0.26172019195275,"btp_euro":184570,"rischio_euro":65430},"pavimento":250000,"finale":{"5":350369,"25":386136,"50":417780,"75":455061,"95":519279},"finale_oggi":{"5":248383,"25":273739,"50":296172,"75":322602,"95":368127},"p400":0.639,"p_perdita_potere":0.0587,"p_perdita_potere_stress":0.265,"p_sotto_btp_solo":0.0421,"calo":{"mediana":0.07489624026858105,"caso_brutto":0.14978483289655134,"p_oltre_15":0.0493},"ventaglio":[[250000,250000,250000,250000,250000],[230744,251005,263688,273948,293902],[236206,261233,276536,292737,316688],[245240,272231,291487,310446,338203],[256487,285527,306189,327331,359038],[269290,300253,322223,345117,379033],[284262,314885,338069,363887,400798],[299870,331183,356257,383530,425976],[316387,348479,374838,404519,453968],[333762,367098,395109,428565,485105],[350369,386136,417780,455061,519279]],"disponibilita":{"1":{"libero_senza_toccare_pavimento":{"5":58578,"25":68286,"50":71641,"75":75184,"95":80340},"cedole_in_cassa":6543,"btp_prezzo_su_100":{"mediana":101.1,"caso_brutto":85.4,"p_sotto_100":0.4666},"totale_se_vendi_tutto":{"5":230744,"25":251005,"50":263688,"75":273948,"95":293902}},"3":{"libero_senza_toccare_pavimento":{"5":63754,"25":76485,"50":85171,"75":93698,"95":106537},"cedole_in_cassa":20079,"btp_prezzo_su_100":{"mediana":100.7,"caso_brutto":82.5,"p_sotto_100":0.4749},"totale_se_vendi_tutto":{"5":245240,"25":272231,"50":291487,"75":310446,"95":338203}},"5":{"libero_senza_toccare_pavimento":{"5":70535,"25":87976,"50":101273,"75":115918,"95":138087},"cedole_in_cassa":34238,"btp_prezzo_su_100":{"mediana":100.6,"caso_brutto":83.4,"p_sotto_100":0.4785},"totale_se_vendi_tutto":{"5":269290,"25":300253,"50":322223,"75":345117,"95":379033}},"7":{"libero_senza_toccare_pavimento":{"5":78478,"25":101952,"50":121313,"75":143442,"95":179403},"cedole_in_cassa":49048,"btp_prezzo_su_100":{"mediana":100.4,"caso_brutto":87.4,"p_sotto_100":0.4811},"totale_se_vendi_tutto":{"5":299870,"25":331183,"50":356257,"75":383530,"95":425976}}}},"Crescita":{"composizione":{"AZ":0.1,"INNOV":0.1,"ORO":0.3,"BTP":0.25,"LIQ":0.25},"pavimento":null,"finale":{"5":347670,"25":408006,"50":457145,"75":513668,"95":611505},"finale_oggi":{"5":246470,"25":289243,"50":324079,"75":364149,"95":433508},"p400":0.7844,"p_perdita_potere":0.0586,"p_perdita_potere_stress":0.1668,"p_sotto_btp_solo":0.0507,"calo":{"mediana":0.06163591668114332,"caso_brutto":0.10827776639301656,"p_oltre_15":0.0048},"ventaglio":[[250000,250000,250000,250000,250000],[244354,256358,263650,274004,287081],[251574,267461,280721,295451,318222],[259401,281026,297954,316754,346536],[269454,295675,316466,339732,376930],[279417,311129,336408,364343,409581],[291039,327573,356830,389930,443873],[304800,345090,379355,417340,482662],[317267,364933,402976,446945,521562],[331903,385692,429484,479214,564851],[347670,408006,457145,513668,611505]],"disponibilita":{"1":{"subito_liquidita_bot":62500,"totale_se_vendi_tutto":{"5":244354,"25":256358,"50":263650,"75":274004,"95":287081},"p_sotto_250k":0.1232},"3":{"subito_liquidita_bot":62500,"totale_se_vendi_tutto":{"5":259401,"25":281026,"50":297954,"75":316754,"95":346536},"p_sotto_250k":0.0174},"5":{"subito_liquidita_bot":62500,"totale_se_vendi_tutto":{"5":279417,"25":311129,"50":336408,"75":364343,"95":409581},"p_sotto_250k":0.0037},"7":{"subito_liquidita_bot":62500,"totale_se_vendi_tutto":{"5":304800,"25":345090,"50":379355,"75":417340,"95":482662},"p_sotto_250k":0.0004}}},"S&P 500":{"composizione":{"SP500":1.0},"pavimento":null,"finale":{"5":309496,"25":474060,"50":637355,"75":845853,"95":1227713},"finale_oggi":{"5":219408,"25":336070,"50":451833,"75":599641,"95":870349},"p400":0.8554,"p_perdita_potere":0.0887,"p_perdita_potere_stress":0.1301,"p_sotto_btp_solo":0.0841,"calo":{"mediana":0.26996486724267355,"caso_brutto":0.4604530621454428,"p_oltre_15":0.913},"ventaglio":[[250000,250000,250000,250000,250000],[198753,257259,275467,294981,320577],[208891,269458,302103,331959,375901],[217599,284959,330879,374190,439916],[227241,302469,362751,421401,513861],[239222,325114,396859,474061,593248],[252403,348795,433286,530087,689168],[264531,376595,477825,594805,796279],[275822,404026,523023,668950,918393],[291992,439707,576500,749299,1060794],[309496,474060,637355,845853,1227713]],"disponibilita":{"1":{"totale_se_vendi_tutto":{"5":198753,"25":257259,"50":275467,"75":294981,"95":320577},"p_sotto_250k":0.1725},"3":{"totale_se_vendi_tutto":{"5":217599,"25":284959,"50":330879,"75":374190,"95":439916},"p_sotto_250k":0.1133},"5":{"totale_se_vendi_tutto":{"5":239222,"25":325114,"50":396859,"75":474061,"95":593248},"p_sotto_250k":0.0624},"7":{"totale_se_vendi_tutto":{"5":264531,"25":376595,"50":477825,"75":594805,"95":796279},"p_sotto_250k":0.0369}}}},"prudente":{"Tranquilla":{"composizione":{"btp":0.8859357696567,"rischio":0.11406423034330004,"btp_euro":221484,"rischio_euro":28516},"pavimento":300000,"finale":{"5":334471,"25":344203,"50":352303,"75":361722,"95":378094},"finale_oggi":{"5":237113,"25":244012,"50":249754,"75":256432,"95":268038},"p400":0.0036,"p_perdita_potere":0.5114,"p_perdita_potere_stress":0.9837,"p_sotto_btp_solo":0.3786,"calo":{"mediana":0.07868241459762942,"caso_brutto":0.1677916498454479,"p_oltre_15":0.099},"ventaglio":[[250000,250000,250000,250000,250000],[224550,248279,260976,271520,292924],[228275,254260,269298,286158,312164],[235284,261878,279903,298179,327355],[244608,270974,289629,308467,337874],[255530,281696,299741,318392,346901],[269064,292814,310030,327108,353312],[283985,304735,320184,335763,359004],[300070,317676,330932,343875,363641],[318031,331543,341273,352196,369155],[334471,344203,352303,361722,378094]],"disponibilita":{"1":{"libero_senza_toccare_pavimento":{"5":24085,"25":28560,"50":29924,"75":31403,"95":33581},"cedole_in_cassa":7852,"btp_prezzo_su_100":{"mediana":101.1,"caso_brutto":85.4,"p_sotto_100":0.4666},"totale_se_vendi_tutto":{"5":224550,"25":248279,"50":260976,"75":271520,"95":292924}},"3":{"libero_senza_toccare_pavimento":{"5":23521,"25":29423,"50":32632,"75":35801,"95":40581},"cedole_in_cassa":24095,"btp_prezzo_su_100":{"mediana":100.7,"caso_brutto":82.5,"p_sotto_100":0.4749},"totale_se_vendi_tutto":{"5":235284,"25":261878,"50":279903,"75":298179,"95":327355}},"5":{"libero_senza_toccare_pavimento":{"5":23916,"25":30915,"50":35373,"75":40267,"95":47715},"cedole_in_cassa":41085,"btp_prezzo_su_100":{"mediana":100.6,"caso_brutto":83.4,"p_sotto_100":0.4785},"totale_se_vendi_tutto":{"5":255530,"25":281696,"50":299741,"75":318392,"95":346901}},"7":{"libero_senza_toccare_pavimento":{"5":24615,"25":32665,"50":38445,"75":45089,"95":55831},"cedole_in_cassa":58858,"btp_prezzo_su_100":{"mediana":100.4,"caso_brutto":87.4,"p_sotto_100":0.4811},"totale_se_vendi_tutto":{"5":283985,"25":304735,"50":320184,"75":335763,"95":359004}}}},"Equilibrata":{"composizione":{"btp":0.73827980804725,"rischio":0.26172019195275,"btp_euro":184570,"rischio_euro":65430},"pavimento":250000,"finale":{"5":316607,"25":338938,"50":357522,"75":379135,"95":416700},"finale_oggi":{"5":224449,"25":240279,"50":253454,"75":268776,"95":295406},"p400":0.11,"p_perdita_potere":0.4362,"p_perdita_potere_stress":0.8167,"p_sotto_btp_solo":0.3786,"calo":{"mediana":0.08213924974699927,"caso_brutto":0.166454505610807,"p_oltre_15":0.0899},"ventaglio":[[250000,250000,250000,250000,250000],[227420,248226,260456,270745,291006],[230373,254870,270060,286077,309449],[236107,262470,280950,299334,326046],[244064,271709,291070,310782,340093],[253409,282278,301661,322259,352489],[264958,292157,312063,333134,363718],[277323,303559,323045,344012,375894],[290298,315143,334046,354949,388417],[303577,327112,345314,366595,402136],[316607,338938,357522,379135,416700]],"disponibilita":{"1":{"libero_senza_toccare_pavimento":{"5":55262,"25":65531,"50":68660,"75":72054,"95":77051},"cedole_in_cassa":6543,"btp_prezzo_su_100":{"mediana":101.1,"caso_brutto":85.4,"p_sotto_100":0.4666},"totale_se_vendi_tutto":{"5":227420,"25":248226,"50":260456,"75":270745,"95":291006}},"3":{"libero_senza_toccare_pavimento":{"5":53970,"25":67511,"50":74875,"75":82146,"95":93112},"cedole_in_cassa":20079,"btp_prezzo_su_100":{"mediana":100.7,"caso_brutto":82.5,"p_sotto_100":0.4749},"totale_se_vendi_tutto":{"5":236107,"25":262470,"50":280950,"75":299334,"95":326046}},"5":{"libero_senza_toccare_pavimento":{"5":54876,"25":70934,"50":81164,"75":92393,"95":109482},"cedole_in_cassa":34238,"btp_prezzo_su_100":{"mediana":100.6,"caso_brutto":83.4,"p_sotto_100":0.4785},"totale_se_vendi_tutto":{"5":253409,"25":282278,"50":301661,"75":322259,"95":352489}},"7":{"libero_senza_toccare_pavimento":{"5":56480,"25":74949,"50":88212,"75":103456,"95":128104},"cedole_in_cassa":49048,"btp_prezzo_su_100":{"mediana":100.4,"caso_brutto":87.4,"p_sotto_100":0.4811},"totale_se_vendi_tutto":{"5":277323,"25":303559,"50":323045,"75":344012,"95":375894}}}},"Crescita":{"composizione":{"AZ":0.1,"INNOV":0.1,"ORO":0.3,"BTP":0.25,"LIQ":0.25},"pavimento":null,"finale":{"5":269022,"25":313265,"50":349264,"75":390377,"95":462056},"finale_oggi":{"5":190714,"25":222080,"50":247600,"75":276745,"95":327560},"p400":0.2032,"p_perdita_potere":0.5268,"p_perdita_potere_stress":0.7408,"p_sotto_btp_solo":0.4931,"calo":{"mediana":0.09076540540432165,"caso_brutto":0.16694004175463148,"p_oltre_15":0.0893},"ventaglio":[[250000,250000,250000,250000,250000],[237025,250598,257005,267363,279396],[237128,254411,267024,280639,301989],[238752,260523,276020,293090,320002],[242762,267108,285489,305959,338669],[245929,273962,295399,319231,357815],[250709,280567,304756,332083,377148],[255308,287849,315339,345826,398313],[258712,296012,325825,359984,417466],[263795,304213,337739,375103,439102],[269022,313265,349264,390377,462056]],"disponibilita":{"1":{"subito_liquidita_bot":62500,"totale_se_vendi_tutto":{"5":237025,"25":250598,"50":257005,"75":267363,"95":279396},"p_sotto_250k":0.2417},"3":{"subito_liquidita_bot":62500,"totale_se_vendi_tutto":{"5":238752,"25":260523,"50":276020,"75":293090,"95":320002},"p_sotto_250k":0.1222},"5":{"subito_liquidita_bot":62500,"totale_se_vendi_tutto":{"5":245929,"25":273962,"50":295399,"75":319231,"95":357815},"p_sotto_250k":0.0634},"7":{"subito_liquidita_bot":62500,"totale_se_vendi_tutto":{"5":255308,"25":287849,"50":315339,"75":345826,"95":398313},"p_sotto_250k":0.0357}}},"S&P 500":{"composizione":{"SP500":1.0},"pavimento":null,"finale":{"5":190344,"25":301282,"50":396103,"75":517336,"95":739889},"finale_oggi":{"5":134939,"25":213585,"50":280805,"75":366749,"95":524522},"p400":0.4887,"p_perdita_potere":0.3863,"p_perdita_potere_stress":0.4791,"p_sotto_btp_solo":0.3743,"calo":{"mediana":0.32150749837799975,"caso_brutto":0.5525552264270925,"p_oltre_15":0.971},"ventaglio":[[250000,250000,250000,250000,250000],[187862,245893,264276,282841,307198],[186878,247501,277545,304438,344029],[184225,251497,290645,327577,383698],[182090,255595,304234,351608,426327],[181424,262616,317425,376453,467689],[181779,269102,330200,400293,515552],[183172,277158,346454,426619,564872],[183195,283492,360617,455293,617396],[186700,293611,377524,483699,675402],[190344,301282,396103,517336,739889]],"disponibilita":{"1":{"totale_se_vendi_tutto":{"5":187862,"25":245893,"50":264276,"75":282841,"95":307198},"p_sotto_250k":0.2784},"3":{"totale_se_vendi_tutto":{"5":184225,"25":251497,"50":290645,"75":327577,"95":383698},"p_sotto_250k":0.2412},"5":{"totale_se_vendi_tutto":{"5":181424,"25":262616,"50":317425,"75":376453,"95":467689},"p_sotto_250k":0.1959},"7":{"totale_se_vendi_tutto":{"5":183172,"25":277158,"50":346454,"75":426619,"95":564872},"p_sotto_250k":0.1638}}}},"pessimista":{"Tranquilla":{"composizione":{"btp":0.8859357696567,"rischio":0.11406423034330004,"btp_euro":221484,"rischio_euro":28516},"pavimento":300000,"finale":{"5":330123,"25":339458,"50":346205,"75":354053,"95":367683},"finale_oggi":{"5":234031,"25":240648,"50":245431,"75":250994,"95":260657},"p400":0.0002,"p_perdita_potere":0.7131,"p_perdita_potere_stress":0.9973,"p_sotto_btp_solo":0.5742,"calo":{"mediana":0.07979133192501559,"caso_brutto":0.1706023330127191,"p_oltre_15":0.1096},"ventaglio":[[250000,250000,250000,250000,250000],[224028,247850,260541,271016,292511],[227439,253344,268404,285188,311166],[233943,260535,278441,296720,325733],[242903,269080,287673,306360,335701],[253350,279287,297056,315701,343933],[266443,289909,306872,323521,349468],[280834,301119,316358,331454,353910],[296613,313616,326320,338479,357074],[314076,326980,336114,345796,360588],[330123,339458,346205,354053,367683]],"disponibilita":{"1":{"libero_senza_toccare_pavimento":{"5":23623,"25":28032,"50":29501,"75":30967,"95":33136},"cedole_in_cassa":7852,"btp_prezzo_su_100":{"mediana":101.1,"caso_brutto":85.4,"p_sotto_100":0.4666},"totale_se_vendi_tutto":{"5":224028,"25":247850,"50":260541,"75":271016,"95":292511}},"3":{"libero_senza_toccare_pavimento":{"5":22238,"25":28138,"50":31291,"75":34295,"95":38820},"cedole_in_cassa":24095,"btp_prezzo_su_100":{"mediana":100.7,"caso_brutto":82.5,"p_sotto_100":0.4749},"totale_se_vendi_tutto":{"5":233943,"25":260535,"50":278441,"75":296720,"95":325733}},"5":{"libero_senza_toccare_pavimento":{"5":21804,"25":28848,"50":32946,"75":37402,"95":44224},"cedole_in_cassa":41085,"btp_prezzo_su_100":{"mediana":100.6,"caso_brutto":83.4,"p_sotto_100":0.4785},"totale_se_vendi_tutto":{"5":253350,"25":279287,"50":297056,"75":315701,"95":343933}},"7":{"libero_senza_toccare_pavimento":{"5":21633,"25":29620,"50":34718,"75":40555,"95":50056},"cedole_in_cassa":58858,"btp_prezzo_su_100":{"mediana":100.4,"caso_brutto":87.4,"p_sotto_100":0.4811},"totale_se_vendi_tutto":{"5":280834,"25":301119,"50":316358,"75":331454,"95":353910}}}},"Equilibrata":{"composizione":{"btp":0.73827980804725,"rischio":0.26172019195275,"btp_euro":184570,"rischio_euro":65430},"pavimento":250000,"finale":{"5":306631,"25":328051,"50":343530,"75":361537,"95":392812},"finale_oggi":{"5":217376,"25":232561,"50":243535,"75":256300,"95":278472},"p400":0.0346,"p_perdita_potere":0.6384,"p_perdita_potere_stress":0.9327,"p_sotto_btp_solo":0.5742,"calo":{"mediana":0.08528171284495462,"caso_brutto":0.17232046124811326,"p_oltre_15":0.1056},"ventaglio":[[250000,250000,250000,250000,250000],[226221,247291,259389,269753,290028],[228312,252791,268012,283914,307231],[233061,259337,277613,295907,322331],[240091,267484,286566,305997,334668],[248360,276854,295945,315797,344863],[259025,285594,304990,324914,353659],[270250,295952,314475,333901,363060],[282459,306326,323835,342544,372151],[294601,317471,333377,351699,382017],[306631,328051,343530,361537,392812]],"disponibilita":{"1":{"libero_senza_toccare_pavimento":{"5":54202,"25":64320,"50":67690,"75":71054,"95":76031},"cedole_in_cassa":6543,"btp_prezzo_su_100":{"mediana":101.1,"caso_brutto":85.4,"p_sotto_100":0.4666},"totale_se_vendi_tutto":{"5":226221,"25":247291,"50":259389,"75":269753,"95":290028}},"3":{"libero_senza_toccare_pavimento":{"5":51024,"25":64562,"50":71798,"75":78689,"95":89072},"cedole_in_cassa":20079,"btp_prezzo_su_100":{"mediana":100.7,"caso_brutto":82.5,"p_sotto_100":0.4749},"totale_se_vendi_tutto":{"5":233061,"25":259337,"50":277613,"75":295907,"95":322331}},"5":{"libero_senza_toccare_pavimento":{"5":50029,"25":66192,"50":75594,"75":85819,"95":101472},"cedole_in_cassa":34238,"btp_prezzo_su_100":{"mediana":100.6,"caso_brutto":83.4,"p_sotto_100":0.4785},"totale_se_vendi_tutto":{"5":248360,"25":276854,"50":295945,"75":315797,"95":344863}},"7":{"libero_senza_toccare_pavimento":{"5":49637,"25":67963,"50":79660,"75":93054,"95":114852},"cedole_in_cassa":49048,"btp_prezzo_su_100":{"mediana":100.4,"caso_brutto":87.4,"p_sotto_100":0.4811},"totale_se_vendi_tutto":{"5":270250,"25":295952,"50":314475,"75":333901,"95":363060}}}},"Crescita":{"composizione":{"AZ":0.1,"INNOV":0.1,"ORO":0.3,"BTP":0.25,"LIQ":0.25},"pavimento":null,"finale":{"5":250082,"25":290370,"50":323207,"75":360908,"95":426650},"finale_oggi":{"5":177288,"25":205849,"50":229127,"75":255854,"95":302460},"p400":0.1004,"p_perdita_potere":0.7081,"p_perdita_potere_stress":0.8644,"p_sotto_btp_solo":0.6804,"calo":{"mediana":0.10445885612518774,"caso_brutto":0.194063510864937,"p_oltre_15":0.1656},"ventaglio":[[250000,250000,250000,250000,250000],[234852,248401,255011,265314,277338],[232975,250726,263108,276493,297513],[232393,254809,269927,286567,312689],[234206,259340,277138,296825,328578],[235144,263960,284455,307214,344190],[237694,268380,291266,317040,359769],[240858,273151,299038,327746,377073],[242692,278753,306580,338378,391652],[246101,284170,315152,349497,408362],[250082,290370,323207,360908,426650]],"disponibilita":{"1":{"subito_liquidita_bot":62500,"totale_se_vendi_tutto":{"5":234852,"25":248401,"50":255011,"75":265314,"95":277338},"p_sotto_250k":0.3207},"3":{"subito_liquidita_bot":62500,"totale_se_vendi_tutto":{"5":232393,"25":254809,"50":269927,"75":286567,"95":312689},"p_sotto_250k":0.1823},"5":{"subito_liquidita_bot":62500,"totale_se_vendi_tutto":{"5":235144,"25":263960,"50":284455,"75":307214,"95":344190},"p_sotto_250k":0.119},"7":{"subito_liquidita_bot":62500,"totale_se_vendi_tutto":{"5":240858,"25":273151,"50":299038,"75":327746,"95":377073},"p_sotto_250k":0.0836}}},"S&P 500":{"composizione":{"SP500":1.0},"pavimento":null,"finale":{"5":157114,"25":260212,"50":338691,"75":439086,"95":623529},"finale_oggi":{"5":111381,"25":184469,"50":240104,"75":311276,"95":442032},"p400":0.3291,"p_perdita_potere":0.5457,"p_perdita_potere_stress":0.6445,"p_sotto_btp_solo":0.5318,"calo":{"mediana":0.3471493325233288,"caso_brutto":0.5891272473485816,"p_oltre_15":0.9857},"ventaglio":[[250000,250000,250000,250000,250000],[184215,241228,260523,278770,302710],[179777,238204,269610,295545,333722],[173857,237958,278125,313065,366185],[168584,238592,286696,330679,400064],[164782,242699,294503,348280,431407],[161974,245928,301572,364216,467252],[160119,250605,311335,381620,502905],[157107,252521,318845,400296,539825],[157081,257509,328297,417914,579837],[157114,260212,338691,439086,623529]],"disponibilita":{"1":{"totale_se_vendi_tutto":{"5":184215,"25":241228,"50":260523,"75":278770,"95":302710},"p_sotto_250k":0.3275},"3":{"totale_se_vendi_tutto":{"5":173857,"25":237958,"50":278125,"75":313065,"95":366185},"p_sotto_250k":0.3039},"5":{"totale_se_vendi_tutto":{"5":164782,"25":242699,"50":294503,"75":348280,"95":431407},"p_sotto_250k":0.277},"7":{"totale_se_vendi_tutto":{"5":160119,"25":250605,"50":311335,"75":381620,"95":502905},"p_sotto_250k":0.2475}}}}},"storia":{"date":["2006-10","2006-11","2006-12","2007-01","2007-02","2007-03","2007-04","2007-05","2007-06","2007-07","2007-08","2007-09","2007-10","2007-11","2007-12","2008-01","2008-02","2008-03","2008-04","2008-05","2008-06","2008-07","2008-08","2008-09","2008-10","2008-11","2008-12","2009-01","2009-02","2009-03","2009-04","2009-05","2009-06","2009-07","2009-08","2009-09","2009-10","2009-11","2009-12","2010-01","2010-02","2010-03","2010-04","2010-05","2010-06","2010-07","2010-08","2010-09","2010-10","2010-11","2010-12","2011-01","2011-02","2011-03","2011-04","2011-05","2011-06","2011-07","2011-08","2011-09","2011-10","2011-11","2011-12","2012-01","2012-02","2012-03","2012-04","2012-05","2012-06","2012-07","2012-08","2012-09","2012-10","2012-11","2012-12","2013-01","2013-02","2013-03","2013-04","2013-05","2013-06","2013-07","2013-08","2013-09","2013-10","2013-11","2013-12","2014-01","2014-02","2014-03","2014-04","2014-05","2014-06","2014-07","2014-08","2014-09","2014-10","2014-11","2014-12","2015-01","2015-02","2015-03","2015-04","2015-05","2015-06","2015-07","2015-08","2015-09","2015-10","2015-11","2015-12","2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12","2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08","2017-09","2017-10","2017-11","2017-12","2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"],"serie":{"Tranquilla":[250365,252579,252402,249916,250087,252393,250311,249740,245468,245931,249896,251043,252223,254215,253558,254819,255620,255140,254361,252880,245220,246469,252390,251831,251655,251357,255541,254911,255999,258272,262906,262660,260987,266809,272518,274501,274472,276860,280721,279851,281872,286031,286634,287924,285997,287652,292392,292406,294973,290131,284526,282665,283847,281606,282917,285726,284987,275001,278508,272033,269805,254956,260395,266496,283725,293508,283321,282316,281533,281821,285970,297043,302828,305747,312492,320036,316019,314950,322308,330206,321320,321817,322809,321586,329098,333586,334105,340503,346921,353817,358229,362478,368614,373084,379081,386312,386536,391409,401274,412617,419478,428952,426471,413322,400714,406202,410162,407417,417621,423164,421397,421711,421890,428671,426548,425876,428571,437863,440170,437331,431528,417790,419900,417494,408990,408294,413244,415107,419280,413660,418273,419809,422797,431819,431764,427140,424504,427574,435195,424649,408078,411973,399201,405388,390720,393687,402960,412027,413108,418311,422461,420268,433610,456245,465662,485264,481399,473557,470494,475611,485802,460039,455999,459087,470987,480922,490306,491717,499495,506423,510558,509482,511246,508377,505747,498722,505687,511416,517855,510849,506633,505762,505488,492621,475615,475867,455443,437026,417293,428950,430993,405783,397955,406977,405113,408691,409272,411977,413354,414394,422490,422117,421241,413828,404576,419681,438798,441408,442260,450202,446422,449076,448833,453371,458902,464438,468777,470566,479892,470294,474686,462795,468580,474752,480319,482211,483048,485758,493958,494040,492344,496549,501855,489940,490849,493627,497594,492854,492367,482695],"Equilibrata":[250741,252658,252955,251730,251505,253367,252253,252911,249007,248614,252203,253451,255456,255812,255327,254041,253850,252287,253104,252570,243297,244632,250655,248044,245998,243368,245549,246531,246088,248397,255360,255197,254813,261437,267107,269955,269235,272553,278933,277806,280625,286598,288339,290006,287661,288457,292293,292992,296187,294503,291402,289127,290879,287965,288920,292074,290657,282308,284484,279386,278071,266225,271392,278496,294703,303669,294452,293222,292834,294251,298274,308454,312499,315161,320849,327383,325315,325840,331064,338631,329516,330586,331651,331165,338571,343028,343612,349361,356055,362383,365530,370660,376484,381213,388105,394845,395563,400672,410322,423555,432475,441793,438585,428636,415472,420866,420458,417010,430274,436899,432612,430662,431725,438416,436214,438236,440567,450949,453439,450893,445887,436391,438102,436591,432005,431659,436287,437085,439828,433782,438525,441422,446235,453637,453144,450548,448074,449172,457531,451207,436040,440042,430480,435879,420393,423170,427259,439349,442845,449032,454889,449677,464466,487469,496464,515580,511834,507404,505258,512051,518083,488619,491613,496605,508661,517973,531197,531255,537311,547672,552293,551968,554556,554645,553802,547667,558059,564129,572357,564234,564676,565571,566807,552135,534688,538096,517034,496960,475445,491457,492364,464181,458827,468398,462364,469450,470376,474381,475934,480424,489194,490251,489036,480696,470362,488572,509181,513962,517557,528252,524484,529222,531721,536421,541865,548857,555408,562201,572143,564173,568802,551349,555764,566328,572567,578082,578597,585492,599585,598973,597888,604216,610911,596357,601939,608966,611841,605102,607766,599771],"Crescita":[249301,251942,252799,254221,255334,254779,255935,257469,255048,254292,256436,258593,262644,263770,264147,265117,264630,263575,263414,263383,256528,260924,262161,260490,261883,255132,253367,262441,266919,265061,269533,267832,270579,273598,277237,281238,282235,288448,297690,297486,299735,306188,311192,320123,320084,313534,317617,317349,322097,330080,330452,325708,327566,325512,325369,330691,329150,328629,335942,340551,333847,336235,337239,343185,353942,356371,351334,352316,351269,355006,357583,365498,364746,364840,364568,364406,366087,368016,362429,364578,356104,353940,357749,356599,359209,360258,358166,363210,368355,372996,370703,374980,376915,383068,388092,390831,391474,392350,400560,417056,422463,426708,422570,422034,412701,412519,406598,405240,417735,420438,413150,412026,420200,422444,420066,427403,429948,439092,440890,438392,434865,435214,429720,430576,436563,435886,438615,434188,433353,425955,430914,435694,439221,439356,436521,438980,439892,437177,443698,446281,439271,437964,435793,436882,432124,433244,431024,442328,448877,452882,456700,451091,462619,479461,490046,499675,494743,495988,494644,506322,508062,491660,506907,511577,517032,522181,538251,535858,536191,538831,538275,540367,538968,539204,540734,542127,552757,554299,559043,555319,560811,568714,568026,562438,556927,568568,564405,546395,538227,545452,548187,531258,529010,532321,526111,537941,539370,544663,548640,560144,559830,562026,561578,559102,553999,567096,578971,587074,592539,608254,617884,622550,628753,633132,636513,646161,662556,674131,682874,684423,695459,679536,683533,698570,699430,711214,708635,730554,765102,763864,771719,791263,805014,794648,797768,804841,794417,782009,799183,800672],"S&P 500":[255338,252172,255385,261776,255201,255236,258767,268763,264458,255100,258641,257259,257769,245162,245037,226547,214759,204900,217555,222088,201220,202010,218245,206552,190174,175509,162949,162950,148221,154101,169680,167076,169080,178858,183793,187692,181561,188762,203136,202719,212854,228276,236577,234462,222880,224089,219506,224550,228258,244705,254801,252356,257928,253570,250795,254138,248694,245074,230188,227947,244628,252219,260547,269062,273117,279890,279865,280803,283778,291793,292675,293785,287986,288753,288322,293783,305653,320457,317382,328093,324302,333285,327628,330640,340480,348724,352555,348609,355222,357367,355313,366165,372483,372921,391733,398502,409510,420880,430445,444501,471018,483288,469878,481527,469190,480125,449388,438782,472106,493088,472155,449291,447955,455695,457259,475003,478338,489398,492273,489876,491882,528795,538423,536817,561941,559078,555572,545993,542538,534651,533095,548365,566514,571844,572286,583501,574013,558287,570359,602023,604822,621466,646909,646609,617035,627752,569207,612300,635761,650789,676883,637890,666830,688613,681319,696107,695633,728685,735140,743593,693150,609237,687500,710967,718458,722226,764628,751891,741908,805721,821995,826248,851306,902364,924331,915566,962335,972957,1004296,980161,1042976,1050552,1081192,1029556,1006221,1047154,1002913,983469,928818,1036724,1014413,952695,1014621,1019626,930347,976606,977655,980356,975325,1014125,1054496,1081115,1078247,1052713,1027612,1084209,1122488,1155585,1219883,1259093,1220474,1257427,1310557,1317994,1316507,1333110,1358568,1487442,1473518,1510969,1480273,1346041,1276872,1354262,1372173,1441864,1440428,1486495,1543636,1538647,1521241,1521829,1516843,1482178,1597648,1682637,1706705,1687213,1719092,1745347]},"sintesi":{"Tranquilla":{"finale":482695,"annuo":0.03344328294306376,"calo_max":0.2315311931482873},"Equilibrata":{"finale":599771,"annuo":0.04472568372888319,"calo_max":0.19835533944821226},"Crescita":{"finale":800672,"annuo":0.05992647668647799,"calo_max":0.07491110453380934},"S&P 500":{"finale":1745347,"annuo":0.1020393315577588,"calo_max":0.44850505122627526}}},"robot":{"date":["2006-10","2006-11","2006-12","2007-01","2007-02","2007-03","2007-04","2007-05","2007-06","2007-07","2007-08","2007-09","2007-10","2007-11","2007-12","2008-01","2008-02","2008-03","2008-04","2008-05","2008-06","2008-07","2008-08","2008-09","2008-10","2008-11","2008-12","2009-01","2009-02","2009-03","2009-04","2009-05","2009-06","2009-07","2009-08","2009-09","2009-10","2009-11","2009-12","2010-01","2010-02","2010-03","2010-04","2010-05","2010-06","2010-07","2010-08","2010-09","2010-10","2010-11","2010-12","2011-01","2011-02","2011-03","2011-04","2011-05","2011-06","2011-07","2011-08","2011-09","2011-10","2011-11","2011-12","2012-01","2012-02","2012-03","2012-04","2012-05","2012-06","2012-07","2012-08","2012-09","2012-10","2012-11","2012-12","2013-01","2013-02","2013-03","2013-04","2013-05","2013-06","2013-07","2013-08","2013-09","2013-10","2013-11","2013-12","2014-01","2014-02","2014-03","2014-04","2014-05","2014-06","2014-07","2014-08","2014-09","2014-10","2014-11","2014-12","2015-01","2015-02","2015-03","2015-04","2015-05","2015-06","2015-07","2015-08","2015-09","2015-10","2015-11","2015-12","2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12","2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08","2017-09","2017-10","2017-11","2017-12","2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"],"dy":[0.0003264,-0.0010136,0.0006664,0.0022364,0.0001564,-0.0010536,0.0019264,0.0011864,0.0028064,-0.0001336,-0.0017736,-0.0001136,0.0001564,-0.0014336,0.0008764,-0.0014036,-0.0004636,0.0002164,0.0015364,0.0016964,0.0040164,-0.0001236,-0.0028236,-0.0001136,-0.0002536,-0.0003836,-0.0027536,0.0015064,-0.0008636,-0.0007936,-0.0010336,0.0005764,0.0018964,-0.0023436,-0.0025836,-0.0002936,0.0001164,-0.0004536,-0.0005136,0.0006964,-0.0003236,-0.0010336,0.0004964,-0.0001236,0.0011564,-0.0007736,-0.0022536,0.0005864,-0.0006336,0.0038264,0.0041764,0.0012464,5.64e-05,0.0013764,-0.0003536,-0.0008636,0.0005864,0.0064564,-0.0019336,0.0047364,0.0022464,0.0108364,-0.0024636,-0.0027636,-0.0099236,-0.0049836,0.0062564,0.0010564,0.0011964,0.0009064,-0.0017536,-0.0056936,-0.0030236,-0.0010336,-0.0031036,-0.0033536,0.0028364,0.0014564,-0.0036336,-0.0031536,0.0041364,0.0003764,-3.6e-06,0.0012064,-0.0029436,-0.0015436,0.0001764,-0.0024936,-0.0021636,-0.0025336,-0.0017236,-0.0010636,-0.0020436,-0.0012736,-0.0016236,-0.0023436,0.0002264,-0.0013536,-0.0030136,-0.0028936,-0.0014636,-0.0026436,0.0006164,0.0045364,0.0038564,-0.0015836,-0.0020436,0.0007964,-0.0022536,-0.0012736,7.64e-05,-0.0004636,0.0002264,-0.0018436,0.0006564,0.0008264,-0.0007436,-0.0022736,-0.0005236,0.0008864,0.0018264,0.0049164,-0.0005836,0.0010364,0.0035964,0.0004764,-0.0014536,-0.0006436,-0.0014236,0.0017664,-0.0012236,-2.36e-05,-0.0003636,-0.0028636,4.64e-05,0.0018764,0.0009564,-0.0011736,-0.0019336,0.0040564,0.0056264,-0.0010236,0.0051664,-0.0020336,0.0050864,-0.0008036,-0.0041636,-0.0020636,0.0004064,-0.0012336,-0.0007336,0.0002464,-0.0036136,-0.0063136,-0.0025136,-0.0050336,0.0010064,0.0026064,0.0010264,-0.0009636,-0.0032136,0.0059464,0.0024664,-0.0003836,-0.0030836,-0.0026036,-0.0016536,-0.0005236,-0.0021236,-0.0010736,-0.0008736,0.0003664,-0.0002736,0.0011264,0.0009164,0.0018564,-0.0011036,-0.0012836,-0.0012136,0.0014764,0.0017664,0.0005364,0.0003564,0.0029764,0.0044664,0.0005864,0.0058064,0.0055264,0.0064364,-0.0027736,-0.0006336,0.0083964,0.0039264,-0.0029036,0.0001264,-0.0001536,0.0002564,-0.0003136,-7.36e-05,0.0007764,-0.0024036,0.0008164,0.0006264,0.0029064,0.0037064,-0.0045836,-0.0060836,-0.0001136,0.0005964,-0.0017736,0.0015864,-0.0001336,0.0009664,-0.0011336,-0.0014936,-0.0011836,-0.0006536,0.0006664,-0.0024936,0.0035364,-0.0010236,0.0031064,-0.0017636,-0.0008436,-0.0012936,0.0003464,-3.6e-06,0.0001964,-0.0011836,0.0001564,0.0009164,-0.0006136,-0.0010536,0.0034364,0.0008364,0.0001964,-0.0010636,0.0014564,0.0010364,0.0037464],"AZ":[0.0304152,-0.0106969,0.0274587,0.0292198,-0.0192061,0.010897,0.0196941,0.0448331,-0.0088363,-0.033356,-0.0021054,0.0048234,0.0171872,-0.0574327,-0.0068526,-0.0912115,-0.0219031,-0.0494793,0.0669999,0.0206245,-0.0898961,-0.0164698,0.0417818,-0.0846069,-0.1054201,-0.0658839,-0.0475168,-0.0058634,-0.0890978,0.0244371,0.1156302,0.0308494,0.0050417,0.0663997,0.0334717,0.0249914,-0.0292938,0.0198801,0.0664864,-0.0052331,0.0284717,0.073026,0.0218221,-0.027058,-0.0252532,0.0177764,-0.0112865,0.0261462,0.0175788,0.0427961,0.057204,-0.011815,0.029147,-0.0340135,-0.0002712,0.0093043,-0.025168,-0.0077767,-0.0762556,-0.0273888,0.0608192,0.009351,0.0324371,0.0496273,0.0252648,0.0142982,-0.003251,-0.0249444,0.0233386,0.0374079,0.0064071,0.0085098,-0.0120385,0.0092499,0.0094442,0.0237011,0.0395463,0.0439932,0.0026612,0.0195366,-0.0268484,0.0341784,-0.0119021,0.0287713,0.0325988,0.017302,0.008971,-0.0129133,0.0273142,0.0036081,-0.001242,0.0346573,0.0163743,0.0014455,0.0379032,0.0091594,0.011147,0.0240187,0.0130479,0.0531836,0.0678967,0.0302574,-0.0116394,0.0203575,-0.0349448,0.0228546,-0.0757129,-0.0363452,0.0848631,0.0423096,-0.0440802,-0.0607647,-0.0080966,0.0203897,0.0146568,0.0322073,-0.0073176,0.0322744,0.0050799,0.0009382,0.0061096,0.05081,0.0253202,0.0045613,0.0401602,0.007509,0.000673,-0.0084348,-0.0088373,-0.0101975,-0.0035297,0.0309207,0.0333333,-0.0013343,0.004234,0.0182135,-0.0218204,-0.0251023,0.0312924,0.0411368,-0.0040974,0.024356,0.0198837,0.0024523,-0.0564561,0.0114033,-0.0855412,0.076988,0.0379967,0.0230763,0.0389985,-0.0534055,0.0420698,0.023149,-0.0113756,0.0286631,0.0040812,0.0412953,0.0127822,0.0022443,-0.077457,-0.1376758,0.1151005,0.0366972,0.0158106,-0.0081366,0.057055,-0.0110134,-0.0195437,0.1049443,0.0241282,0.0023863,0.0323731,0.0619349,0.0199718,0.0028289,0.0395982,0.0090374,0.029755,-0.0195716,0.0526732,-0.0035415,0.0335613,-0.0468734,-0.0235451,0.0336643,-0.0332446,-0.0150345,-0.0634335,0.106931,-0.027237,-0.0665466,0.059157,0.0297713,-0.0736511,0.056893,0.0002838,0.0008124,0.0002437,0.0232776,0.0341795,0.0247162,-0.0098369,-0.0205575,-0.0314358,0.0567031,0.0393267,0.0247763,0.0463268,0.0345316,-0.0275576,0.029293,0.0251602,0.0120178,0.0011764,0.0113276,0.0053601,0.0753109,-0.009391,0.0310193,-0.0090906,-0.0751315,-0.0371212,0.0596867,0.0068655,0.0402617,0.0069445,0.0267881,0.0345021,-0.001206,-0.0016053,0.0113598,0.0186999,-0.0398089,0.0714715,0.0487708,0.0158899,-0.010639,0.0190304,0.0072845],"INNOV":[0.033395,-0.007711,-0.0048975,0.0355147,-0.0406238,-0.0021608,0.0265475,0.0551901,0.0003181,-0.0243828,0.0341799,-0.0006449,0.049521,-0.0889533,0.0205057,-0.1375561,-0.057767,-0.0326635,0.0806039,0.0570432,-0.0990851,0.0044414,0.0882225,-0.0881489,-0.0924295,-0.1095426,-0.068219,0.0522955,-0.040155,0.0643489,0.1243414,-0.0339362,0.0532031,0.0613923,0.0173564,0.032448,-0.0233446,0.0315904,0.1087525,-0.0473922,0.0640097,0.0773686,0.0399218,-0.0080229,-0.0555442,0.0087479,-0.038445,0.0512721,0.04166,0.0580373,0.0411902,0.0054061,0.0183087,-0.0414045,-0.0131901,0.0128096,-0.0344729,0.0040331,-0.0688649,0.0199564,0.07808,0.0161934,0.0221708,0.078052,0.0418754,0.0484621,-0.0132296,-0.0134958,0.0045994,0.0276356,0.0260868,-0.0097858,-0.0707725,0.0107439,-0.0096969,-0.0060994,0.0456741,0.0480753,-0.023033,0.0600909,-0.0308416,0.0353539,0.0044034,0.0121971,0.0330967,0.0349864,0.026745,0.0063773,0.0281943,-0.0040079,-0.0171347,0.0516389,0.0248432,0.0239384,0.0614248,0.026758,0.0237448,0.0505133,0.014898,0.034748,0.0911885,0.0162885,-0.0238604,0.034876,-0.0497297,0.033778,-0.0722648,-0.010371,0.1131674,0.0574686,-0.0518614,-0.0572559,-0.0120833,0.0351794,-0.0462704,0.0802934,-0.008226,0.0622054,0.0199091,0.0138317,0.0136959,0.0439704,0.0116867,0.0225488,0.0657779,0.0134642,0.0069572,0.0095038,-0.0353248,-0.000259,0.0241113,0.012898,0.0840415,-0.0106347,-0.0120959,0.0422033,0.0176691,-0.0398705,0.0187418,0.1049728,-0.004697,0.0229595,0.0816643,-0.002736,-0.0648659,-0.0150177,-0.0928553,0.0931909,0.0635641,0.0515542,0.0606505,-0.0811342,0.0587335,0.0591207,-0.0134013,0.0207023,0.0096534,0.0656928,0.0191618,0.0472252,-0.0630517,-0.0989286,0.1578185,0.0595358,0.0450682,0.0158164,0.0943512,-0.034051,-0.0113909,0.0793069,0.0265706,0.0134724,0.0171203,0.0387643,0.0388114,-0.0222295,0.0988803,0.0346028,0.0520754,-0.0433204,0.0837403,0.0383188,0.0139153,-0.0756428,-0.0462208,0.0449966,-0.0798821,-0.0386006,-0.0583084,0.1459255,-0.0408194,-0.0893865,0.0397592,0.008992,-0.1117665,0.0796526,0.0220981,0.0772654,-0.0128539,0.1248282,0.0333014,0.0327426,2.51e-05,-0.0375574,-0.0162128,0.0856711,0.0316353,0.0507626,0.0669178,0.0251177,-0.0345267,0.0648538,0.089258,-0.0276672,-0.0082179,0.0218467,0.024457,0.0801481,0.0335061,-0.0020243,-0.0396847,-0.1246557,-0.0380725,0.1068951,0.0515979,0.0878318,-0.0131905,0.0671501,0.073751,-0.030158,-0.0178153,-0.0208315,-0.0439321,-0.0221549,0.1565136,0.1245941,-0.0279946,-0.0180726,0.0402499,0.0688254],"ORO":[-0.0266647,0.0322352,0.0080497,0.0169217,0.0354019,-0.0256428,0.014937,-0.0025581,-0.0213656,-0.000402,0.0051316,0.0285965,0.0406818,0.0515597,0.002077,0.0905696,0.0123533,0.0088392,-0.045606,-0.0225746,-0.011938,0.0681525,-0.0514683,0.0305834,0.0795461,-0.0578927,-0.0220966,0.1443671,0.1100994,-0.0644084,-0.0355602,-0.0213539,0.0259982,-0.0305934,0.010751,0.03076,0.0372758,0.0633135,0.0536167,0.0178324,-0.0055154,0.0265081,0.0497293,0.1278449,0.0297301,-0.0900402,0.0485641,-0.0237038,0.0335953,0.0880554,-0.0025004,-0.0540805,0.005312,0.0064515,-0.0040426,0.0532302,0.0003461,0.0384298,0.1168482,0.0790742,-0.0933901,0.082147,-0.0220357,0.0023554,0.030852,-0.0377408,-0.0083005,0.0310299,-0.0178552,0.0254476,0.0012029,0.0474024,-0.0067345,-0.01825,-0.0345473,-0.0367883,0.0112796,-0.0014187,-0.0908829,-0.0365615,-0.0518183,-0.062052,0.0581735,-0.0272095,-0.0279585,-0.0319859,-0.0543437,0.039042,0.0218541,0.0298556,-0.0349575,0.0098115,-0.0113819,0.0479849,0.0058238,-0.0053023,-0.0043997,-0.0313493,0.0505928,0.116456,-0.0110382,0.0016735,-0.0213935,0.0152811,-0.0283197,-0.0347818,-0.0235632,0.009146,0.0414183,-0.0204018,-0.0363068,0.0229897,0.089276,-0.0100483,-0.0068565,0.0431992,0.0213429,0.0350458,0.0042221,-0.0178086,-0.0211753,0.0125821,-0.0631253,0.0071526,0.0523946,-0.009891,0.010634,-0.0464204,-0.0042724,-0.0527056,0.031257,0.0311846,-0.0120762,-0.0194823,-0.0242102,0.0186065,0.0177709,-0.0133154,0.0280753,0.0098188,-0.0167065,-0.0367137,-0.019869,-0.0055575,0.0401447,0.005737,0.0118656,0.0337805,0.0284058,-0.001139,-0.0091469,0.0031016,0.0374738,0.0625289,0.0751922,0.0150927,-0.0327632,-0.0039093,-0.013189,0.0692526,0.0305949,-0.0044883,0.065089,0.0037267,-0.0023528,0.0136276,0.0546342,-0.0049686,-0.0049958,-0.0426364,-0.0272464,0.0127104,-0.0282382,-0.0214574,6.8e-06,0.0369994,0.0208583,-0.0160427,-0.0073665,0.0135522,0.0032933,0.0493965,-0.020254,0.0241166,0.0209337,0.0619636,0.0468217,-0.0626882,0.0183739,-0.0319244,0.032328,-0.0201384,-0.0203273,-0.0073263,0.0057821,0.0400621,0.0009439,0.0056559,0.0295689,0.0320856,-0.0483582,-0.0049944,2.32e-05,0.022492,0.001514,0.0032146,0.0069531,0.0230935,-0.0009905,0.0683142,0.0909847,-0.0064845,0.0018361,0.0202858,0.0079531,0.0329521,0.0742378,0.0142811,0.0177823,0.018592,0.0680603,-0.0072071,0.0262143,0.0284597,-0.0231196,0.0256641,-0.0143798,0.0853614,0.1249219,0.0020238,0.0421008,0.0892115,0.0618035,-0.0071381,-0.0452901,-0.0242241,-0.0571125,-0.0451907,0.0738495,0.0026183],"LIQ":[0.0027795,0.0029183,0.0029977,0.0030702,0.0031266,0.0031818,0.0032424,0.0033127,0.0033928,0.0034565,0.0035135,0.0037863,0.0039514,0.0039062,0.0038655,0.0040403,0.0037346,0.0036351,0.0038303,0.0039863,0.0040478,0.0041171,0.0041342,0.0041377,0.0041827,0.0042609,0.0035319,0.0027438,0.0020471,0.0016192,0.0013629,0.0011852,0.0010681,0.0010233,0.0008125,0.0007171,0.0006434,0.0006146,0.0005968,0.0005934,0.0005665,0.0005514,0.0005375,0.0005373,0.0005721,0.0006063,0.0007073,0.0007462,0.0007338,0.0008314,0.0008684,0.0008514,0.0008477,0.0009056,0.0009796,0.001101,0.0011876,0.0012405,0.0013313,0.0012934,0.0012804,0.0013132,0.0012372,0.0011884,0.0010185,0.0008736,0.0007154,0.0006203,0.0005708,0.000549,0.0004142,0.000277,0.0002053,0.0001733,0.00016,0.0001546,0.0001708,0.0001861,0.0001717,0.0001741,0.0001677,0.0001752,0.0001845,0.0001882,0.000186,0.0001882,0.0001862,0.0002279,0.0002434,0.0002401,0.0002544,0.0002748,0.0002705,0.0002012,0.0001709,0.0001596,8.09e-05,6.88e-05,6.74e-05,6.74e-05,5.22e-05,4.02e-05,2.27e-05,3.9e-06,-8.6e-06,-1.16e-05,-1.56e-05,-2.31e-05,-3.09e-05,-4.47e-05,-7.3e-05,-0.0001053,-0.0001218,-0.000153,-0.0001904,-0.0002077,-0.0002143,-0.0002233,-0.0002454,-0.0002485,-0.0002514,-0.0002575,-0.0002606,-0.0002631,-0.0002713,-0.0002738,-0.0002745,-0.0002753,-0.0002745,-0.000275,-0.0002754,-0.0002742,-0.0002745,-0.0002746,-0.0002742,-0.0002732,-0.0002737,-0.0002738,-0.0002733,-0.0002737,-0.000271,-0.0002684,-0.0002673,-0.0002658,-0.0002657,-0.0002647,-0.0002636,-0.0002599,-0.0002567,-0.000257,-0.0002577,-0.0002587,-0.0002599,-0.0002741,-0.0003041,-0.0003397,-0.000348,-0.0003441,-0.0003344,-0.0003289,-0.0003259,-0.0003407,-0.0003472,-0.0002117,-0.0002266,-0.0003133,-0.0003701,-0.0003998,-0.0004095,-0.0004243,-0.000434,-0.0004484,-0.000456,-0.0004509,-0.0004492,-0.0004485,-0.0004501,-0.0004524,-0.000454,-0.0004563,-0.0004542,-0.0004582,-0.0004728,-0.000485,-0.0004668,-0.0004429,-0.0004129,-0.0003732,-0.0003214,-0.0001994,3.05e-05,0.0003289,0.0008424,0.0011897,0.001521,0.0017196,0.0019541,0.0022003,0.0024255,0.0026495,0.0028098,0.0029466,0.0030598,0.0031503,0.0032334,0.0033064,0.0033097,0.0032791,0.0032711,0.0032693,0.0032692,0.0032378,0.0031772,0.0031038,0.0030707,0.0029563,0.0028614,0.0026388,0.0025056,0.0023538,0.0022536,0.0021041,0.0020354,0.0018745,0.0017394,0.001653,0.0016553,0.0016842,0.0016894,0.0016954,0.0017014,0.001707,0.0016898,0.0016761,0.0017578,0.0018128,0.0018551,0.0019492,0.0020212,0.0020943],"scenari":{"base":{"LIQ":0.026},"prudente":{"AZ":0.06,"INNOV":0.06,"ORO":0.04,"LIQ":0.026},"pessimista":{"AZ":0.04,"INNOV":0.04,"ORO":0.02,"LIQ":0.026}},"btp_oggi":0.0428,"liq":0.026}};
+const E9 = {
+ "A": {
+  "base": {
+   "Tranquilla": {
+    "rend_annuo_netto": 0.04236543309671936,
+    "rend_annuo_lordo": 0.04631261964599431,
+    "volatilita": 0.03925394704832292,
+    "sharpe": 0.5175973707057682,
+    "sortino": 0.7653718029065711,
+    "calmar": 0.642421266061622,
+    "profit_factor": 2.493838377758694,
+    "mesi_positivi": 0.7044841666666667,
+    "peggior_mese_tipico": -0.036183505300561636,
+    "peggior_mese_1su20": -0.05845860307412598,
+    "peggiori_12m_tipico": -0.04902694467946772,
+    "calo": {
+     "medio": 0.08188169310098876,
+     "mediano": 0.07233147794459266,
+     "piu_frequente": 0.045,
+     "caso_brutto": 0.16026700242677494
+    },
+    "episodi_10anni": {
+     "oltre_5": 0.9876,
+     "oltre_10": 0.2845,
+     "p_almeno_uno_5": 0.7515,
+     "p_almeno_uno_10": 0.2773
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.5441391666666666,
+     "durata_media": 4.799411764705883
+    }
+   },
+   "Equilibrata": {
+    "rend_annuo_netto": 0.05269057845078151,
+    "rend_annuo_lordo": 0.06083196297463411,
+    "volatilita": 0.048316006641979665,
+    "sharpe": 0.7195405186975918,
+    "sortino": 1.1107838763999864,
+    "calmar": 0.7839683866038347,
+    "profit_factor": 2.533582340423173,
+    "mesi_positivi": 0.6902166666666667,
+    "peggior_mese_tipico": -0.04008496739291145,
+    "peggior_mese_1su20": -0.054885467759957875,
+    "peggiori_12m_tipico": -0.05645634406194855,
+    "calo": {
+     "medio": 0.08335454961246085,
+     "mediano": 0.07489624026858105,
+     "piu_frequente": 0.055,
+     "caso_brutto": 0.14978483289655134
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.5101,
+     "oltre_10": 0.2586,
+     "p_almeno_uno_5": 0.8843,
+     "p_almeno_uno_10": 0.2527
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.5438641666666667,
+     "durata_media": 4.246638819997389
+    }
+   },
+   "Crescita": {
+    "rend_annuo_netto": 0.062212467812051475,
+    "rend_annuo_lordo": 0.07316425414042538,
+    "volatilita": 0.054559718721791474,
+    "sharpe": 0.8554015473872008,
+    "sortino": 1.4978789868518925,
+    "calmar": 1.1618607194311599,
+    "profit_factor": 2.717492282916499,
+    "mesi_positivi": 0.6453975,
+    "peggior_mese_tipico": -0.036408446646763015,
+    "peggior_mese_1su20": -0.036555003142728304,
+    "peggiori_12m_tipico": -0.04346907386497506,
+    "calo": {
+     "medio": 0.06620367222810164,
+     "mediano": 0.06163591668114332,
+     "piu_frequente": 0.055,
+     "caso_brutto": 0.10827776639301656
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.0598,
+     "oltre_10": 0.0819,
+     "p_almeno_uno_5": 0.7106,
+     "p_almeno_uno_10": 0.0808
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.5662358333333334,
+     "durata_media": 4.019911634756996
+    }
+   },
+   "S&P 500": {
+    "rend_annuo_netto": 0.09810576153196104,
+    "rend_annuo_lordo": 0.11956525037470778,
+    "volatilita": 0.14452920212044607,
+    "sharpe": 0.6800265676558517,
+    "sortino": 1.0672414790869742,
+    "calmar": 0.4429900212945253,
+    "profit_factor": 1.9013396239049998,
+    "mesi_positivi": 0.62476,
+    "peggior_mese_tipico": -0.10403353015964478,
+    "peggior_mese_1su20": -0.13358764877181561,
+    "peggiori_12m_tipico": -0.22170777849696588,
+    "calo": {
+     "medio": 0.2764518559698247,
+     "mediano": 0.26996486724267355,
+     "piu_frequente": 0.195,
+     "caso_brutto": 0.4604530621454428
+    },
+    "episodi_10anni": {
+     "oltre_5": 5.4226,
+     "oltre_10": 3.3684,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 0.9966
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6604825,
+     "durata_media": 4.990019071837254
+    }
+   }
+  },
+  "prudente": {
+   "Tranquilla": {
+    "rend_annuo_netto": 0.034898159438968235,
+    "rend_annuo_lordo": 0.036460542155595244,
+    "volatilita": 0.03792298063819871,
+    "sharpe": 0.2838142660875664,
+    "sortino": 0.40365284512173216,
+    "calmar": 0.467096790648051,
+    "profit_factor": 2.174228247430052,
+    "mesi_positivi": 0.6871375,
+    "peggior_mese_tipico": -0.03660359242752831,
+    "peggior_mese_1su20": -0.059370792743413836,
+    "peggiori_12m_tipico": -0.05511088460419988,
+    "calo": {
+     "medio": 0.08786547784228965,
+     "mediano": 0.07868241459762942,
+     "piu_frequente": 0.045,
+     "caso_brutto": 0.1677916498454479
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.1186,
+     "oltre_10": 0.328,
+     "p_almeno_uno_5": 0.8126,
+     "p_almeno_uno_10": 0.319
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6000141666666666,
+     "durata_media": 5.752698488846246
+    }
+   },
+   "Equilibrata": {
+    "rend_annuo_netto": 0.036421216337358175,
+    "rend_annuo_lordo": 0.039929181566194516,
+    "volatilita": 0.044041886492125024,
+    "sharpe": 0.32804201866579136,
+    "sortino": 0.47006323972851,
+    "calmar": 0.46980903510175664,
+    "profit_factor": 2.007612534721989,
+    "mesi_positivi": 0.6592025,
+    "peggior_mese_tipico": -0.03920829614902355,
+    "peggior_mese_1su20": -0.05564616000606404,
+    "peggiori_12m_tipico": -0.064970852278114,
+    "calo": {
+     "medio": 0.0913121310664891,
+     "mediano": 0.08213924974699927,
+     "piu_frequente": 0.055,
+     "caso_brutto": 0.166454505610807
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.5292,
+     "oltre_10": 0.3519,
+     "p_almeno_uno_5": 0.9227,
+     "p_almeno_uno_10": 0.3412
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6370391666666667,
+     "durata_media": 5.682055100521221
+    }
+   },
+   "Crescita": {
+    "rend_annuo_netto": 0.034002011949582744,
+    "rend_annuo_lordo": 0.04080279329164027,
+    "volatilita": 0.05396239066049191,
+    "sharpe": 0.2941403283570072,
+    "sortino": 0.4501829747997269,
+    "calmar": 0.4466752437495169,
+    "profit_factor": 1.7855734932520755,
+    "mesi_positivi": 0.5870475,
+    "peggior_mese_tipico": -0.03905545833250057,
+    "peggior_mese_1su20": -0.03927806524309707,
+    "peggiori_12m_tipico": -0.07132142732506885,
+    "calo": {
+     "medio": 0.09757298996241626,
+     "mediano": 0.09076540540432165,
+     "piu_frequente": 0.075,
+     "caso_brutto": 0.16694004175463148
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.957,
+     "oltre_10": 0.4645,
+     "p_almeno_uno_5": 0.9596,
+     "p_almeno_uno_10": 0.4238
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.7304266666666667,
+     "durata_media": 7.29736907627189
+    }
+   },
+   "S&P 500": {
+    "rend_annuo_netto": 0.047096744754348,
+    "rend_annuo_lordo": 0.05993476113298524,
+    "volatilita": 0.144529202120446,
+    "sharpe": 0.29827470372990483,
+    "sortino": 0.4321547439614643,
+    "calmar": 0.1922659197351986,
+    "profit_factor": 1.4312136840662417,
+    "mesi_positivi": 0.57055,
+    "peggior_mese_tipico": -0.10862370636068974,
+    "peggior_mese_1su20": -0.1381778249728608,
+    "peggiori_12m_tipico": -0.26441859552844527,
+    "calo": {
+     "medio": 0.3258815655722424,
+     "mediano": 0.32150749837799975,
+     "piu_frequente": 0.205,
+     "caso_brutto": 0.5525552264270925
+    },
+    "episodi_10anni": {
+     "oltre_5": 4.6963,
+     "oltre_10": 2.7959,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 0.9976
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.7652883333333333,
+     "durata_media": 7.182743118542472
+    }
+   }
+  },
+  "pessimista": {
+   "Tranquilla": {
+    "rend_annuo_netto": 0.03309265637093195,
+    "rend_annuo_lordo": 0.03404725488623672,
+    "volatilita": 0.037661397619904634,
+    "sharpe": 0.22446658339268863,
+    "sortino": 0.31573835096209624,
+    "calmar": 0.4251279779214965,
+    "profit_factor": 2.0953173157268092,
+    "mesi_positivi": 0.6824575,
+    "peggior_mese_tipico": -0.03666263532424019,
+    "peggior_mese_1su20": -0.05965733295812792,
+    "peggiori_12m_tipico": -0.056951921852258836,
+    "calo": {
+     "medio": 0.08984977405239813,
+     "mediano": 0.07979133192501559,
+     "piu_frequente": 0.055,
+     "caso_brutto": 0.1706023330127191
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.1616,
+     "oltre_10": 0.3472,
+     "p_almeno_uno_5": 0.8331,
+     "p_almeno_uno_10": 0.3363
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6157708333333334,
+     "durata_media": 6.086651826201665
+    }
+   },
+   "Equilibrata": {
+    "rend_annuo_netto": 0.03229164752264313,
+    "rend_annuo_lordo": 0.03448541154202567,
+    "volatilita": 0.04282442288442092,
+    "sharpe": 0.21219165073092766,
+    "sortino": 0.29928752916014545,
+    "calmar": 0.3930356899260711,
+    "profit_factor": 1.8727629304807079,
+    "mesi_positivi": 0.6490608333333333,
+    "peggior_mese_tipico": -0.039194195546973676,
+    "peggior_mese_1su20": -0.05602172643132575,
+    "peggiori_12m_tipico": -0.06707910757163732,
+    "calo": {
+     "medio": 0.09456802559192101,
+     "mediano": 0.08528171284495462,
+     "piu_frequente": 0.075,
+     "caso_brutto": 0.17232046124811326
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.539,
+     "oltre_10": 0.3825,
+     "p_almeno_uno_5": 0.9329,
+     "p_almeno_uno_10": 0.3703
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6674691666666667,
+     "durata_media": 6.302075933380693
+    }
+   },
+   "Crescita": {
+    "rend_annuo_netto": 0.026015793072067916,
+    "rend_annuo_lordo": 0.031425653820211896,
+    "volatilita": 0.053807104857594476,
+    "sharpe": 0.1259043931660333,
+    "sortino": 0.18549080455824327,
+    "calmar": 0.3027814633835153,
+    "profit_factor": 1.5776842930562496,
+    "mesi_positivi": 0.5578016666666666,
+    "peggior_mese_tipico": -0.0398369015665353,
+    "peggior_mese_1su20": -0.04006268816437397,
+    "peggiori_12m_tipico": -0.07968524422009882,
+    "calo": {
+     "medio": 0.11123609212102997,
+     "mediano": 0.10445885612518774,
+     "piu_frequente": 0.075,
+     "caso_brutto": 0.194063510864937
+    },
+    "episodi_10anni": {
+     "oltre_5": 2.0675,
+     "oltre_10": 0.5996,
+     "p_almeno_uno_5": 0.9801,
+     "p_almeno_uno_10": 0.5361
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.7782325,
+     "durata_media": 8.9756565075714
+    }
+   },
+   "S&P 500": {
+    "rend_annuo_netto": 0.03082832183054718,
+    "rend_annuo_lordo": 0.03994135952451261,
+    "volatilita": 0.14452920212044607,
+    "sharpe": 0.16615731781311072,
+    "sortino": 0.23557373211029847,
+    "calmar": 0.12039578169094034,
+    "profit_factor": 1.2955639552985176,
+    "mesi_positivi": 0.5371616666666666,
+    "peggior_mese_tipico": -0.11021573093481263,
+    "peggior_mese_1su20": -0.13976984954698346,
+    "peggiori_12m_tipico": -0.2787229272695615,
+    "calo": {
+     "medio": 0.34882075165985305,
+     "mediano": 0.3471493325233288,
+     "piu_frequente": 0.205,
+     "caso_brutto": 0.5891272473485816
+    },
+    "episodi_10anni": {
+     "oltre_5": 4.2225,
+     "oltre_10": 2.6431,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 0.999
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.8150233333333333,
+     "durata_media": 8.527965580823603
+    }
+   }
+  },
+  "storia": {
+   "Tranquilla": {
+    "rend_annuo_netto": 0.03344328294306376,
+    "rend_annuo_lordo": 0.037014428194739324,
+    "volatilita": 0.06754427164153168,
+    "sharpe": 0.40044344756855876,
+    "sortino": 0.5692597146289334,
+    "calmar": 0.14762445465977717,
+    "profit_factor": 1.5603661134033615,
+    "mesi_positivi": 0.6291666666666667,
+    "peggior_mese_tipico": -0.06398936550351808,
+    "peggior_mese_1su20": -0.06398936550351808,
+    "peggiori_12m_tipico": -0.23368147461641642,
+    "calo": {
+     "medio": 0.2507337167141085,
+     "mediano": 0.2507337167141085,
+     "piu_frequente": 0.255,
+     "caso_brutto": 0.2507337167141085
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.0,
+     "oltre_10": 0.5,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 1.0
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.75,
+     "durata_media": 11.25
+    }
+   },
+   "Equilibrata": {
+    "rend_annuo_netto": 0.04472568372888319,
+    "rend_annuo_lordo": 0.04958743147712852,
+    "volatilita": 0.06482404790986382,
+    "sharpe": 0.6010197536203405,
+    "sortino": 0.885959260669371,
+    "calmar": 0.22753141319687378,
+    "profit_factor": 1.8129209750231596,
+    "mesi_positivi": 0.6458333333333334,
+    "peggior_mese_tipico": -0.06318183496215957,
+    "peggior_mese_1su20": -0.06318183496215957,
+    "peggiori_12m_tipico": -0.2080040001654545,
+    "calo": {
+     "medio": 0.21793663907946859,
+     "mediano": 0.21793663907946859,
+     "piu_frequente": 0.215,
+     "caso_brutto": 0.21793663907946859
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.5,
+     "oltre_10": 0.5,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 1.0
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.7083333333333334,
+     "durata_media": 6.8
+    }
+   },
+   "Crescita": {
+    "rend_annuo_netto": 0.05992647668647799,
+    "rend_annuo_lordo": 0.06658505337036558,
+    "volatilita": 0.0549840065810585,
+    "sharpe": 0.9911658646327627,
+    "sortino": 1.7881094809820415,
+    "calmar": 0.7174301771959658,
+    "profit_factor": 2.4704472576282455,
+    "mesi_positivi": 0.6333333333333333,
+    "peggior_mese_tipico": -0.03709045430490121,
+    "peggior_mese_1su20": -0.03709045430490121,
+    "peggiori_12m_tipico": -0.09162135129098448,
+    "calo": {
+     "medio": 0.09281049987416112,
+     "mediano": 0.09281049987416112,
+     "piu_frequente": 0.095,
+     "caso_brutto": 0.09281049987416112
+    },
+    "episodi_10anni": {
+     "oltre_5": 0.5,
+     "oltre_10": 0.0,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 0.0
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6,
+     "durata_media": 4.9655172413793105
+    }
+   },
+   "S&P 500": {
+    "rend_annuo_netto": 0.1020393315577588,
+    "rend_annuo_lordo": 0.11663533975677254,
+    "volatilita": 0.14584947132230874,
+    "sharpe": 0.7528169220410157,
+    "sortino": 1.1948931335763044,
+    "calmar": 0.252616814462271,
+    "profit_factor": 1.8619263836892905,
+    "mesi_positivi": 0.625,
+    "peggior_mese_tipico": -0.13358764877181561,
+    "peggior_mese_1su20": -0.13358764877181561,
+    "peggiori_12m_tipico": -0.33500309453172616,
+    "calo": {
+     "medio": 0.46170853672209666,
+     "mediano": 0.46170853672209666,
+     "piu_frequente": 0.465,
+     "caso_brutto": 0.46170853672209666
+    },
+    "episodi_10anni": {
+     "oltre_5": 1.5,
+     "oltre_10": 1.5,
+     "p_almeno_uno_5": 1.0,
+     "p_almeno_uno_10": 1.0
+    },
+    "mesi_sotto_massimo": {
+     "quota": 0.6625,
+     "durata_media": 5.3
+    }
+   }
+  }
+ },
+ "B": {
+  "base": {
+   "Tranquilla": {
+    "perdita_da_btp_media": -0.07818312360795747,
+    "perdita_da_rischio_media": -0.0036985694930312973,
+    "btp_causa_principale": 0.9406,
+    "mesi_dall_inizio_mediana": 29.0,
+    "calo_nei_primi_3_anni": 0.6079
+   },
+   "Equilibrata": {
+    "perdita_da_btp_media": -0.04002366721305975,
+    "perdita_da_rischio_media": -0.0433308823994011,
+    "btp_causa_principale": 0.4824,
+    "mesi_dall_inizio_mediana": 48.0,
+    "calo_nei_primi_3_anni": 0.3971
+   }
+  },
+  "prudente": {
+   "Tranquilla": {
+    "perdita_da_btp_media": -0.08154973074980636,
+    "perdita_da_rischio_media": -0.006315747092483281,
+    "btp_causa_principale": 0.9648,
+    "mesi_dall_inizio_mediana": 30.0,
+    "calo_nei_primi_3_anni": 0.5876
+   },
+   "Equilibrata": {
+    "perdita_da_btp_media": -0.047554655979181015,
+    "perdita_da_rischio_media": -0.04375747508730807,
+    "btp_causa_principale": 0.5372,
+    "mesi_dall_inizio_mediana": 44.0,
+    "calo_nei_primi_3_anni": 0.4297
+   }
+  },
+  "pessimista": {
+   "Tranquilla": {
+    "perdita_da_btp_media": -0.0823633922666455,
+    "perdita_da_rischio_media": -0.00748638178575263,
+    "btp_causa_principale": 0.9704,
+    "mesi_dall_inizio_mediana": 31.0,
+    "calo_nei_primi_3_anni": 0.5793
+   },
+   "Equilibrata": {
+    "perdita_da_btp_media": -0.04986779770159862,
+    "perdita_da_rischio_media": -0.04470022789032239,
+    "btp_causa_principale": 0.5518,
+    "mesi_dall_inizio_mediana": 42.0,
+    "calo_nei_primi_3_anni": 0.4375
+   }
+  },
+  "storia": {
+   "Tranquilla": [
+    {
+     "inizio": "2010-11",
+     "fondo": "2011-11",
+     "recupero": "2012-09",
+     "calo": 0.1487,
+     "contributi": {
+      "BTP": -0.1558,
+      "AZ": 0.001,
+      "INNOV": 0.0026,
+      "ORO": 0.0096
+     }
+    },
+    {
+     "inizio": "2015-04",
+     "fondo": "2015-06",
+     "recupero": "2016-07",
+     "calo": 0.0711,
+     "contributi": {
+      "BTP": -0.0669,
+      "AZ": -0.0015,
+      "INNOV": -0.0011,
+      "ORO": -0.001
+     }
+    },
+    {
+     "inizio": "2016-09",
+     "fondo": "2018-10",
+     "recupero": "2019-07",
+     "calo": 0.1205,
+     "contributi": {
+      "BTP": -0.1297,
+      "AZ": 0.0122,
+      "INNOV": 0.0149,
+      "ORO": -0.0031
+     }
+    },
+    {
+     "inizio": "2019-10",
+     "fondo": "2020-04",
+     "recupero": "2020-08",
+     "calo": 0.0658,
+     "contributi": {
+      "BTP": -0.0656,
+      "AZ": -0.0033,
+      "INNOV": 0.0035,
+      "ORO": 0.0032
+     }
+    },
+    {
+     "inizio": "2021-09",
+     "fondo": "2022-10",
+     "recupero": "non ancora",
+     "calo": 0.2507,
+     "contributi": {
+      "BTP": -0.2408,
+      "AZ": -0.0017,
+      "INNOV": -0.0037,
+      "ORO": 0.0032
+     }
+    }
+   ],
+   "Equilibrata": [
+    {
+     "inizio": "2007-11",
+     "fondo": "2008-06",
+     "recupero": "2009-04",
+     "calo": 0.0521,
+     "contributi": {
+      "BTP": -0.0074,
+      "AZ": -0.0283,
+      "INNOV": -0.0162,
+      "ORO": 0.0054
+     }
+    },
+    {
+     "inizio": "2010-11",
+     "fondo": "2011-11",
+     "recupero": "2012-03",
+     "calo": 0.1084,
+     "contributi": {
+      "BTP": -0.1298,
+      "AZ": 0.0022,
+      "INNOV": 0.0059,
+      "ORO": 0.0221
+     }
+    },
+    {
+     "inizio": "2015-04",
+     "fondo": "2015-06",
+     "recupero": "2016-07",
+     "calo": 0.0645,
+     "contributi": {
+      "BTP": -0.0558,
+      "AZ": -0.0035,
+      "INNOV": -0.0026,
+      "ORO": -0.0023
+     }
+    },
+    {
+     "inizio": "2016-09",
+     "fondo": "2017-03",
+     "recupero": "2017-11",
+     "calo": 0.0506,
+     "contributi": {
+      "BTP": -0.0709,
+      "AZ": 0.0186,
+      "INNOV": 0.013,
+      "ORO": -0.0028
+     }
+    },
+    {
+     "inizio": "2018-05",
+     "fondo": "2018-10",
+     "recupero": "2019-06",
+     "calo": 0.0844,
+     "contributi": {
+      "BTP": -0.0932,
+      "AZ": 0.0032,
+      "INNOV": 0.0088,
+      "ORO": -0.002
+     }
+    },
+    {
+     "inizio": "2020-03",
+     "fondo": "2020-03",
+     "recupero": "2020-07",
+     "calo": 0.0632,
+     "contributi": {
+      "BTP": -0.0396,
+      "AZ": -0.018,
+      "INNOV": -0.0065,
+      "ORO": -0.0003
+     }
+    },
+    {
+     "inizio": "2021-09",
+     "fondo": "2022-10",
+     "recupero": "2025-09",
+     "calo": 0.2179,
+     "contributi": {
+      "BTP": -0.2006,
+      "AZ": -0.0038,
+      "INNOV": -0.0084,
+      "ORO": 0.0074
+     }
+    }
+   ],
+   "Crescita": [
+    {
+     "inizio": "2015-04",
+     "fondo": "2015-09",
+     "recupero": "2016-06",
+     "calo": 0.0603,
+     "contributi": {
+      "AZ": -0.0113,
+      "INNOV": -0.0089,
+      "ORO": -0.0245,
+      "BTP": -0.0119,
+      "LIQ": -0.0
+     }
+    },
+    {
+     "inizio": "2021-12",
+     "fondo": "2022-12",
+     "recupero": "2023-12",
+     "calo": 0.0928,
+     "contributi": {
+      "AZ": -0.0099,
+      "INNOV": -0.0274,
+      "ORO": 0.0123,
+      "BTP": -0.0561,
+      "LIQ": 0.0002
+     }
+    }
+   ],
+   "S&P 500": [
+    {
+     "inizio": "2007-06",
+     "fondo": "2009-02",
+     "recupero": "2012-01",
+     "calo": 0.4617,
+     "contributi": {
+      "SP500": -0.4592
+     }
+    },
+    {
+     "inizio": "2015-04",
+     "fondo": "2015-09",
+     "recupero": "2015-11",
+     "calo": 0.1064,
+     "contributi": {
+      "SP500": -0.1052
+     }
+    },
+    {
+     "inizio": "2015-12",
+     "fondo": "2016-02",
+     "recupero": "2016-11",
+     "calo": 0.1054,
+     "contributi": {
+      "SP500": -0.1048
+     }
+    },
+    {
+     "inizio": "2017-03",
+     "fondo": "2017-08",
+     "recupero": "2017-10",
+     "calo": 0.058,
+     "contributi": {
+      "SP500": -0.0568
+     }
+    },
+    {
+     "inizio": "2018-09",
+     "fondo": "2018-12",
+     "recupero": "2019-03",
+     "calo": 0.1335,
+     "contributi": {
+      "SP500": -0.1327
+     }
+    },
+    {
+     "inizio": "2019-05",
+     "fondo": "2019-05",
+     "recupero": "2019-07",
+     "calo": 0.0637,
+     "contributi": {
+      "SP500": -0.0635
+     }
+    },
+    {
+     "inizio": "2020-02",
+     "fondo": "2020-03",
+     "recupero": "2020-08",
+     "calo": 0.198,
+     "contributi": {
+      "SP500": -0.1976
+     }
+    },
+    {
+     "inizio": "2022-01",
+     "fondo": "2022-06",
+     "recupero": "2023-11",
+     "calo": 0.1499,
+     "contributi": {
+      "SP500": -0.1488
+     }
+    },
+    {
+     "inizio": "2025-02",
+     "fondo": "2025-04",
+     "recupero": "2025-10",
+     "calo": 0.1619,
+     "contributi": {
+      "SP500": -0.1613
+     }
+    }
+   ]
+  }
+ },
+ "C": {
+  "H1": {
+   "beta": 3.842493737734686,
+   "t_nw": 5.856122962920904,
+   "r2_in": 0.3522454417666674,
+   "n": 414,
+   "r2_oos": 0.23550174034646054,
+   "sharpe_regola": 0.2696635719696392,
+   "sharpe_tenere": 0.2698202485999757,
+   "quota_mesi_dentro": 0.7862903225806451,
+   "cambi": 6,
+   "passa": false,
+   "segnale_oggi": 0.017269545,
+   "data_segnale": "2026-09-30",
+   "previsione_oggi": 0.01891660510567922
+  },
+  "H2": {
+   "beta": 3.167011443865012,
+   "t_nw": 4.464658560855269,
+   "r2_in": 0.3293854352779986,
+   "n": 414,
+   "r2_oos": 0.3078642171337499,
+   "sharpe_regola": 0.2610267803193451,
+   "sharpe_tenere": 0.2698202485999757,
+   "quota_mesi_dentro": 0.8790322580645161,
+   "cambi": 4,
+   "passa": false,
+   "segnale_oggi": 0.008879090909,
+   "data_segnale": "2026-09-30",
+   "previsione_oggi": -0.00028596188167502243
+  },
+  "H3": {
+   "beta": 0.5844845390460243,
+   "t_nw": 0.42502425790222587,
+   "r2_in": 0.005315265380036793,
+   "n": 402,
+   "r2_oos": -0.10280695449956889,
+   "sharpe_regola": 0.2698202485999757,
+   "sharpe_tenere": 0.2698202485999757,
+   "quota_mesi_dentro": 1.0,
+   "cambi": 0,
+   "passa": false,
+   "segnale_oggi": 0.008029999999999995,
+   "data_segnale": "2026-09-30",
+   "previsione_oggi": 0.05746522114908472
+  },
+  "H4": {
+   "beta": 3.4346763397488114,
+   "t_nw": 1.6484381475221344,
+   "r2_in": 0.04496317672621453,
+   "n": 414,
+   "r2_oos": -0.021203456232143036,
+   "sharpe_regola": 0.7904245873341312,
+   "sharpe_tenere": 0.6294331479817107,
+   "quota_mesi_dentro": 0.8548387096774194,
+   "cambi": 10,
+   "passa": false,
+   "segnale_oggi": 0.008390454091000001,
+   "data_segnale": "2026-09-30",
+   "previsione_oggi": 0.08154510796223811
+  }
+ }
+};
+const S = DATA.scenari, CAP = 250000, OPT = ["Tranquilla","Equilibrata","Crescita"], REC = "Equilibrata";
+const eur = x => Math.round(x).toLocaleString("it-IT") + " €", k = x => Math.round(x/1000) + "k";
+const pc = x => x < .005 ? "meno dell'1%" : Math.round(x*100) + "%";
+const $ = id => document.getElementById(id);
+const DESC = {
+ Tranquilla:{tag:"",what:"Quasi tutto in un BTP che scade nel 2036, un pezzetto in azioni e oro.",mix:o=>[["BTP 2036",o.composizione.btp,"var(--btp)"],["Mondo, tecnologia, oro",o.composizione.rischio,"var(--acc)"]]},
+ Equilibrata:{tag:"consigliata",what:"Tre quarti in BTP 2036 per garantire i 250.000 €, il resto lavora in azioni e oro.",mix:o=>[["BTP 2036",o.composizione.btp,"var(--btp)"],["Mondo, tecnologia, oro",o.composizione.rischio,"var(--acc)"]]},
+ Crescita:{tag:"",what:"Azioni, tecnologia e molto oro, ribilanciati ogni anno. Nessun minimo garantito.",mix:()=>[["BTP",.25,"var(--btp)"],["BOT",.25,"var(--good)"],["Mondo, tecnologia, oro",.5,"var(--acc)"]]}};
+const FUT = {base:["Come gli ultimi 20 anni","Gli anni veri dal 2006 al 2026, con i BTP ai tassi di oggi. Sono stati anni buoni: azioni +9% l'anno, oro +11%."],
+ prudente:["Prudente","Peggio degli ultimi 20 anni: azioni e tecnologia +6% l'anno, oro +4%. Vicino a quello che stimano oggi i grandi gestori."],
+ pessimista:["Pessimista","Un decennio perso: azioni e tecnologia +4% l'anno, oro +2%."]};
+let cur = "base";
+document.querySelectorAll(".top .seg button").forEach(b => b.onclick = () => {cur = b.dataset.s; document.querySelectorAll(".top .seg button").forEach(x => x.className = x === b ? "on" : ""); render()});
+
+function fan(el, o, hi, lo){
+ const draw = () => {const W = el.clientWidth, H = el.clientHeight, L = 42, R = 22, T = 10, B = H - 24, F = o.ventaglio;
+  const X = i => L + (W-L-R)*i/10, Y = v => B - (B-T)*(v-lo)/(hi-lo);
+  const band = (a,b,op) => `<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[a])).join("")}${F.map((_,i)=>"L"+X(10-i)+","+Y(F[10-i][b])).join("")}Z" fill="color-mix(in srgb,var(--acc) ${op}%,transparent)"/>`;
+  let g = [];
+  for (let v = Math.ceil(lo/50000)*50000; v <= hi; v += 50000) g.push(`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${k(v)}</text>`);
+  g.push(band(0,4,13), band(1,3,35));
+  g.push(`<path d="${F.map((_,i)=>(i?"L":"M")+X(i)+","+Y(CAP*1.035**i)).join("")}" fill="none" stroke="var(--inf)" stroke-width="1.6" stroke-dasharray="5 4"/>`);
+  g.push(`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`);
+  if (o.pavimento) g.push(`<circle cx="${X(10)}" cy="${Y(o.pavimento)}" r="5" fill="var(--btp)"/><text x="${X(10)-9}" y="${Y(o.pavimento)+4}" text-anchor="end">minimo ${k(o.pavimento)}</text>`);
+  g.push([0,2,4,6,8,10].map(i => `<text x="${X(i)}" y="${B+18}" text-anchor="middle">${2026+i}</text>`).join(""));
+  el.innerHTML = `<svg role="img" aria-label="Futuri possibili anno per anno">${g.join("")}</svg>`};
+ if (!el._ro) {el._ro = new ResizeObserver(() => el._d && el._d()); el._ro.observe(el)} el._d = draw; draw();
+}
+
+function spRender(sc){
+ const sp = sc["S&P 500"], eq = sc.Equilibrata, el = $("fSP");
+ $("spLead").innerHTML = cur==="base" ? `Se i prossimi 10 anni ripetono gli ultimi 20, sì: caso tipico <b>${eur(sp.finale["50"])}</b> contro ${eur(eq.finale["50"])} dell'Equilibrata. Ma lungo la strada l'S&amp;P 500 scende oltre il 15% nel ${pc(sp.calo.p_oltre_15)} dei futuri, e una volta su 20 perde più del ${Math.round(sp.calo.caso_brutto*100)}%: 250.000 € che diventano circa ${eur(CAP*(1-sp.calo.caso_brutto))} sul conto.` : `In questo futuro il caso tipico è ${eur(sp.finale["50"])} contro ${eur(eq.finale["50"])} dell'Equilibrata, ma una volta su 20 l'S&amp;P 500 finisce a ${eur(sp.finale["5"])} dopo 10 anni, e lungo la strada scende oltre il 15% nel ${pc(sp.calo.p_oltre_15)} dei casi.`;
+ $("spTab").innerHTML = ["S&P 500","Crescita","Equilibrata","Tranquilla"].map(n => {const o = sc[n]; return `<tr><td>${n.replace("&","&amp;")}</td><td class="n"><b>${eur(o.finale["50"])}</b></td><td class="n">${eur(o.finale["5"])}</td><td class="n">−${Math.round(o.calo.caso_brutto*100)}%</td><td class="n">${pc(o.p_perdita_potere)}</td></tr>`}).join("");
+ const draw = () => {const W = el.clientWidth, H = el.clientHeight, L = 48, R = 104, T = 10, B = H - 24, F = sp.ventaglio, E = eq.ventaglio;
+  const hi = Math.max(...F.map(q=>q[4]))*1.04, lo = Math.min(...F.map(q=>q[0]))*.95, X = i => L + (W-L-R)*i/10, Y = v => B - (B-T)*(v-lo)/(hi-lo);
+  const st = [50000,100000,200000,250000,500000].find(x => (hi-lo)/x <= 7);
+  let g = []; for (let v = Math.ceil(lo/st)*st; v <= hi; v += st) g.push(`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${k(v)}</text>`);
+  g.push(`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[0])).join("")}${F.map((_,i)=>"L"+X(10-i)+","+Y(F[10-i][4])).join("")}Z" fill="color-mix(in srgb,var(--ink) 12%,transparent)"/>`);
+  g.push(`<path d="${F.map((_,i)=>(i?"L":"M")+X(i)+","+Y(CAP*1.035**i)).join("")}" fill="none" stroke="var(--inf)" stroke-width="1.6" stroke-dasharray="5 4"/>`);
+  g.push(`<path d="${E.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`);
+  g.push(`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`);
+  const labs = [[F[10][2],"var(--ink)","S&amp;P "+k(F[10][2])],[E[10][2],"var(--acc)","Equil. "+k(E[10][2])],[F[10][0],"var(--mute)","1 su 20: "+k(F[10][0])]].sort((a,b)=>b[0]-a[0]);
+  let last = -99; g.push(labs.map(([v,c,t]) => {let y = Y(v); if (y-last < 16) y = last+16; last = y; return `<text x="${W-R+4}" y="${y+4}" style="fill:${c};font-weight:500">${t}</text>`}).join(""));
+  g.push([0,2,4,6,8,10].map(i => `<text x="${X(i)}" y="${B+18}" text-anchor="middle">${2026+i}</text>`).join(""));
+  el.innerHTML = `<svg role="img" aria-label="S&amp;P 500 contro Equilibrata">${g.join("")}</svg>`};
+ if (!el._ro) {el._ro = new ResizeObserver(() => el._d && el._d()); el._ro.observe(el)} el._d = draw; draw();
+}
+
+function render(){
+ const sc = S[cur], allF = OPT.flatMap(n => sc[n].ventaglio.flat());
+ const hi = Math.ceil(Math.max(...allF)/50000)*50000, lo = Math.floor(Math.min(...allF, CAP)/50000)*50000;
+ $("futnote").textContent = FUT[cur][1];
+ $("cols").innerHTML = OPT.map(n => {const o = sc[n], d = DESC[n], mix = d.mix(o);
+  return `<article class="card${n===REC?" rec":""}"><div class="head"><h3>${n}</h3>${d.tag?`<span class="tag">${d.tag}</span>`:""}</div>
+  <div class="mixbar">${mix.map(([t,w,c]) => `<i style="width:${w*100}%;background:${c}" title="${t}"></i>`).join("")}</div>
+  <p class="mixtxt">${mix.map(([t,w]) => `${t} ${Math.round(w*100)}%`).join(" · ")}<br>${d.what}</p>
+  <div class="sub">nel 2036, caso tipico, sul conto</div><div class="big">${eur(o.finale["50"])}</div>
+  <p class="sub">che valgono <b>${eur(o.finale_oggi["50"])}</b> di oggi · guadagno vero <b class="${o.finale_oggi["50"]>=CAP?"":"neg"}">${o.finale_oggi["50"]>=CAP?"+":""}${eur(o.finale_oggi["50"]-CAP)}</b></p>
+  <div class="fig" id="f${n}"></div>
+  <div class="rows">
+   <div class="row"><span>Minimo garantito nel 2036</span><b>${o.pavimento?eur(o.pavimento):"nessuno"}</b></div>
+   <div class="row"><span>Caso brutto (1 su 20)</span><b>${eur(o.finale["5"])}</b></div>
+   <div class="row"><span>Arrivare a 400.000 €</span><b>${pc(o.p400)}</b></div>
+   <div class="row"><span>Perdere potere d'acquisto</span><b>${pc(o.p_perdita_potere)}</b></div>
+   <div class="row"><span>Calo sul conto lungo la strada, 1 su 20</span><b>−${Math.round(o.calo.caso_brutto*100)}%</b></div>
+  </div></article>`}).join("");
+ OPT.forEach(n => fan($("f"+n), sc[n], hi, lo));
+ spRender(sc);
+ const t = sc.Tranquilla, e = sc.Equilibrata, c = sc.Crescita;
+ const best = [...OPT].sort((a,b) => sc[b].finale["50"]-sc[a].finale["50"])[0];
+ $("finding").innerHTML = `Consiglio l'<b>Equilibrata</b>: 250.000 € garantiti nel 2036 e, in questo futuro, ${eur(e.finale["50"])} come caso tipico. ${cur==="base" ? `Se i prossimi 10 anni somigliano agli ultimi 20 la Crescita rende di più (${eur(c.finale["50"])}), ma senza paracadute.` : `In questo futuro la Crescita scende a ${eur(c.finale["50"])} e nel caso brutto a ${eur(c.finale["5"])}: il paracadute conta.`} Se per tuo padre conta di più avere un minimo più alto (300.000 €), la scelta è la <b>Tranquilla</b>, che però rende meno.`;
+ $("liq").innerHTML = OPT.map(n => {const o = sc[n];
+  const yrs = ["1","3","5","7"].map(y => {const L = o.disponibilita[y];
+   if (n === "Crescita") {const tot = L.totale_se_vendi_tutto["50"], b = L.subito_liquidita_bot;
+    return `<div class="yr"><span>${2026+ +y}</span><div class="track"><i style="width:${b/tot*100}%;background:var(--good)"></i><i style="width:${(1-b/tot)*100}%;background:var(--acc)"></i></div><small>tutto vendibile: tipico ${eur(tot)}; caso brutto ${eur(L.totale_se_vendi_tutto["5"])} · sotto 250.000 € in ${pc(L.p_sotto_250k)} dei casi</small></div>`}
+   const free = L.libero_senza_toccare_pavimento["50"], btp = o.composizione.btp_euro*L.btp_prezzo_su_100.mediana/100, tot = free + btp + L.cedole_in_cassa;
+   return `<div class="yr"><span>${2026+ +y}</span><div class="track"><i style="width:${free/tot*100}%;background:var(--acc)"></i><i style="width:${L.cedole_in_cassa/tot*100}%;background:var(--good)"></i><i style="width:${btp/tot*100}%;background:var(--btp)"></i></div><small>libero ${eur(free)} (caso brutto ${eur(L.libero_senza_toccare_pavimento["5"])}) · cedole in cassa ${eur(L.cedole_in_cassa)} · BTP venduto prima: tipico ${L.btp_prezzo_su_100.mediana.toFixed(0)}, caso brutto ${L.btp_prezzo_su_100.caso_brutto.toFixed(0)} su 100</small></div>`}).join("");
+  return `<div class="panel"><h3>${n}</h3>${yrs}</div>`}).join("");
+}
+
+{
+ const H = DATA.storia, el = $("fHist"), names = ["S&P 500","Crescita","Equilibrata","Tranquilla"], col = {"S&P 500":"var(--ink)",Crescita:"var(--acc)",Equilibrata:"color-mix(in srgb,var(--acc) 60%,var(--btp))",Tranquilla:"var(--inf)"};
+ const SS = H.sintesi;
+ $("histLead").innerHTML = `250.000 € messi a ottobre 2006: l'S&amp;P 500 sarebbe arrivato a <b>${eur(SS["S&P 500"].finale)}</b>, ma nel 2008–09 è sceso del ${Math.round(SS["S&P 500"].calo_max*100)}%. La Crescita a ${eur(SS.Crescita.finale)} con un calo massimo del ${Math.round(SS.Crescita.calo_max*100)}%; l'Equilibrata a ${eur(SS.Equilibrata.finale)} (calo massimo ${Math.round(SS.Equilibrata.calo_max*100)}%); la Tranquilla a ${eur(SS.Tranquilla.finale)} (${Math.round(SS.Tranquilla.calo_max*100)}%). Sono stati 20 anni ottimi per azioni USA, tecnologia e oro: per questo le simulazioni guardano anche i futuri prudente e pessimista.`;
+ const draw = () => {const W = el.clientWidth, Hh = el.clientHeight, L = 48, R = 104, T = 10, B = Hh - 24, n = H.date.length;
+  const all = names.flatMap(x => H.serie[x]), lo = Math.min(...all)*.95, hi = Math.max(...all)*1.05, lg = Math.log, X = i => L + (W-L-R)*i/(n-1), Y = v => B - (B-T)*(lg(v)-lg(lo))/(lg(hi)-lg(lo));
+  let g = [150e3,200e3,250e3,300e3,400e3,500e3,750e3,1e6,1.5e6,2e6].filter(v => v>=lo && v<=hi).map(v => `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v>=1e6?(v/1e6).toLocaleString("it-IT")+" mln":k(v)}</text>`);
+  g.push(names.slice().reverse().map(x => `<path d="${H.serie[x].map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join("")}" fill="none" stroke="${col[x]}" stroke-width="${x==="Equilibrata"?2.8:1.8}"/>`).join(""));
+  let last = -99; g.push(names.map(x => [H.serie[x][n-1],x]).sort((a,b)=>b[0]-a[0]).map(([v,x]) => {let y = Y(v); if (y-last < 16) y = last+16; last = y; return `<text x="${W-R+6}" y="${y+4}" style="fill:${col[x]};font-weight:500">${x.replace("&","&amp;")} ${k(v)}</text>`}).join(""));
+  const step = W < 520 ? 5 : 2; H.date.forEach((d,i) => {if (d.endsWith("-01") && +d.slice(0,4) % step === 0) g.push(`<text x="${X(i)}" y="${B+18}" text-anchor="middle">${d.slice(0,4)}</text>`)});
+  el.innerHTML = `<svg role="img" aria-label="Storia 2006-2026">${g.join("")}</svg>`};
+ const ro2 = new ResizeObserver(draw); ro2.observe(el);
+}
+{
+ const sc = DATA.scenari.base, tq = sc.Tranquilla.composizione, eqc = sc.Equilibrata.composizione, R = {AZ:.5,INNOV:.25,ORO:.25};
+ const amt = (o,a) => a==="BTP" ? o.btp_euro : o.rischio_euro*R[a];
+ const rows = [
+  ["BTP 2036","BTP 4% 1° ottobre 2036 · IT0005729931 (in alternativa BTP 3,8% luglio 2036 · IT0005706285)","nessuno","fino a 19 €","BTP"],
+  ["Azioni mondo","Xtrackers MSCI World 1C · IE00BJ0KDQ92","0,12%","zero fino al 1/12/2027","AZ"],
+  ["Tecnologia","iShares S&P 500 Information Technology Sector · IE00B3WJKG14","0,15%*","zero se in lista iShares, se no fino a 19 €","INNOV"],
+  ["Oro","Amundi Physical Gold ETC · FR0013416716","da verificare sul KID","zero fino al 1/7/2027","ORO"],
+  ["BOT / liquidità","BOT a 6–12 mesi, in asta o sul MOT","nessuno","fino a 19 €","LIQ"]];
+ const A = {AZ:.1,INNOV:.1,ORO:.3,BTP:.25,LIQ:.25};
+ $("shop").innerHTML = rows.map(([c,s,t,f,a]) => `<tr><td data-l="Cosa"><b>${c}</b></td><td data-l="Strumento">${s.replace("&","&amp;")}</td><td class="n" data-l="TER">${t}</td><td class="n" data-l="Commissione">${f}</td><td class="n" data-l="Tranquilla">${a==="LIQ"?"—":eur(amt(tq,a))}</td><td class="n" data-l="Equilibrata">${a==="LIQ"?"—":eur(amt(eqc,a))}</td><td class="n" data-l="Crescita">${eur(CAP*A[a])}</td></tr>`).join("") + `<tr><td colspan="7" class="note">* TER letto su un sito terzo (etf.at), da confermare. Questo ETF segue l'indice tecnologico dell'S&amp;P 500 con tetti al 35% e al 20%: i primi titoli pesano molto. Un ETF tecnologia "equal weight" in versione europea non l'ho trovato.</td></tr>`;
+ const r = eqc.rischio_euro;
+ $("costs").innerHTML = [
+  ["Bollo 0,20% l'anno su tutto","~500 € l'anno","incluso (0,20%)"],
+  ["TER degli ETF (mondo, tecnologia, oro)",`~${Math.round(r*(.5*.0012+.25*.0015+.25*.0015))} € l'anno`,"incluso, più alto del vero: 0,20% mondo, 0,35% tecnologia, 0,15% oro"],
+  ["BTP: nessun costo annuo","0 €","incluso (nessun TER)"],
+  ["Acquisto iniziale: 4 ordini","0–60 € una volta","non incluso: trascurabile"],
+  ["Ribilanciamento annuo della parte a rischio (2–3 ordini)","fino a ~57 € l'anno","0,10% di quanto si sposta"],
+  ["Tasse: cedole BTP 12,5%; guadagni ETF e oro 26%, pagati alla vendita","dipende dal risultato","incluse: ogni cifra della pagina è già netta"]
+ ].map(x => `<tr><td>${x[0]}</td><td class="n">${x[1]}</td><td>${x[2]}</td></tr>`).join("");
+ $("trust").innerHTML = `<div class="panel"><h3>Perché queste quote</h3><ul>
+  <li><b>La quota in BTP non è scelta: è calcolata.</b> È quella che, al rendimento di oggi, garantisce 250.000 € (o 300.000 €) nel 2036 con le sole cedole, senza reinvestirle. Nessun dato storico è stato usato per sceglierla, quindi non può essere "adattata al passato".</li>
+  <li><b>Il resto è diviso 50% mondo, 25% tecnologia, 25% oro per ruolo, non per risultato.</b> Il mondo paga il premio per il rischio. La tecnologia è la tua convinzione, tenuta a un quarto perché il test ha mostrato che chi ha vinto negli ultimi anni ha battuto il mercato dopo solo nel 39–45% dei casi. L'oro protegge nelle crisi, tenuto a un quarto perché su 10 anni ha perso nel 26% dei casi.</li>
+  <li><b>Ribilanciamento una volta l'anno, a gennaio, solo della parte a rischio.</b> Il BTP non si tocca fino al 2036. Ribilanciare a bande farebbe pagare meno tasse, ma non è stato misurato.</li>
+  <li><b>250.000 o 300.000 come minimo</b> è una scelta di carattere della famiglia, non un numero ottimizzato.</li></ul></div>
+ <div class="panel"><h3>Overfitting: quanto c'è, e cosa è stato fatto</h3><ul>
+  <li><b>Sono state provate più di 4.000 combinazioni.</b> Le migliori nella storia avevano il 35–40% in oro: le ho scartate proprio perché erano un risultato del passato (il Deflated Sharpe tiene conto di quante prove si sono fatte).</li>
+  <li><b>Fuori campione:</b> scegliendo il portafoglio con i soli dati disponibili a ogni data (2001–2021), il limite del 15% è stato rispettato 9 volte su 11. Guardare solo gli anni recenti ha previsto peggio della storia lunga in 12 serie su 12.</li>
+  <li><b>Il Monte Carlo usa la stessa storia</b>, quindi da solo è "in campione". Per questo ci sono i futuri prudente e pessimista: rendimenti più bassi del passato, con gli stessi crolli. Dati vergini non ne restano.</li>
+  <li><b>Limiti dei dati:</b> sono indici, non gli ETF (manca il piccolo errore di replica). La tecnologia storica è il settore tecnologico USA di French, non l'indice dell'ETF. Il BTP storico è sintetico. Gli errori trovati lungo la strada sono scritti nel registro del progetto, compreso il 366k corretto in 347k.</li></ul></div>`;
+}
+$("futTab").innerHTML = [["Come gli ultimi 20 anni","+9,3%","+17,3%","+11,0%"],["Prudente","+6%","+6%","+4%"],["Pessimista","+4%","+4%","+2%"]].map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(x=>`<td class="n">${x}</td>`).join("")}<td class="n">4,28%</td></tr>`).join("");
+$("know").innerHTML = [
+ `<b>Il BTP da solo</b> garantisce ${eur(DATA.btp_solo_garantito)} nel 2036 (${eur(DATA.btp_solo_con_cedole_in_liquidita)} con le cedole tenute in BOT). Prima avevo scritto 366.000 €: quella cifra supponeva di reinvestire le cedole al 4,68%, che non è garantito. I minimi qui sopra sono calcolati senza reinvestire niente.`,
+ `<b>Per pareggiare l'inflazione</b> al 3,5% l'anno servono ${eur(CAP*1.035**10)} nel 2036; al 4,5% ne servono ${eur(CAP*1.045**10)}. Il minimo garantito protegge i soldi, non il potere d'acquisto.`,
+ `<b>Il 4,28% va ricontrollato</b> il giorno dell'acquisto: è il rendimento di mercato del decennale a inizio dicembre 2026 (prima usavo il 4,68%, una media di ottobre: errore corretto). Con un rendimento più basso serve più BTP per lo stesso minimo, e il resto rende meno.`,
+ `<b>Quasi tutto dipende dallo Stato italiano</b>: tre quarti in un solo BTP. Dividerlo su 2–3 scadenze vicine è prudente, ma non è stato testato.`,
+ `<b>Le cedole</b> (circa 7.000 € netti l'anno nell'Equilibrata) arrivano sul conto e sono sempre disponibili. Spenderle però abbassa il minimo finale della stessa cifra.`,
+ `<b>Nessuna delle tre scelte</b> arriva a 400.000 € con alta probabilità nei futuri prudente e pessimista. 400.000 € sono possibili, non sicuri.`
+].map(x => `<li>${x}</li>`).join("");
+let stMode = "cur";
+document.querySelectorAll("#stSeg button").forEach(b => b.onclick = () => {stMode = b.dataset.s; document.querySelectorAll("#stSeg button").forEach(x => x.className = x === b ? "on" : ""); stRender()});
+function stRender(){
+ const key = stMode === "storia" ? "storia" : cur, T = E9.A[key], N = ["Tranquilla","Equilibrata","Crescita","S&P 500"], P = x => (x*100).toFixed(1).replace(".",",") + "%", F2 = x => x.toFixed(2).replace(".",","), F1 = x => x.toFixed(1).replace(".",",");
+ $("stHead").innerHTML = `<tr><th>${key==="storia"?"Anni veri 2006–2026":FUT[cur][0]}</th>${N.map(n => `<th class="n">${n.replace("&","&amp;")}</th>`).join("")}</tr>`;
+ const R = [["Rendimento l'anno, netto di tasse", o => P(o.rend_annuo_netto)], ["Oscillazione l'anno (volatilità)", o => P(o.volatilita)],
+  ["Sharpe: guadagno per unità di rischio", o => F2(o.sharpe)], ["Sortino: guadagno per unità di discesa", o => F2(o.sortino)], ["Calmar: guadagno / calo massimo", o => F2(o.calmar)],
+  ["Profit factor: mesi buoni / mesi cattivi", o => F2(o.profit_factor)], ["Mesi in guadagno", o => Math.round(o.mesi_positivi*100) + "%"],
+  ["Peggior mese (tipico)", o => P(o.peggior_mese_tipico)], ["Peggiori 12 mesi (tipico)", o => P(o.peggiori_12m_tipico)],
+  ["Calo massimo in 10 anni: medio", o => "−" + P(o.calo.medio)], ["… il valore più frequente", o => "−" + P(o.calo.piu_frequente)], ["… 1 caso su 20", o => `<span class="${o.calo.caso_brutto>.15?"warn":""}">−${P(o.calo.caso_brutto)}</span>`],
+  ["Cali oltre il 5%, ogni 10 anni", o => F1(o.episodi_10anni.oltre_5)], ["Cali oltre il 10%, ogni 10 anni", o => F1(o.episodi_10anni.oltre_10)],
+  ["Tempo sotto il massimo precedente", o => Math.round(o.mesi_sotto_massimo.quota*100) + "%"], ["Durata media di una discesa", o => F1(o.mesi_sotto_massimo.durata_media) + " mesi"]];
+ $("stTab").innerHTML = R.map(([l,f]) => `<tr><td>${l}</td>${N.map(n => `<td class="n">${f(T[n])}</td>`).join("")}</tr>`).join("");
+ $("stNote").innerHTML = key === "storia" ? "Negli anni veri c'è un solo percorso, quindi \"medio\", \"più frequente\" e \"1 caso su 20\" coincidono. Qui il BTP è rinnovato ogni anno a 10 anni: il calo del 2022 (tassi da 0,7% a 4,5%) pesa più che su un BTP comprato oggi al 4,28% e tenuto fino a scadenza." : "Valori tipici su 10.000 futuri. Sharpe sopra 0,5 è buono, sopra 1 molto buono; profit factor sopra 1,5 è solido. Il \"tempo sotto il massimo\" è alto per tutti: è normale, il conto passa più tempo a recuperare che a fare nuovi record, anche quando sale.";
+ const C = E9.B[cur], eqh = E9.B.storia.Equilibrata, nm = {BTP:"BTP",AZ:"azioni",INNOV:"tecnologia",ORO:"oro"}, why = {"2007-11":"crisi finanziaria","2010-11":"crisi dello spread italiano","2015-04":"vendite sui Bund e sui BTP, Grecia","2018-05":"crisi di governo, spread a 300","2020-03":"Covid","2021-09":"inflazione e rialzo dei tassi BCE"};
+ $("causa").innerHTML = `<p>Nei 10.000 futuri (${FUT[cur][0].toLowerCase()}), nel calo più grande di ogni percorso:</p><ul><li><b>Equilibrata:</b> in media −${P(-C.Equilibrata.perdita_da_btp_media)} dal BTP e −${P(-C.Equilibrata.perdita_da_rischio_media)} da azioni e oro. Il BTP è la causa principale ${Math.round(C.Equilibrata.btp_causa_principale*100)} volte su 100.</li><li><b>Tranquilla:</b> il BTP è la causa principale ${Math.round(C.Tranquilla.btp_causa_principale*100)} volte su 100.</li></ul><p>Negli anni veri, l'Equilibrata è scesa più del 5% queste volte:</p><ul>${eqh.map(e => `<li><b>${e.inizio} → ${e.fondo}</b>, −${P(e.calo)}: ${why[e.inizio]||""}. ${Object.entries(e.contributi).filter(([a,v])=>Math.abs(v)>=.005).map(([a,v])=>`${nm[a]} ${v>0?"+":"−"}${P(Math.abs(v))}`).join(", ")}; recuperato ${e.recupero}.</li>`).join("")}</ul><p class="note">Un calo del BTP è "sulla carta": tenuto fino al 2036 torna a 100. Un calo di azioni e oro è vero solo se si vende in quel momento.</p>`;
+ const H = E9.C, lab = {H1:"Pendenza dei tassi (BTP 10 anni − tasso a 3 mesi) → BTP nei 12 mesi dopo",H2:"Spread BTP−Bund → BTP contro Bund nei 12 mesi dopo",H3:"Salita dei tassi nell'ultimo anno → BTP nei 12 mesi dopo",H4:"Pendenza dei tassi tedeschi → azioni nei 12 mesi dopo"};
+ $("prev").innerHTML = `<p>Quattro idee, con i criteri scritti prima del test: prevedere davvero (forza statistica sopra 2,5), funzionare anche su anni non usati per costruirla, e far guadagnare davvero con una regola semplice.</p><div class="scroll"><table><thead><tr><th>Idea</th><th class="n">Forza (t)</th><th class="n">Prevede fuori campione</th><th class="n">Sharpe regola / tenere</th><th>Esito</th></tr></thead><tbody>${Object.keys(H).map(h => `<tr><td>${lab[h]}</td><td class="n">${F1(H[h].t_nw)}</td><td class="n">${H[h].r2_oos>0?"sì, "+Math.round(H[h].r2_oos*100)+"%":"no"}</td><td class="n">${F2(H[h].sharpe_regola)} / ${F2(H[h].sharpe_tenere)}</td><td>${H[h].passa?"<span class=okc>passa</span>":"<span class=warn>non passa</span>"}</td></tr>`).join("")}</tbody></table></div>
+ <p><b>La lezione:</b> i tassi prevedono bene <i>quanto</i> renderà un BTP (più rende oggi, più renderà), ma non <i>quando</i> conviene entrare o uscire: la regola di entrata e uscita non guadagna più del tenere. Il vantaggio prevedibile del BTP è il suo rendimento, e comprandolo oggi al 4,28% e tenendolo fino al 2036 lo si incassa già tutto. L'idea sulle azioni (4) ha evitato il 2008, ma in un solo episodio: non è affidabile.</p>`;
+}
+const RB = Robot.make(DATA.robot, Motore, 10000);
+const PRE = {Tranquilla:{floor:300000,AZ:50,INNOV:25,ORO:25,LIQ:0},Equilibrata:{floor:250000,AZ:50,INNOV:25,ORO:25,LIQ:0},Crescita:{floor:87000,AZ:10,INNOV:10,ORO:30,LIQ:25}};
+const NM = {AZ:"mondo",INNOV:"tecnologia",ORO:"oro",LIQ:"BOT"}, it = (x,d=2) => x.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
+let rbOut = null, rbRef = null, rbT = null;
+function rbSet(p){const v = PRE[p]; $("rFloor").value = v.floor; for (const a in NM) $("r"+a).value = v[a]; document.querySelectorAll("#rbPre button").forEach(b => b.className = b.dataset.p === p ? "on" : ""); rbGo()}
+function rbRead(){return {floor:+$("rFloor").value, mix:{AZ:+$("rAZ").value,INNOV:+$("rINNOV").value,ORO:+$("rORO").value,LIQ:+$("rLIQ").value}, Y:+$("rY").value/100, infl:1+$("rI").value/100, goal:+$("rG").value}}
+function rbGo(){clearTimeout(rbT); rbT = setTimeout(rbCalc, 40)}
+function rbCalc(){
+ const o = rbRead(), tot = Object.values(o.mix).reduce((s,x)=>s+x,0) || 1;
+ rbOut = RB.calc(o); const R = rbOut, rest = CAP*R.rischio;
+ $("oFloor").textContent = o.floor ? eur(o.floor) : "nessuno"; $("oY").textContent = it(o.Y*100) + "%"; $("oI").textContent = it((o.infl-1)*100) + "%"; $("oG").textContent = eur(o.goal);
+ for (const a in NM) $("o"+a).textContent = Math.round(o.mix[a]/tot*100) + "%";
+ $("sFloor").innerHTML = o.floor ? `Servono <b>${eur(R.btp_euro)}</b> di BTP 2036 (${Math.round(R.btp*100)}%). Il massimo possibile, tutto in BTP, è circa ${eur(CAP*(1+10*o.Y*.875-.02))}.` : "Nessun BTP: tutto lavora, nessun minimo garantito.";
+ $("rbSum").innerHTML = `<b>${eur(R.btp_euro)}</b> in BTP 2036, <b>${eur(rest)}</b> nel resto: ` + Object.keys(NM).filter(a => o.mix[a]).map(a => `${NM[a]} ${eur(rest*o.mix[a]/tot)}`).join(", ") + ".";
+ rbShow(o);
+}
+function rbShow(o){
+ o = o || rbRead(); const R = rbOut; if (!R) return;
+ const nar = innerWidth < 600, E = x => nar ? Math.round(x/1000) + "k" : eur(x);
+ const lab = {base:nar?"Come 20 anni":"Come ultimi 20 anni",prudente:"Prudente",pessimista:nar?"Pessim.":"Pessimista"}, K = Object.keys(R.scen);
+ $("rbHead").innerHTML = `<tr><th>Nel 2036, sul conto</th>${K.map(sc => `<th class="n${sc===cur?" hlc":""}">${lab[sc]}</th>`).join("")}</tr>`;
+ const rows = [["1 caso su 20 (brutto)", r => E(r.finale[5])], ["<b>Caso tipico</b>", r => `<b>${E(r.finale[50])}</b>`], ["1 caso su 20 (buono)", r => E(r.finale[95])],
+  ["Tipico, in soldi di oggi", r => E(r.finale[50]/o.infl**10)], [`Arriva a ${Math.round(o.goal/1000)}.000 €`, r => pc(r.p_obiettivo)], ["Perde potere d'acquisto", r => pc(r.p_perdita_potere)],
+  ["Calo sulla carta, 1 su 20", r => `<span class="${r.calo_brutto>.15?"warn":""}">−${Math.round(r.calo_brutto*100)}%</span>`]];
+ $("rbTab").innerHTML = rows.map(([l,f]) => `<tr><td>${l}</td>${K.map(sc => `<td class="n${sc===cur?" hlc":""}">${f(R.scen[sc])}</td>`).join("")}</tr>`).join("");
+ rbDraw(o);
+}
+function rbDraw(o){
+ const r = rbOut.scen[cur], el = $("fRb"), F = r.ventaglio;
+ $("rbFut").textContent = "futuro: " + FUT[cur][0].toLowerCase();
+ const bad = r.calo_brutto > .15;
+ $("rbVerd").innerHTML = `In questo futuro: tipico <b>${eur(r.finale[50])}</b>, una volta su 20 ${eur(r.finale[5])}. ${o.floor ? `Il minimo di ${eur(o.floor)} è garantito se il BTP si tiene fino al 2036.` : "Nessun minimo garantito."} Lungo la strada il conto scende sulla carta di circa il ${Math.round(r.calo_mediana*100)}% di solito; <span class="${bad?"warn":"okc"}">oltre il 15% in ${pc(r.p_oltre_15)} dei casi</span>.`;
+ const draw = () => {const W = el.clientWidth, H = el.clientHeight, L = 48, R = 96, T = 10, B = H - 24;
+  const hi = Math.max(F[10][4], o.goal, CAP*o.infl**10)*1.04, lo = Math.min(F[10][0]*.95, CAP*.9, ...F.map(q=>q[0]*.98)), X = i => L + (W-L-R)*i/10, Y = v => B - (B-T)*(v-lo)/(hi-lo);
+  const st = [25000,50000,100000,200000].find(x => (hi-lo)/x <= 7) || 250000;
+  let g = []; for (let v = Math.ceil(lo/st)*st; v <= hi; v += st) g.push(`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${k(v)}</text>`);
+  const band = (a,b,op) => `<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[a])).join("")}${F.map((_,i)=>"L"+X(10-i)+","+Y(F[10-i][b])).join("")}Z" fill="color-mix(in srgb,var(--acc) ${op}%,transparent)"/>`;
+  g.push(band(0,4,13), band(1,3,35));
+  g.push(`<line x1="${L}" x2="${W-R}" y1="${Y(o.goal)}" y2="${Y(o.goal)}" stroke="var(--ink)" stroke-width="1"/><text x="${W-R+4}" y="${Y(o.goal)+4}" style="fill:var(--ink)">obiettivo</text>`);
+  g.push(`<path d="${F.map((_,i)=>(i?"L":"M")+X(i)+","+Y(CAP*o.infl**i)).join("")}" fill="none" stroke="var(--inf)" stroke-width="1.6" stroke-dasharray="5 4"/>`);
+  g.push(`<path d="${F.map((q,i)=>(i?"L":"M")+X(i)+","+Y(q[2])).join("")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`);
+  if (o.floor) g.push(`<circle cx="${X(10)}" cy="${Y(o.floor)}" r="4.5" fill="var(--btp)"/>`);
+  const labs = [[F[10][2],"var(--acc)","tipico "+k(F[10][2])],[F[10][0],"var(--mute)","1 su 20 "+k(F[10][0])]];
+  let last = -99; labs.sort((a,b)=>b[0]-a[0]).forEach(([v,c,t]) => {let y = Y(v); if (Math.abs(y-Y(o.goal)) < 14) y = Y(o.goal)+16; if (y-last < 16) y = last+16; last = y; g.push(`<text x="${W-R+4}" y="${y+4}" style="fill:${c};font-weight:500">${t}</text>`)});
+  g.push((W < 480 ? [0,5,10] : [0,2,4,6,8,10]).map(i => `<text x="${X(i)}" y="${B+18}" text-anchor="middle">${2026+i}</text>`).join(""));
+  el.innerHTML = `<svg role="img" aria-label="Ventaglio della combinazione scelta">${g.join("")}</svg>`};
+ if (!el._ro) {el._ro = new ResizeObserver(() => el._d && el._d()); el._ro.observe(el)} el._d = draw; draw();
+}
+document.querySelectorAll("#rbPre button").forEach(b => b.onclick = () => rbSet(b.dataset.p));
+document.querySelectorAll(".ctl input").forEach(i => i.oninput = () => {document.querySelectorAll("#rbPre button").forEach(b => b.className = ""); rbGo()});
+$("rY").value = (DATA.robot.btp_oggi*100).toFixed(2); $("rI").value = 3.5; $("rG").value = 400000;
+const _render = render; render = function(){_render(); rbShow(); stRender()};
+rbSet("Equilibrata");
+render();
+}
+</script>

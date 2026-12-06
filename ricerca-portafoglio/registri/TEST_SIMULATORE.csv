@@ -1,0 +1,12 @@
+test,esito,dettaglio
+compounding esatto,OK,3.300387
+TER e bollo applicati,OK,3.170966 vs 3.170966
+tassa latente 26%,OK,
+tasse pagate al ribilanciamento,OK,0.1827
+nessuna tassa sulle perdite,OK,
+drawdown noto,OK,
+R1 esce dal ribasso,OK,
+nessun look-ahead,OK,
+bootstrap zero rischio,OK,
+bootstrap alto rischio,OK,
+cagr noto,OK,
