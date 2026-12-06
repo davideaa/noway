@@ -91,3 +91,6 @@ In E09 il rendimento lordo e il Calmar della storia 2006–2026 erano calcolati 
 
 ## P10 — inflazione centrale 3,5% (stress 4,5%) nel confronto definitivo (6/12/2026)
 Richiesta di Davide, dichiarata nel protocollo 10. Applicata anche a E08 e alla pagina "tre scelte" (prima 3%, stress 4%), per avere un solo numero ovunque.
+
+## P11 — errore dichiarato: rendimento BTP di partenza 4,68% → 4,28% (6/12/2026)
+Il 4,68% usato da E05 a E10 era il valore mensile OCSE/FRED (IRLTLT01ITM156N) di ottobre 2026, una media e non il prezzo di mercato. Davide ha segnalato il decennale a circa 4,23–4,29%; verificato: 4,28% il 4/12/2026 (Soldionline), asta del BTP 1/10/2036 del 27/11 a 97,74, rendimento lordo 4,33%. Si usa **4,28%**, comprato alla pari (approssimazione: il titolo reale ha cedola 4% e prezzo sotto 100; il rendimento a scadenza è lo stesso, cambia di poco la tassazione dello scarto). Effetti: fattore pavimento 1,3545 invece di 1,3895; per 250k servono 184,6k di BTP (73,8%) invece di 179,9k; per 300k 221,5k (88,6%). Rifatti E08, E09, E10 e le pagine. I test di E09 (prevedibilità) non dipendono dal rendimento di oggi; T1 di E10 neppure (storia).

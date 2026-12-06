@@ -13,7 +13,7 @@ def shift(s, t):
     for _ in range(60):
         k = (lo + hi) / 2; (lo, hi) = (k, hi) if g(s + k) < t else (lo, k)
     return s + k
-CPN, YLD, CAP = .0468 * .875, .0468, 250000
+CPN, YLD, CAP = .0428 * .875, .0428, 250000   # 4,28%: mercato 4/12/2026 (era 4,68% = media mensile OCSE di ottobre, deviazione P11)
 FLOOR_F = 1 + 10 * CPN - 10 * .002                     # guaranteed, no reinvestment
 SC = {"base": dict(BTP=YLD, LIQ=.026), "prudente": dict(AZ=.06, INNOV=.06, ORO=.04, BTP=YLD, LIQ=.026),
       "pessimista": dict(AZ=.04, INNOV=.04, ORO=.02, BTP=YLD, LIQ=.026)}

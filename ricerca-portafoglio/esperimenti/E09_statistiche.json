@@ -2,90 +2,90 @@
  "A": {
   "base": {
    "Tranquilla": {
-    "rend_annuo_netto": 0.046239080768856966,
-    "rend_annuo_lordo": 0.05079192458844661,
-    "volatilita": 0.03954471163016583,
-    "sharpe": 0.6234119454704459,
-    "sortino": 0.9405813870668405,
-    "calmar": 0.7546955855279391,
-    "profit_factor": 2.6562649516961674,
-    "mesi_positivi": 0.7109708333333333,
-    "peggior_mese_tipico": -0.0357055385337221,
-    "peggior_mese_1su20": -0.05562308717912556,
-    "peggiori_12m_tipico": -0.04483175486342428,
+    "rend_annuo_netto": 0.04236543309671936,
+    "rend_annuo_lordo": 0.04631261964599431,
+    "volatilita": 0.03925394704832292,
+    "sharpe": 0.5175973707057682,
+    "sortino": 0.7653718029065711,
+    "calmar": 0.642421266061622,
+    "profit_factor": 2.493838377758694,
+    "mesi_positivi": 0.7044841666666667,
+    "peggior_mese_tipico": -0.036183505300561636,
+    "peggior_mese_1su20": -0.05845860307412598,
+    "peggiori_12m_tipico": -0.04902694467946772,
     "calo": {
-     "medio": 0.07676013576871432,
-     "mediano": 0.06784313508738704,
+     "medio": 0.08188169310098876,
+     "mediano": 0.07233147794459266,
      "piu_frequente": 0.045,
-     "caso_brutto": 0.15179718296776812
+     "caso_brutto": 0.16026700242677494
     },
     "episodi_10anni": {
-     "oltre_5": 0.9135,
-     "oltre_10": 0.2451,
-     "p_almeno_uno_5": 0.7146,
-     "p_almeno_uno_10": 0.2397
+     "oltre_5": 0.9876,
+     "oltre_10": 0.2845,
+     "p_almeno_uno_5": 0.7515,
+     "p_almeno_uno_10": 0.2773
     },
     "mesi_sotto_massimo": {
-     "quota": 0.5210533333333334,
-     "durata_media": 4.423006221719457
+     "quota": 0.5441391666666666,
+     "durata_media": 4.799411764705883
     }
    },
    "Equilibrata": {
-    "rend_annuo_netto": 0.05565659290359792,
-    "rend_annuo_lordo": 0.06414655676304215,
-    "volatilita": 0.04908496310510518,
-    "sharpe": 0.7733903641626585,
-    "sortino": 1.2100673144421663,
-    "calmar": 0.8406549181661749,
-    "profit_factor": 2.6084278697271275,
-    "mesi_positivi": 0.6939075,
-    "peggior_mese_tipico": -0.03982663631346395,
-    "peggior_mese_1su20": -0.054470104540745745,
-    "peggiori_12m_tipico": -0.05542449739408922,
+    "rend_annuo_netto": 0.05269057845078151,
+    "rend_annuo_lordo": 0.06083196297463411,
+    "volatilita": 0.048316006641979665,
+    "sharpe": 0.7195405186975918,
+    "sortino": 1.1107838763999864,
+    "calmar": 0.7839683866038347,
+    "profit_factor": 2.533582340423173,
+    "mesi_positivi": 0.6902166666666667,
+    "peggior_mese_tipico": -0.04008496739291145,
+    "peggior_mese_1su20": -0.054885467759957875,
+    "peggiori_12m_tipico": -0.05645634406194855,
     "calo": {
-     "medio": 0.08199996658298618,
-     "mediano": 0.0742921960150254,
+     "medio": 0.08335454961246085,
+     "mediano": 0.07489624026858105,
      "piu_frequente": 0.055,
-     "caso_brutto": 0.14510932470441135
+     "caso_brutto": 0.14978483289655134
     },
     "episodi_10anni": {
-     "oltre_5": 1.5133,
-     "oltre_10": 0.25,
-     "p_almeno_uno_5": 0.8826,
-     "p_almeno_uno_10": 0.2428
+     "oltre_5": 1.5101,
+     "oltre_10": 0.2586,
+     "p_almeno_uno_5": 0.8843,
+     "p_almeno_uno_10": 0.2527
     },
     "mesi_sotto_massimo": {
-     "quota": 0.5320841666666667,
-     "durata_media": 4.099382477807796
+     "quota": 0.5438641666666667,
+     "durata_media": 4.246638819997389
     }
    },
    "Crescita": {
-    "rend_annuo_netto": 0.06313268153567408,
-    "rend_annuo_lordo": 0.07420286880965943,
-    "volatilita": 0.05454610181003892,
-    "sharpe": 0.8734324105428259,
-    "sortino": 1.5364878642814974,
-    "calmar": 1.1904495517337668,
-    "profit_factor": 2.7579498873731954,
+    "rend_annuo_netto": 0.062212467812051475,
+    "rend_annuo_lordo": 0.07316425414042538,
+    "volatilita": 0.054559718721791474,
+    "sharpe": 0.8554015473872008,
+    "sortino": 1.4978789868518925,
+    "calmar": 1.1618607194311599,
+    "profit_factor": 2.717492282916499,
     "mesi_positivi": 0.6453975,
-    "peggior_mese_tipico": -0.03633949714392115,
-    "peggior_mese_1su20": -0.03647669864323122,
-    "peggiori_12m_tipico": -0.042536730475423834,
+    "peggior_mese_tipico": -0.036408446646763015,
+    "peggior_mese_1su20": -0.036555003142728304,
+    "peggiori_12m_tipico": -0.04346907386497506,
     "calo": {
-     "medio": 0.06547774101196248,
-     "mediano": 0.06086241156269784,
+     "medio": 0.06620367222810164,
+     "mediano": 0.06163591668114332,
      "piu_frequente": 0.055,
-     "caso_brutto": 0.106769582028805
+     "caso_brutto": 0.10827776639301656
     },
     "episodi_10anni": {
-     "oltre_5": 1.0413,
-     "oltre_10": 0.076,
-     "p_almeno_uno_5": 0.7023,
-     "p_almeno_uno_10": 0.075
+     "oltre_5": 1.0598,
+     "oltre_10": 0.0819,
+     "p_almeno_uno_5": 0.7106,
+     "p_almeno_uno_10": 0.0808
     },
     "mesi_sotto_massimo": {
-     "quota": 0.5581141666666667,
-     "durata_media": 3.9379391100702574
+     "quota": 0.5662358333333334,
+     "durata_media": 4.019911634756996
     }
    },
    "S&P 500": {
@@ -120,90 +120,90 @@
   },
   "prudente": {
    "Tranquilla": {
-    "rend_annuo_netto": 0.03756024129157287,
-    "rend_annuo_lordo": 0.03938356035264656,
-    "volatilita": 0.03776328404028967,
-    "sharpe": 0.3598463170959227,
-    "sortino": 0.518733087034442,
-    "calmar": 0.5387867872079624,
-    "profit_factor": 2.2876782620728786,
-    "mesi_positivi": 0.6925833333333333,
-    "peggior_mese_tipico": -0.035917515342233086,
-    "peggior_mese_1su20": -0.05659491842747433,
-    "peggiori_12m_tipico": -0.051382977708226696,
+    "rend_annuo_netto": 0.034898159438968235,
+    "rend_annuo_lordo": 0.036460542155595244,
+    "volatilita": 0.03792298063819871,
+    "sharpe": 0.2838142660875664,
+    "sortino": 0.40365284512173216,
+    "calmar": 0.467096790648051,
+    "profit_factor": 2.174228247430052,
+    "mesi_positivi": 0.6871375,
+    "peggior_mese_tipico": -0.03660359242752831,
+    "peggior_mese_1su20": -0.059370792743413836,
+    "peggiori_12m_tipico": -0.05511088460419988,
     "calo": {
-     "medio": 0.08269599803902782,
-     "mediano": 0.07352407752372914,
+     "medio": 0.08786547784228965,
+     "mediano": 0.07868241459762942,
      "piu_frequente": 0.045,
-     "caso_brutto": 0.16052341411091126
+     "caso_brutto": 0.1677916498454479
     },
     "episodi_10anni": {
-     "oltre_5": 1.0115,
-     "oltre_10": 0.2915,
-     "p_almeno_uno_5": 0.769,
-     "p_almeno_uno_10": 0.2844
+     "oltre_5": 1.1186,
+     "oltre_10": 0.328,
+     "p_almeno_uno_5": 0.8126,
+     "p_almeno_uno_10": 0.319
     },
     "mesi_sotto_massimo": {
-     "quota": 0.5792883333333333,
-     "durata_media": 5.321136033070505
+     "quota": 0.6000141666666666,
+     "durata_media": 5.752698488846246
     }
    },
    "Equilibrata": {
-    "rend_annuo_netto": 0.03861495198098608,
-    "rend_annuo_lordo": 0.042298657115105054,
-    "volatilita": 0.04454410428684091,
-    "sharpe": 0.3764785711169002,
-    "sortino": 0.5442655287956321,
-    "calmar": 0.5071026261932063,
-    "profit_factor": 2.064092986797852,
-    "mesi_positivi": 0.6620158333333334,
-    "peggior_mese_tipico": -0.03917407610665097,
-    "peggior_mese_1su20": -0.05563194878130184,
-    "peggiori_12m_tipico": -0.0645128294759496,
+    "rend_annuo_netto": 0.036421216337358175,
+    "rend_annuo_lordo": 0.039929181566194516,
+    "volatilita": 0.044041886492125024,
+    "sharpe": 0.32804201866579136,
+    "sortino": 0.47006323972851,
+    "calmar": 0.46980903510175664,
+    "profit_factor": 2.007612534721989,
+    "mesi_positivi": 0.6592025,
+    "peggior_mese_tipico": -0.03920829614902355,
+    "peggior_mese_1su20": -0.05564616000606404,
+    "peggiori_12m_tipico": -0.064970852278114,
     "calo": {
-     "medio": 0.08924883789410246,
-     "mediano": 0.0808085655595619,
+     "medio": 0.0913121310664891,
+     "mediano": 0.08213924974699927,
      "piu_frequente": 0.055,
-     "caso_brutto": 0.16060491194704937
+     "caso_brutto": 0.166454505610807
     },
     "episodi_10anni": {
-     "oltre_5": 1.548,
-     "oltre_10": 0.3138,
-     "p_almeno_uno_5": 0.9214,
-     "p_almeno_uno_10": 0.3077
+     "oltre_5": 1.5292,
+     "oltre_10": 0.3519,
+     "p_almeno_uno_5": 0.9227,
+     "p_almeno_uno_10": 0.3412
     },
     "mesi_sotto_massimo": {
-     "quota": 0.6242116666666667,
-     "durata_media": 5.385114201311334
+     "quota": 0.6370391666666667,
+     "durata_media": 5.682055100521221
     }
    },
    "Crescita": {
-    "rend_annuo_netto": 0.034841746554919895,
-    "rend_annuo_lordo": 0.04178256113236023,
-    "volatilita": 0.05394462734508947,
-    "sharpe": 0.3123952961174166,
-    "sortino": 0.47978378833717134,
-    "calmar": 0.4622427927407581,
-    "profit_factor": 1.8084164253703472,
-    "mesi_positivi": 0.5912066666666667,
-    "peggior_mese_tipico": -0.0389849407494286,
-    "peggior_mese_1su20": -0.03919889964297296,
-    "peggiori_12m_tipico": -0.07050253511620386,
+    "rend_annuo_netto": 0.034002011949582744,
+    "rend_annuo_lordo": 0.04080279329164027,
+    "volatilita": 0.05396239066049191,
+    "sharpe": 0.2941403283570072,
+    "sortino": 0.4501829747997269,
+    "calmar": 0.4466752437495169,
+    "profit_factor": 1.7855734932520755,
+    "mesi_positivi": 0.5870475,
+    "peggior_mese_tipico": -0.03905545833250057,
+    "peggior_mese_1su20": -0.03927806524309707,
+    "peggiori_12m_tipico": -0.07132142732506885,
     "calo": {
-     "medio": 0.09625988635557556,
-     "mediano": 0.08943885708698601,
+     "medio": 0.09757298996241626,
+     "mediano": 0.09076540540432165,
      "piu_frequente": 0.075,
-     "caso_brutto": 0.164657735320385
+     "caso_brutto": 0.16694004175463148
     },
     "episodi_10anni": {
-     "oltre_5": 1.9528,
-     "oltre_10": 0.4531,
-     "p_almeno_uno_5": 0.9584,
-     "p_almeno_uno_10": 0.4141
+     "oltre_5": 1.957,
+     "oltre_10": 0.4645,
+     "p_almeno_uno_5": 0.9596,
+     "p_almeno_uno_10": 0.4238
     },
     "mesi_sotto_massimo": {
-     "quota": 0.7237825,
-     "durata_media": 7.141861418614186
+     "quota": 0.7304266666666667,
+     "durata_media": 7.29736907627189
     }
    },
    "S&P 500": {
@@ -238,90 +238,90 @@
   },
   "pessimista": {
    "Tranquilla": {
-    "rend_annuo_netto": 0.0354480851788872,
-    "rend_annuo_lordo": 0.036565506592041275,
-    "volatilita": 0.03738382475517286,
-    "sharpe": 0.29105314188538745,
-    "sortino": 0.4142663074321894,
-    "calmar": 0.48706252618054746,
-    "profit_factor": 2.196823454238329,
-    "mesi_positivi": 0.6871641666666667,
-    "peggior_mese_tipico": -0.0360369750372489,
-    "peggior_mese_1su20": -0.05690108294373364,
-    "peggiori_12m_tipico": -0.05328146467206335,
+    "rend_annuo_netto": 0.03309265637093195,
+    "rend_annuo_lordo": 0.03404725488623672,
+    "volatilita": 0.037661397619904634,
+    "sharpe": 0.22446658339268863,
+    "sortino": 0.31573835096209624,
+    "calmar": 0.4251279779214965,
+    "profit_factor": 2.0953173157268092,
+    "mesi_positivi": 0.6824575,
+    "peggior_mese_tipico": -0.03666263532424019,
+    "peggior_mese_1su20": -0.05965733295812792,
+    "peggiori_12m_tipico": -0.056951921852258836,
     "calo": {
-     "medio": 0.08472751634200903,
-     "mediano": 0.07565823615538148,
-     "piu_frequente": 0.045,
-     "caso_brutto": 0.16249229864912063
+     "medio": 0.08984977405239813,
+     "mediano": 0.07979133192501559,
+     "piu_frequente": 0.055,
+     "caso_brutto": 0.1706023330127191
     },
     "episodi_10anni": {
-     "oltre_5": 1.0406,
-     "oltre_10": 0.3085,
-     "p_almeno_uno_5": 0.785,
-     "p_almeno_uno_10": 0.3007
+     "oltre_5": 1.1616,
+     "oltre_10": 0.3472,
+     "p_almeno_uno_5": 0.8331,
+     "p_almeno_uno_10": 0.3363
     },
     "mesi_sotto_massimo": {
-     "quota": 0.5966383333333334,
-     "durata_media": 5.638074984247007
+     "quota": 0.6157708333333334,
+     "durata_media": 6.086651826201665
     }
    },
    "Equilibrata": {
-    "rend_annuo_netto": 0.034271484030111155,
-    "rend_annuo_lordo": 0.03657984323497554,
-    "volatilita": 0.043282662635358904,
-    "sharpe": 0.2574533817549205,
-    "sortino": 0.36643737248289276,
-    "calmar": 0.4257200488661762,
-    "profit_factor": 1.9246753655574382,
-    "mesi_positivi": 0.6518175,
-    "peggior_mese_tipico": -0.03900922715284272,
-    "peggior_mese_1su20": -0.0560310620793083,
-    "peggiori_12m_tipico": -0.06650319730559856,
+    "rend_annuo_netto": 0.03229164752264313,
+    "rend_annuo_lordo": 0.03448541154202567,
+    "volatilita": 0.04282442288442092,
+    "sharpe": 0.21219165073092766,
+    "sortino": 0.29928752916014545,
+    "calmar": 0.3930356899260711,
+    "profit_factor": 1.8727629304807079,
+    "mesi_positivi": 0.6490608333333333,
+    "peggior_mese_tipico": -0.039194195546973676,
+    "peggior_mese_1su20": -0.05602172643132575,
+    "peggiori_12m_tipico": -0.06707910757163732,
     "calo": {
-     "medio": 0.0922408572739176,
-     "mediano": 0.08344085721793426,
-     "piu_frequente": 0.065,
-     "caso_brutto": 0.16701491630920876
+     "medio": 0.09456802559192101,
+     "mediano": 0.08528171284495462,
+     "piu_frequente": 0.075,
+     "caso_brutto": 0.17232046124811326
     },
     "episodi_10anni": {
-     "oltre_5": 1.542,
-     "oltre_10": 0.3421,
-     "p_almeno_uno_5": 0.9306,
-     "p_almeno_uno_10": 0.3354
+     "oltre_5": 1.539,
+     "oltre_10": 0.3825,
+     "p_almeno_uno_5": 0.9329,
+     "p_almeno_uno_10": 0.3703
     },
     "mesi_sotto_massimo": {
-     "quota": 0.6545358333333333,
-     "durata_media": 5.990594172975453
+     "quota": 0.6674691666666667,
+     "durata_media": 6.302075933380693
     }
    },
    "Crescita": {
-    "rend_annuo_netto": 0.0268412411446729,
-    "rend_annuo_lordo": 0.03240001096579703,
-    "volatilita": 0.05378862918298258,
-    "sharpe": 0.14403346676645754,
-    "sortino": 0.21328865170538636,
-    "calmar": 0.3165340897136462,
-    "profit_factor": 1.5988415446315674,
+    "rend_annuo_netto": 0.026015793072067916,
+    "rend_annuo_lordo": 0.031425653820211896,
+    "volatilita": 0.053807104857594476,
+    "sharpe": 0.1259043931660333,
+    "sortino": 0.18549080455824327,
+    "calmar": 0.3027814633835153,
+    "profit_factor": 1.5776842930562496,
     "mesi_positivi": 0.5578016666666666,
-    "peggior_mese_tipico": -0.039765916413729174,
-    "peggior_mese_1su20": -0.03998327132590551,
-    "peggiori_12m_tipico": -0.07880685443470792,
+    "peggior_mese_tipico": -0.0398369015665353,
+    "peggior_mese_1su20": -0.04006268816437397,
+    "peggiori_12m_tipico": -0.07968524422009882,
     "calo": {
-     "medio": 0.10962339602564272,
-     "mediano": 0.1027938280382481,
+     "medio": 0.11123609212102997,
+     "mediano": 0.10445885612518774,
      "piu_frequente": 0.075,
-     "caso_brutto": 0.19075422844014212
+     "caso_brutto": 0.194063510864937
     },
     "episodi_10anni": {
-     "oltre_5": 2.0757,
-     "oltre_10": 0.5806,
-     "p_almeno_uno_5": 0.979,
-     "p_almeno_uno_10": 0.5207
+     "oltre_5": 2.0675,
+     "oltre_10": 0.5996,
+     "p_almeno_uno_5": 0.9801,
+     "p_almeno_uno_10": 0.5361
     },
     "mesi_sotto_massimo": {
-     "quota": 0.7746225,
-     "durata_media": 8.767942808766813
+     "quota": 0.7782325,
+     "durata_media": 8.9756565075714
     }
    },
    "S&P 500": {
@@ -356,22 +356,22 @@
   },
   "storia": {
    "Tranquilla": {
-    "rend_annuo_netto": 0.035146119069142445,
-    "rend_annuo_lordo": 0.03889703117470367,
-    "volatilita": 0.06682830478387351,
-    "sharpe": 0.4312362998757212,
-    "sortino": 0.6160780469288458,
-    "calmar": 0.15817994934983148,
-    "profit_factor": 1.5990364733930378,
-    "mesi_positivi": 0.6333333333333333,
-    "peggior_mese_tipico": -0.06383128244455927,
-    "peggior_mese_1su20": -0.06383128244455927,
-    "peggiori_12m_tipico": -0.22992298237406494,
+    "rend_annuo_netto": 0.03344328294306376,
+    "rend_annuo_lordo": 0.037014428194739324,
+    "volatilita": 0.06754427164153168,
+    "sharpe": 0.40044344756855876,
+    "sortino": 0.5692597146289334,
+    "calmar": 0.14762445465977717,
+    "profit_factor": 1.5603661134033615,
+    "mesi_positivi": 0.6291666666666667,
+    "peggior_mese_tipico": -0.06398936550351808,
+    "peggior_mese_1su20": -0.06398936550351808,
+    "peggiori_12m_tipico": -0.23368147461641642,
     "calo": {
-     "medio": 0.24590367701205174,
-     "mediano": 0.24590367701205174,
-     "piu_frequente": 0.245,
-     "caso_brutto": 0.24590367701205174
+     "medio": 0.2507337167141085,
+     "mediano": 0.2507337167141085,
+     "piu_frequente": 0.255,
+     "caso_brutto": 0.2507337167141085
     },
     "episodi_10anni": {
      "oltre_5": 1.0,
@@ -380,27 +380,27 @@
      "p_almeno_uno_10": 1.0
     },
     "mesi_sotto_massimo": {
-     "quota": 0.7541666666666667,
-     "durata_media": 10.647058823529411
+     "quota": 0.75,
+     "durata_media": 11.25
     }
    },
    "Equilibrata": {
-    "rend_annuo_netto": 0.04614999779380757,
-    "rend_annuo_lordo": 0.051187965656887435,
-    "volatilita": 0.06482677536324748,
-    "sharpe": 0.6245964019374779,
-    "sortino": 0.9254140171849305,
-    "calmar": 0.23952718310316187,
-    "profit_factor": 1.8435927968199117,
-    "mesi_positivi": 0.6416666666666667,
-    "peggior_mese_tipico": -0.06385382214152957,
-    "peggior_mese_1su20": -0.06385382214152957,
-    "peggiori_12m_tipico": -0.2062084674120973,
+    "rend_annuo_netto": 0.04472568372888319,
+    "rend_annuo_lordo": 0.04958743147712852,
+    "volatilita": 0.06482404790986382,
+    "sharpe": 0.6010197536203405,
+    "sortino": 0.885959260669371,
+    "calmar": 0.22753141319687378,
+    "profit_factor": 1.8129209750231596,
+    "mesi_positivi": 0.6458333333333334,
+    "peggior_mese_tipico": -0.06318183496215957,
+    "peggior_mese_1su20": -0.06318183496215957,
+    "peggiori_12m_tipico": -0.2080040001654545,
     "calo": {
-     "medio": 0.2137042025615995,
-     "mediano": 0.2137042025615995,
+     "medio": 0.21793663907946859,
+     "mediano": 0.21793663907946859,
      "piu_frequente": 0.215,
-     "caso_brutto": 0.2137042025615995
+     "caso_brutto": 0.21793663907946859
     },
     "episodi_10anni": {
      "oltre_5": 1.5,
@@ -409,8 +409,8 @@
      "p_almeno_uno_10": 1.0
     },
     "mesi_sotto_massimo": {
-     "quota": 0.6875,
-     "durata_media": 6.346153846153846
+     "quota": 0.7083333333333334,
+     "durata_media": 6.8
     }
    },
    "Crescita": {
@@ -476,50 +476,50 @@
  "B": {
   "base": {
    "Tranquilla": {
-    "perdita_da_btp_media": -0.06887499484879941,
-    "perdita_da_rischio_media": -0.00788514091991492,
-    "btp_causa_principale": 0.89,
-    "mesi_dall_inizio_mediana": 30.0,
-    "calo_nei_primi_3_anni": 0.591
+    "perdita_da_btp_media": -0.07818312360795747,
+    "perdita_da_rischio_media": -0.0036985694930312973,
+    "btp_causa_principale": 0.9406,
+    "mesi_dall_inizio_mediana": 29.0,
+    "calo_nei_primi_3_anni": 0.6079
    },
    "Equilibrata": {
-    "perdita_da_btp_media": -0.03257490507838227,
-    "perdita_da_rischio_media": -0.049425061504603914,
-    "btp_causa_principale": 0.4067,
-    "mesi_dall_inizio_mediana": 53.0,
-    "calo_nei_primi_3_anni": 0.37
+    "perdita_da_btp_media": -0.04002366721305975,
+    "perdita_da_rischio_media": -0.0433308823994011,
+    "btp_causa_principale": 0.4824,
+    "mesi_dall_inizio_mediana": 48.0,
+    "calo_nei_primi_3_anni": 0.3971
    }
   },
   "prudente": {
    "Tranquilla": {
-    "perdita_da_btp_media": -0.07315380307334969,
-    "perdita_da_rischio_media": -0.009542194965678123,
-    "btp_causa_principale": 0.9318,
+    "perdita_da_btp_media": -0.08154973074980636,
+    "perdita_da_rischio_media": -0.006315747092483281,
+    "btp_causa_principale": 0.9648,
     "mesi_dall_inizio_mediana": 30.0,
-    "calo_nei_primi_3_anni": 0.5859
+    "calo_nei_primi_3_anni": 0.5876
    },
    "Equilibrata": {
-    "perdita_da_btp_media": -0.039345926878328136,
-    "perdita_da_rischio_media": -0.04990291101577433,
-    "btp_causa_principale": 0.4588,
-    "mesi_dall_inizio_mediana": 46.0,
-    "calo_nei_primi_3_anni": 0.4164
+    "perdita_da_btp_media": -0.047554655979181015,
+    "perdita_da_rischio_media": -0.04375747508730807,
+    "btp_causa_principale": 0.5372,
+    "mesi_dall_inizio_mediana": 44.0,
+    "calo_nei_primi_3_anni": 0.4297
    }
   },
   "pessimista": {
    "Tranquilla": {
-    "perdita_da_btp_media": -0.07413829493388284,
-    "perdita_da_rischio_media": -0.010589221408126192,
-    "btp_causa_principale": 0.9388,
+    "perdita_da_btp_media": -0.0823633922666455,
+    "perdita_da_rischio_media": -0.00748638178575263,
+    "btp_causa_principale": 0.9704,
     "mesi_dall_inizio_mediana": 31.0,
-    "calo_nei_primi_3_anni": 0.5817
+    "calo_nei_primi_3_anni": 0.5793
    },
    "Equilibrata": {
-    "perdita_da_btp_media": -0.041493726878323756,
-    "perdita_da_rischio_media": -0.05074713039559385,
-    "btp_causa_principale": 0.47,
-    "mesi_dall_inizio_mediana": 44.0,
-    "calo_nei_primi_3_anni": 0.4235
+    "perdita_da_btp_media": -0.04986779770159862,
+    "perdita_da_rischio_media": -0.04470022789032239,
+    "btp_causa_principale": 0.5518,
+    "mesi_dall_inizio_mediana": 42.0,
+    "calo_nei_primi_3_anni": 0.4375
    }
   },
   "storia": {
@@ -528,60 +528,60 @@
      "inizio": "2010-11",
      "fondo": "2011-11",
      "recupero": "2012-09",
-     "calo": 0.1427,
+     "calo": 0.1487,
      "contributi": {
-      "BTP": -0.1518,
-      "AZ": 0.0011,
-      "INNOV": 0.0031,
-      "ORO": 0.0115
+      "BTP": -0.1558,
+      "AZ": 0.001,
+      "INNOV": 0.0026,
+      "ORO": 0.0096
      }
     },
     {
      "inizio": "2015-04",
      "fondo": "2015-06",
      "recupero": "2016-07",
-     "calo": 0.0701,
+     "calo": 0.0711,
      "contributi": {
-      "BTP": -0.0653,
-      "AZ": -0.0018,
-      "INNOV": -0.0014,
-      "ORO": -0.0012
+      "BTP": -0.0669,
+      "AZ": -0.0015,
+      "INNOV": -0.0011,
+      "ORO": -0.001
      }
     },
     {
      "inizio": "2016-09",
      "fondo": "2018-10",
      "recupero": "2019-07",
-     "calo": 0.114,
+     "calo": 0.1205,
      "contributi": {
-      "BTP": -0.1264,
-      "AZ": 0.0146,
-      "INNOV": 0.0178,
-      "ORO": -0.0037
+      "BTP": -0.1297,
+      "AZ": 0.0122,
+      "INNOV": 0.0149,
+      "ORO": -0.0031
      }
     },
     {
      "inizio": "2019-10",
      "fondo": "2020-04",
      "recupero": "2020-08",
-     "calo": 0.0638,
+     "calo": 0.0658,
      "contributi": {
-      "BTP": -0.0639,
-      "AZ": -0.004,
-      "INNOV": 0.0042,
-      "ORO": 0.0038
+      "BTP": -0.0656,
+      "AZ": -0.0033,
+      "INNOV": 0.0035,
+      "ORO": 0.0032
      }
     },
     {
      "inizio": "2021-09",
      "fondo": "2022-10",
      "recupero": "non ancora",
-     "calo": 0.2459,
+     "calo": 0.2507,
      "contributi": {
-      "BTP": -0.2347,
-      "AZ": -0.002,
-      "INNOV": -0.0044,
-      "ORO": 0.0038
+      "BTP": -0.2408,
+      "AZ": -0.0017,
+      "INNOV": -0.0037,
+      "ORO": 0.0032
      }
     }
    ],
@@ -589,73 +589,85 @@
     {
      "inizio": "2007-11",
      "fondo": "2008-06",
-     "recupero": "2009-07",
-     "calo": 0.0549,
+     "recupero": "2009-04",
+     "calo": 0.0521,
      "contributi": {
-      "BTP": -0.0072,
-      "AZ": -0.0303,
-      "INNOV": -0.0174,
-      "ORO": 0.0057
+      "BTP": -0.0074,
+      "AZ": -0.0283,
+      "INNOV": -0.0162,
+      "ORO": 0.0054
      }
     },
     {
      "inizio": "2010-11",
      "fondo": "2011-11",
-     "recupero": "2012-02",
-     "calo": 0.1033,
+     "recupero": "2012-03",
+     "calo": 0.1084,
      "contributi": {
-      "BTP": -0.1265,
-      "AZ": 0.0024,
-      "INNOV": 0.0063,
-      "ORO": 0.0237
+      "BTP": -0.1298,
+      "AZ": 0.0022,
+      "INNOV": 0.0059,
+      "ORO": 0.0221
      }
     },
     {
      "inizio": "2015-04",
-     "fondo": "2015-09",
+     "fondo": "2015-06",
      "recupero": "2016-07",
-     "calo": 0.0647,
+     "calo": 0.0645,
      "contributi": {
-      "BTP": -0.0343,
-      "AZ": -0.0159,
-      "INNOV": -0.0062,
-      "ORO": -0.0057
+      "BTP": -0.0558,
+      "AZ": -0.0035,
+      "INNOV": -0.0026,
+      "ORO": -0.0023
+     }
+    },
+    {
+     "inizio": "2016-09",
+     "fondo": "2017-03",
+     "recupero": "2017-11",
+     "calo": 0.0506,
+     "contributi": {
+      "BTP": -0.0709,
+      "AZ": 0.0186,
+      "INNOV": 0.013,
+      "ORO": -0.0028
      }
     },
     {
      "inizio": "2018-05",
      "fondo": "2018-10",
-     "recupero": "2019-04",
-     "calo": 0.0813,
+     "recupero": "2019-06",
+     "calo": 0.0844,
      "contributi": {
-      "BTP": -0.0909,
-      "AZ": 0.0034,
-      "INNOV": 0.0095,
-      "ORO": -0.0021
+      "BTP": -0.0932,
+      "AZ": 0.0032,
+      "INNOV": 0.0088,
+      "ORO": -0.002
      }
     },
     {
      "inizio": "2020-03",
      "fondo": "2020-03",
      "recupero": "2020-07",
-     "calo": 0.0639,
+     "calo": 0.0632,
      "contributi": {
-      "BTP": -0.0386,
-      "AZ": -0.0193,
-      "INNOV": -0.0069,
+      "BTP": -0.0396,
+      "AZ": -0.018,
+      "INNOV": -0.0065,
       "ORO": -0.0003
      }
     },
     {
      "inizio": "2021-09",
      "fondo": "2022-10",
-     "recupero": "2024-12",
-     "calo": 0.2137,
+     "recupero": "2025-09",
+     "calo": 0.2179,
      "contributi": {
-      "BTP": -0.1956,
-      "AZ": -0.0041,
-      "INNOV": -0.009,
-      "ORO": 0.0079
+      "BTP": -0.2006,
+      "AZ": -0.0038,
+      "INNOV": -0.0084,
+      "ORO": 0.0074
      }
     }
    ],
