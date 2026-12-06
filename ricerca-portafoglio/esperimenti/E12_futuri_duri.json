@@ -1,0 +1,780 @@
+{
+ "btp_quota": 0.73827980804725,
+ "futuri": {
+  "pessimista": {
+   "AZ": 0.04,
+   "INNOV": 0.04,
+   "ORO": 0.02
+  },
+  "decennio_perduto": {
+   "AZ": 0.0,
+   "INNOV": -0.03,
+   "ORO": 0.0
+  },
+  "disastro": {
+   "AZ": -0.04,
+   "INNOV": -0.08,
+   "ORO": -0.03
+  }
+ },
+ "inflazioni": [
+  "2%",
+  "3,5%",
+  "4,5%",
+  "6%"
+ ],
+ "regole": {
+  "pessimista": {
+   "R0": {
+    "normale": {
+     "calo_tipico": 0.087898765257378,
+     "calo_1su20": 0.1720617938402605,
+     "calo_peggiore": 0.31304713496601444,
+     "p_calo_15": 0.1104,
+     "p_sotto_250k_dopo_3_anni": 0.191,
+     "p_sotto_250k_mai": 0.7158
+    },
+    "nervoso": {
+     "calo_tipico": 0.12121923575711424,
+     "calo_1su20": 0.23795745111800326,
+     "calo_peggiore": 0.40372564662394406,
+     "p_calo_15": 0.3344,
+     "p_sotto_250k_dopo_3_anni": 0.2728,
+     "p_sotto_250k_mai": 0.7587
+    },
+    "finale": {
+     "5": 305791,
+     "50": 342985,
+     "95": 398598
+    },
+    "finale_minimo": 282342,
+    "p400": 0.0468,
+    "oggi_tipico": {
+     "2%": 281367,
+     "3,5%": 243148,
+     "4,5%": 220858,
+     "6%": 191521
+    },
+    "oggi_1su20": {
+     "2%": 250855,
+     "3,5%": 216781,
+     "4,5%": 196907,
+     "6%": 170752
+    },
+    "p_perde_potere": {
+     "2%": 0.0446,
+     "3,5%": 0.6344,
+     "4,5%": 0.9151,
+     "6%": 0.9965
+    },
+    "p_sotto_solo_btp": 0.5754,
+    "tasse_pagate": 0,
+    "ribilanciamenti_medi": 0.0
+   },
+   "R1": {
+    "normale": {
+     "calo_tipico": 0.08608993616901717,
+     "calo_1su20": 0.1718719799642917,
+     "calo_peggiore": 0.3216643968773101,
+     "p_calo_15": 0.1078,
+     "p_sotto_250k_dopo_3_anni": 0.1921,
+     "p_sotto_250k_mai": 0.716
+    },
+    "nervoso": {
+     "calo_tipico": 0.11990189939957735,
+     "calo_1su20": 0.2379798160708737,
+     "calo_peggiore": 0.4133892329151083,
+     "p_calo_15": 0.3283,
+     "p_sotto_250k_dopo_3_anni": 0.2746,
+     "p_sotto_250k_mai": 0.7595
+    },
+    "finale": {
+     "5": 305789,
+     "50": 343472,
+     "95": 394219
+    },
+    "finale_minimo": 277588,
+    "p400": 0.0369,
+    "oggi_tipico": {
+     "2%": 281767,
+     "3,5%": 243494,
+     "4,5%": 221171,
+     "6%": 191793
+    },
+    "oggi_1su20": {
+     "2%": 250854,
+     "3,5%": 216780,
+     "4,5%": 196906,
+     "6%": 170751
+    },
+    "p_perde_potere": {
+     "2%": 0.0448,
+     "3,5%": 0.6365,
+     "4,5%": 0.9282,
+     "6%": 0.9982
+    },
+    "p_sotto_solo_btp": 0.572,
+    "tasse_pagate": 1686,
+    "ribilanciamenti_medi": 9.0
+   },
+   "R2": {
+    "normale": {
+     "calo_tipico": 0.08676012559250768,
+     "calo_1su20": 0.17191283311352723,
+     "calo_peggiore": 0.3220051761558922,
+     "p_calo_15": 0.1093,
+     "p_sotto_250k_dopo_3_anni": 0.1936,
+     "p_sotto_250k_mai": 0.7167
+    },
+    "nervoso": {
+     "calo_tipico": 0.12037154265348665,
+     "calo_1su20": 0.2376634856774812,
+     "calo_peggiore": 0.41395085214501925,
+     "p_calo_15": 0.3319,
+     "p_sotto_250k_dopo_3_anni": 0.2743,
+     "p_sotto_250k_mai": 0.7579
+    },
+    "finale": {
+     "5": 305496,
+     "50": 343722,
+     "95": 395557
+    },
+    "finale_minimo": 277139,
+    "p400": 0.0391,
+    "oggi_tipico": {
+     "2%": 281971,
+     "3,5%": 243671,
+     "4,5%": 221332,
+     "6%": 191932
+    },
+    "oggi_1su20": {
+     "2%": 250613,
+     "3,5%": 216572,
+     "4,5%": 196717,
+     "6%": 170587
+    },
+    "p_perde_potere": {
+     "2%": 0.0459,
+     "3,5%": 0.6278,
+     "4,5%": 0.9233,
+     "6%": 0.998
+    },
+    "p_sotto_solo_btp": 0.5645,
+    "tasse_pagate": 1827,
+    "ribilanciamenti_medi": 5.7543
+   },
+   "R3": {
+    "normale": {
+     "calo_tipico": 0.08695929320200185,
+     "calo_1su20": 0.1718719799642917,
+     "calo_peggiore": 0.32000249857257135,
+     "p_calo_15": 0.107,
+     "p_sotto_250k_dopo_3_anni": 0.1915,
+     "p_sotto_250k_mai": 0.7158
+    },
+    "nervoso": {
+     "calo_tipico": 0.12034739124819854,
+     "calo_1su20": 0.2379798160708737,
+     "calo_peggiore": 0.4111954519253598,
+     "p_calo_15": 0.329,
+     "p_sotto_250k_dopo_3_anni": 0.2735,
+     "p_sotto_250k_mai": 0.7592
+    },
+    "finale": {
+     "5": 305671,
+     "50": 343128,
+     "95": 396847
+    },
+    "finale_minimo": 280076,
+    "p400": 0.0421,
+    "oggi_tipico": {
+     "2%": 281485,
+     "3,5%": 243250,
+     "4,5%": 220950,
+     "6%": 191601
+    },
+    "oggi_1su20": {
+     "2%": 250756,
+     "3,5%": 216696,
+     "4,5%": 196830,
+     "6%": 170685
+    },
+    "p_perde_potere": {
+     "2%": 0.0452,
+     "3,5%": 0.6318,
+     "4,5%": 0.9236,
+     "6%": 0.9976
+    },
+    "p_sotto_solo_btp": 0.5749,
+    "tasse_pagate": 334,
+    "ribilanciamenti_medi": 3.0
+   }
+  },
+  "decennio_perduto": {
+   "R0": {
+    "normale": {
+     "calo_tipico": 0.09381043344120998,
+     "calo_1su20": 0.1829000280822465,
+     "calo_peggiore": 0.3289755109575413,
+     "p_calo_15": 0.1462,
+     "p_sotto_250k_dopo_3_anni": 0.293,
+     "p_sotto_250k_mai": 0.7679
+    },
+    "nervoso": {
+     "calo_tipico": 0.1332060623342255,
+     "calo_1su20": 0.2508602685283175,
+     "calo_peggiore": 0.4199622942779929,
+     "p_calo_15": 0.4069,
+     "p_sotto_250k_dopo_3_anni": 0.3784,
+     "p_sotto_250k_mai": 0.8009
+    },
+    "finale": {
+     "5": 290822,
+     "50": 317784,
+     "95": 354230
+    },
+    "finale_minimo": 274430,
+    "p400": 0.0004,
+    "oggi_tipico": {
+     "2%": 260694,
+     "3,5%": 225283,
+     "4,5%": 204630,
+     "6%": 177449
+    },
+    "oggi_1su20": {
+     "2%": 238575,
+     "3,5%": 206169,
+     "4,5%": 187268,
+     "6%": 162393
+    },
+    "p_perde_potere": {
+     "2%": 0.245,
+     "3,5%": 0.9435,
+     "4,5%": 0.9975,
+     "6%": 1.0
+    },
+    "p_sotto_solo_btp": 0.9183,
+    "tasse_pagate": 0,
+    "ribilanciamenti_medi": 0.0
+   },
+   "R1": {
+    "normale": {
+     "calo_tipico": 0.09372674264580061,
+     "calo_1su20": 0.18395792636298036,
+     "calo_peggiore": 0.3396404788528866,
+     "p_calo_15": 0.1492,
+     "p_sotto_250k_dopo_3_anni": 0.2981,
+     "p_sotto_250k_mai": 0.7691
+    },
+    "nervoso": {
+     "calo_tipico": 0.1334216071769378,
+     "calo_1su20": 0.25240199928193546,
+     "calo_peggiore": 0.43094131799253377,
+     "p_calo_15": 0.4081,
+     "p_sotto_250k_dopo_3_anni": 0.383,
+     "p_sotto_250k_mai": 0.8017
+    },
+    "finale": {
+     "5": 289403,
+     "50": 317661,
+     "95": 353119
+    },
+    "finale_minimo": 270754,
+    "p400": 0.0004,
+    "oggi_tipico": {
+     "2%": 260593,
+     "3,5%": 225196,
+     "4,5%": 204551,
+     "6%": 177380
+    },
+    "oggi_1su20": {
+     "2%": 237412,
+     "3,5%": 205164,
+     "4,5%": 186355,
+     "6%": 161601
+    },
+    "p_perde_potere": {
+     "2%": 0.2517,
+     "3,5%": 0.9472,
+     "4,5%": 0.9981,
+     "6%": 1.0
+    },
+    "p_sotto_solo_btp": 0.924,
+    "tasse_pagate": 832,
+    "ribilanciamenti_medi": 9.0
+   },
+   "R2": {
+    "normale": {
+     "calo_tipico": 0.09458799947114316,
+     "calo_1su20": 0.18431097365957974,
+     "calo_peggiore": 0.3393664717589461,
+     "p_calo_15": 0.1512,
+     "p_sotto_250k_dopo_3_anni": 0.2978,
+     "p_sotto_250k_mai": 0.7686
+    },
+    "nervoso": {
+     "calo_tipico": 0.133746520147218,
+     "calo_1su20": 0.2523471784344893,
+     "calo_peggiore": 0.4310854805826123,
+     "p_calo_15": 0.4112,
+     "p_sotto_250k_dopo_3_anni": 0.3821,
+     "p_sotto_250k_mai": 0.8013
+    },
+    "finale": {
+     "5": 289135,
+     "50": 317818,
+     "95": 353956
+    },
+    "finale_minimo": 270334,
+    "p400": 0.0004,
+    "oggi_tipico": {
+     "2%": 260721,
+     "3,5%": 225307,
+     "4,5%": 204652,
+     "6%": 177468
+    },
+    "oggi_1su20": {
+     "2%": 237191,
+     "3,5%": 204973,
+     "4,5%": 186182,
+     "6%": 161451
+    },
+    "p_perde_potere": {
+     "2%": 0.2496,
+     "3,5%": 0.9437,
+     "4,5%": 0.9977,
+     "6%": 1.0
+    },
+    "p_sotto_solo_btp": 0.9189,
+    "tasse_pagate": 916,
+    "ribilanciamenti_medi": 5.7627
+   },
+   "R3": {
+    "normale": {
+     "calo_tipico": 0.09372043659370194,
+     "calo_1su20": 0.1833848302368011,
+     "calo_peggiore": 0.33794354875982835,
+     "p_calo_15": 0.1464,
+     "p_sotto_250k_dopo_3_anni": 0.2957,
+     "p_sotto_250k_mai": 0.7682
+    },
+    "nervoso": {
+     "calo_tipico": 0.1332093218468811,
+     "calo_1su20": 0.251800054622787,
+     "calo_peggiore": 0.42902311488087086,
+     "p_calo_15": 0.4055,
+     "p_sotto_250k_dopo_3_anni": 0.3811,
+     "p_sotto_250k_mai": 0.8013
+    },
+    "finale": {
+     "5": 290193,
+     "50": 317741,
+     "95": 353833
+    },
+    "finale_minimo": 272777,
+    "p400": 0.0003,
+    "oggi_tipico": {
+     "2%": 260659,
+     "3,5%": 225253,
+     "4,5%": 204602,
+     "6%": 177425
+    },
+    "oggi_1su20": {
+     "2%": 238059,
+     "3,5%": 205723,
+     "4,5%": 186863,
+     "6%": 162042
+    },
+    "p_perde_potere": {
+     "2%": 0.2481,
+     "3,5%": 0.9455,
+     "4,5%": 0.998,
+     "6%": 1.0
+    },
+    "p_sotto_solo_btp": 0.9223,
+    "tasse_pagate": 220,
+    "ribilanciamenti_medi": 3.0
+   }
+  },
+  "disastro": {
+   "R0": {
+    "normale": {
+     "calo_tipico": 0.10247581520938015,
+     "calo_1su20": 0.1950008353336789,
+     "calo_peggiore": 0.34369983950446137,
+     "p_calo_15": 0.193,
+     "p_sotto_250k_dopo_3_anni": 0.4148,
+     "p_sotto_250k_mai": 0.8193
+    },
+    "nervoso": {
+     "calo_tipico": 0.1460036767566827,
+     "calo_1su20": 0.26556831943824344,
+     "calo_peggiore": 0.4352535053412008,
+     "p_calo_15": 0.4766,
+     "p_sotto_250k_dopo_3_anni": 0.4865,
+     "p_sotto_250k_mai": 0.8442
+    },
+    "finale": {
+     "5": 280093,
+     "50": 298556,
+     "95": 326262
+    },
+    "finale_minimo": 268917,
+    "p400": 0.0,
+    "oggi_tipico": {
+     "2%": 244920,
+     "3,5%": 211652,
+     "4,5%": 192248,
+     "6%": 166712
+    },
+    "oggi_1su20": {
+     "2%": 229774,
+     "3,5%": 198563,
+     "4,5%": 180359,
+     "6%": 156402
+    },
+    "p_perde_potere": {
+     "2%": 0.6572,
+     "3,5%": 0.9988,
+     "4,5%": 1.0,
+     "6%": 1.0
+    },
+    "p_sotto_solo_btp": 0.9969,
+    "tasse_pagate": 0,
+    "ribilanciamenti_medi": 0.0
+   },
+   "R1": {
+    "normale": {
+     "calo_tipico": 0.10303667730035854,
+     "calo_1su20": 0.19694970724740873,
+     "calo_peggiore": 0.35401045427476063,
+     "p_calo_15": 0.1982,
+     "p_sotto_250k_dopo_3_anni": 0.4196,
+     "p_sotto_250k_mai": 0.8199
+    },
+    "nervoso": {
+     "calo_tipico": 0.14699965854816088,
+     "calo_1su20": 0.26751729451136713,
+     "calo_peggiore": 0.44556540011995616,
+     "p_calo_15": 0.482,
+     "p_sotto_250k_dopo_3_anni": 0.4915,
+     "p_sotto_250k_mai": 0.8449
+    },
+    "finale": {
+     "5": 278750,
+     "50": 298015,
+     "95": 325574
+    },
+    "finale_minimo": 266176,
+    "p400": 0.0,
+    "oggi_tipico": {
+     "2%": 244476,
+     "3,5%": 211268,
+     "4,5%": 191900,
+     "6%": 166410
+    },
+    "oggi_1su20": {
+     "2%": 228672,
+     "3,5%": 197611,
+     "4,5%": 179495,
+     "6%": 155653
+    },
+    "p_perde_potere": {
+     "2%": 0.6688,
+     "3,5%": 0.9989,
+     "4,5%": 1.0,
+     "6%": 1.0
+    },
+    "p_sotto_solo_btp": 0.9978,
+    "tasse_pagate": 360,
+    "ribilanciamenti_medi": 9.0
+   },
+   "R2": {
+    "normale": {
+     "calo_tipico": 0.10343792863568413,
+     "calo_1su20": 0.19721750738188373,
+     "calo_peggiore": 0.35430512240895595,
+     "p_calo_15": 0.2,
+     "p_sotto_250k_dopo_3_anni": 0.4194,
+     "p_sotto_250k_mai": 0.8227
+    },
+    "nervoso": {
+     "calo_tipico": 0.1470639578716651,
+     "calo_1su20": 0.26796415372952137,
+     "calo_peggiore": 0.4462845946991134,
+     "p_calo_15": 0.4834,
+     "p_sotto_250k_dopo_3_anni": 0.4892,
+     "p_sotto_250k_mai": 0.8441
+    },
+    "finale": {
+     "5": 278552,
+     "50": 298115,
+     "95": 326031
+    },
+    "finale_minimo": 265899,
+    "p400": 0.0,
+    "oggi_tipico": {
+     "2%": 244558,
+     "3,5%": 211339,
+     "4,5%": 191964,
+     "6%": 166466
+    },
+    "oggi_1su20": {
+     "2%": 228510,
+     "3,5%": 197471,
+     "4,5%": 179368,
+     "6%": 155542
+    },
+    "p_perde_potere": {
+     "2%": 0.6628,
+     "3,5%": 0.9988,
+     "4,5%": 1.0,
+     "6%": 1.0
+    },
+    "p_sotto_solo_btp": 0.9975,
+    "tasse_pagate": 424,
+    "ribilanciamenti_medi": 5.8987
+   },
+   "R3": {
+    "normale": {
+     "calo_tipico": 0.10271585543029171,
+     "calo_1su20": 0.19694844468677108,
+     "calo_peggiore": 0.35254259689666934,
+     "p_calo_15": 0.1959,
+     "p_sotto_250k_dopo_3_anni": 0.4179,
+     "p_sotto_250k_mai": 0.8195
+    },
+    "nervoso": {
+     "calo_tipico": 0.14630983940963788,
+     "calo_1su20": 0.2667694484937809,
+     "calo_peggiore": 0.4442518571972217,
+     "p_calo_15": 0.4796,
+     "p_sotto_250k_dopo_3_anni": 0.4901,
+     "p_sotto_250k_mai": 0.8445
+    },
+    "finale": {
+     "5": 279477,
+     "50": 298296,
+     "95": 325963
+    },
+    "finale_minimo": 267542,
+    "p400": 0.0,
+    "oggi_tipico": {
+     "2%": 244707,
+     "3,5%": 211468,
+     "4,5%": 192081,
+     "6%": 166567
+    },
+    "oggi_1su20": {
+     "2%": 229268,
+     "3,5%": 198126,
+     "4,5%": 179963,
+     "6%": 156058
+    },
+    "p_perde_potere": {
+     "2%": 0.6648,
+     "3,5%": 0.9987,
+     "4,5%": 1.0,
+     "6%": 1.0
+    },
+    "p_sotto_solo_btp": 0.9974,
+    "tasse_pagate": 135,
+    "ribilanciamenti_medi": 3.0
+   }
+  }
+ },
+ "criterio": {
+  "R0": {
+   "dettaglio": {
+    "pessimista": {
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "decennio_perduto": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "disastro": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    }
+   },
+   "sostituisce_R1": false
+  },
+  "R2": {
+   "dettaglio": {
+    "pessimista": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "decennio_perduto": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "disastro": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    }
+   },
+   "sostituisce_R1": true
+  },
+  "R3": {
+   "dettaglio": {
+    "pessimista": {
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "decennio_perduto": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    },
+    "disastro": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true
+    }
+   },
+   "sostituisce_R1": false
+  },
+  "paracadute_regge": true,
+  "calo_nervoso_oltre_20": {
+   "pessimista": true,
+   "decennio_perduto": true,
+   "disastro": true
+  }
+ },
+ "solo_btp": {
+  "normale": {
+   "finale": 348271,
+   "calo_1su20": 0.17746971057660083,
+   "calo_peggiore": 0.3083404610001519,
+   "p_sotto_250k_dopo_3_anni": 0.1819
+  },
+  "nervoso": {
+   "finale": 348271,
+   "calo_1su20": 0.2713244960958283,
+   "calo_peggiore": 0.43669027550371664,
+   "p_sotto_250k_dopo_3_anni": 0.3087
+  },
+  "oggi": {
+   "2%": 285703,
+   "3,5%": 246896,
+   "4,5%": 224261,
+   "6%": 194473
+  }
+ },
+ "sp500": {
+  "pessimista": {
+   "finale": {
+    "5": 157114,
+    "50": 338691,
+    "95": 623529
+   },
+   "calo_tipico": 0.3471493325233288,
+   "calo_1su20": 0.5891272473485816,
+   "p_sotto_250k_fine": 0.2179,
+   "oggi_tipico_3_5": 240104
+  },
+  "decennio_perduto": {
+   "finale": {
+    "5": 105838,
+    "50": 249876,
+    "95": 443282
+   },
+   "calo_tipico": 0.39867017588376025,
+   "calo_1su20": 0.6744507492195192,
+   "p_sotto_250k_fine": 0.5009,
+   "oggi_tipico_3_5": 177142
+  },
+  "disastro": {
+   "finale": {
+    "5": 70155,
+    "50": 166131,
+    "95": 317146
+   },
+   "calo_tipico": 0.49928092352272985,
+   "calo_1su20": 0.7602219817690397,
+   "p_sotto_250k_fine": 0.8148,
+   "oggi_tipico_3_5": 117773
+  }
+ },
+ "paracadute": {
+  "stati": {
+   "Italia": {
+    "rendimento": 0.0428,
+    "serve": 184570,
+    "resta_a_rischio": 65430
+   },
+   "Spagna": {
+    "rendimento": 0.0382,
+    "serve": 190223,
+    "resta_a_rischio": 59777
+   },
+   "Portogallo": {
+    "rendimento": 0.0372,
+    "serve": 191498,
+    "resta_a_rischio": 58502
+   },
+   "Germania": {
+    "rendimento": 0.0334,
+    "serve": 196502,
+    "resta_a_rischio": 53498
+   },
+   "Francia": {
+    "rendimento": 0.0471,
+    "serve": 179582,
+    "resta_a_rischio": 70418
+   },
+   "Meta_Italia_meta_Germania": {
+    "rendimento": 0.038099999999999995,
+    "serve": 190349,
+    "resta_a_rischio": 59651
+   }
+  },
+  "btpei": {
+   "importo": 184570,
+   "rendimento_reale": 0.0165,
+   "per_inflazione": {
+    "2%": {
+     "btp_nominale_oggi": 205087,
+     "btpei_oggi": 204995,
+     "btpei_nominale": 249888
+    },
+    "3,5%": {
+     "btp_nominale_oggi": 177230,
+     "btpei_oggi": 202475,
+     "btpei_nominale": 285612
+    },
+    "4,5%": {
+     "btp_nominale_oggi": 160982,
+     "btpei_oggi": 201006,
+     "btpei_nominale": 312156
+    },
+    "6%": {
+     "btp_nominale_oggi": 139599,
+     "btpei_oggi": 199071,
+     "btpei_nominale": 356507
+    }
+   },
+   "inflazione_pareggio": 0.0201,
+   "minimo_nominale_deflazione_zero": 209058
+  }
+ }
+}
